@@ -97,7 +97,7 @@ unión automática solo les juntó las fuentes de una), no hace falta repartir: 
   fuentes que aportó y la otra las pierde;
 - las dos se enlazan como sucesos relacionados;
 - ninguna unión automática las vuelve a juntar: la regla de fusión (`suceso.encajan`,
-  `suceso.pares_distintos`), el control de las fichas, la segunda lectura y el filtro de
+  `suceso.pares_distintos`), el control de las fichas y el filtro de
   entrada (`proceso/suceso.separados`), y toda unión hecha con
   `recogida/control_fichas.unir` (control, filtro de entrada, medida a las 24 horas, repaso de
   entrada, retrospectivas, uniones que se rehacen tras volver a extraer).

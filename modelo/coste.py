@@ -130,15 +130,14 @@ MINIMO_EXPERTO_DIARIO_USD = 0.50
 MARGEN_ESCALADOS_USD = 0.30
 # Reserva crítica del experto, aparte del tope: solo para los casos críticos.
 RESERVA_CRITICA_DIARIA_USD = 0.50
-# Lo que el experto gasta cada día en revisar lo que marca la segunda lectura: cuenta dentro de su
-# tope normal (nunca de la reserva crítica).
+# Lo que el experto gasta cada día en revisar lo que dejó en la cola la segunda lectura (retirada el
+# 28/11/2026): cuenta dentro de su tope normal (nunca de la reserva crítica).
 # Era 0,30 hasta el 19 de octubre de 2026 (de 30 candidatos revisados, 2 cambiaron algo) y 0,10
 # hasta el 25: con 0,10 el experto se paraba cada día con candidatos esperando.
 LIMITE_SEGUNDA_EXPERTO_DIARIO_USD = 0.30
 # Cupo propio de la segunda lectura para las dos búsquedas de lo que falta (declaraciones oficiales
-# e incidentes que faltan, docs/segunda_lectura.md): su extracción con el experto, como mucho
-# configuracion/segunda_lectura.json (busqueda.cupo_experto.por_dia, 20 casos al día desde el 20 de
-# octubre de 2026; antes 2) y estos
+# e incidentes que faltan; sin uso desde su retirada el 28/11/2026, docs/segunda_lectura.md): su
+# extracción con el experto, como mucho 20 casos al día y estos
 # dólares al día, dentro de su parte del mes (sin repartirla por días: el peor caso de una
 # extracción, unos 0,06, no cabría en lo que le toca de un día). No cuenta contra el tope normal del
 # experto, no va al ritmo de su tope y nunca sale de la reserva crítica (desde el 20 de octubre de
