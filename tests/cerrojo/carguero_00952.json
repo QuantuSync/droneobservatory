@@ -1,0 +1,1062 @@
+{
+ "_nota": "EODI-2026-00952 (carguero ruso alcanzado en el golfo de Finlandia), tal como estaba guardada el 28/11/2026 a las 21:40 UTC. Copiado de la base del servidor (solo lectura).",
+ "guardado": {
+  "afirmaciones": [
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-92bb19d05b272c5d",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-92bb19d05b272c5d",
+    "valor": "2026-11-21"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-92bb19d05b272c5d",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-92bb19d05b272c5d",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Gulf of Finland",
+     "pais": "FI",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-92bb19d05b272c5d",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-92bb19d05b272c5d",
+    "valor": "FI"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-92bb19d05b272c5d",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-238234987b2160d0",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-238234987b2160d0",
+    "valor": "2026-11-21"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-238234987b2160d0",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-238234987b2160d0",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Golful Finlandei",
+     "pais": "FI",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-238234987b2160d0",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-238234987b2160d0",
+    "valor": "FI"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-238234987b2160d0",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-092e972eb6cc3d31",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-092e972eb6cc3d31",
+    "valor": "2026-11-21"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-092e972eb6cc3d31",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-092e972eb6cc3d31",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Golful Finlandei",
+     "pais": "FI",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-092e972eb6cc3d31",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-092e972eb6cc3d31",
+    "valor": "FI"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-092e972eb6cc3d31",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-56b7f3359caab25b",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-56b7f3359caab25b",
+    "valor": "2026-11-21T06:40"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-56b7f3359caab25b",
+    "valor": "hora"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-56b7f3359caab25b",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Gulf of Finland",
+     "pais": "FI",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-56b7f3359caab25b",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-56b7f3359caab25b",
+    "valor": "FI"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-56b7f3359caab25b",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "dron_estatal",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": true
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": {
+     "max": 2,
+     "min": 2
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": "2026-11-21"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Baltic Sea",
+     "pais": "FI",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": false
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "dron_estatal",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3e76374f67feb26e",
+    "valor": true
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3e76374f67feb26e",
+    "valor": {
+     "max": 10,
+     "min": 2
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-3e76374f67feb26e",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3e76374f67feb26e",
+    "valor": "2026-11-21T06:50"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3e76374f67feb26e",
+    "valor": "hora"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3e76374f67feb26e",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Gulf of Finland",
+     "pais": "FI",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3e76374f67feb26e",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3e76374f67feb26e",
+    "valor": "FI"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3e76374f67feb26e",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-6c5dbc68cbafe5bc",
+    "valor": {
+     "max": 2,
+     "min": 2
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-6c5dbc68cbafe5bc",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-6c5dbc68cbafe5bc",
+    "valor": "2026-11-21"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-6c5dbc68cbafe5bc",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-6c5dbc68cbafe5bc",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Golful Finlandei",
+     "pais": "FI",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-6c5dbc68cbafe5bc",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-6c5dbc68cbafe5bc",
+    "valor": "FI"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-6c5dbc68cbafe5bc",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Baltic Sea",
+     "pais": "FI",
+     "region": ""
+    }
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": "FI"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-848d9017500abdae",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-0954473f401258a4",
+    "valor": {
+     "max": 1,
+     "min": 1
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-0954473f401258a4",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-0954473f401258a4",
+    "valor": "2026-11-21"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-0954473f401258a4",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-0954473f401258a4",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Finnischer Meerbusen",
+     "pais": "FI",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0954473f401258a4",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-0954473f401258a4",
+    "valor": "FI"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-0954473f401258a4",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-238234987b2160d0",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-092e972eb6cc3d31",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-56b7f3359caab25b",
+    "valor": "no_confirmada"
+   }
+  ],
+  "consecuencias": {
+   "cierre": {
+    "valor": "desconocido"
+   }
+  },
+  "control": {
+   "alta": {
+    "precision": "minuto",
+    "valor": "2026-11-21T16:17Z"
+   },
+   "candidato": "CAND-20261121T1430-gkg:4:50.1597:22.8345:PL:Molodycz-militar",
+   "huella_fuentes": "2956e110e45fcec0a1b6584794140679b429b98228d766c9ba75a4f5b4e603b6",
+   "modelos": {
+    "drones": "modelo",
+    "es_incidente": "modelo",
+    "inicio": "modelo",
+    "inicio_precision": "modelo",
+    "lugar_suceso": "modelo",
+    "objetivo_conocido": "modelo",
+    "pais": "modelo",
+    "presencia_dron": "modelo",
+    "tipo": "modelo"
+   },
+   "ultima_actualizacion": {
+    "precision": "minuto",
+    "valor": "2026-11-24T00:17Z"
+   },
+   "version_extractor": "ficha/5"
+  },
+  "drones": {
+   "numero": "desconocido"
+  },
+  "estado": {
+   "actual": "confirmado",
+   "historial": [
+    {
+     "estado": "notificado",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-11-21T14:30Z"
+     },
+     "fuente_id": "gdelt-92bb19d05b272c5d"
+    },
+    {
+     "estado": "confirmado",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-11-21T14:30Z"
+     },
+     "fuente_id": "gdelt-92bb19d05b272c5d-declaracion-1"
+    }
+   ]
+  },
+  "fuentes": [
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://dailymail.com/news/article-16311227/Russian-ship-military-supplies-drones-Gulf-Finland-Nato.html",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T14:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "A Russian cargo ship carrying military supplies was today struck by drones in international waters in the Gulf of Finland.",
+    "id": "gdelt-92bb19d05b272c5d",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "dailymail.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://dailymail.com/news/article-16311227/Russian-ship-military-supplies-drones-Gulf-Finland-Nato.html",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T14:30Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "caught fire and later drifted into Finnish territorial waters, Finland's Defence Forces said, corroborating an earlier account by Russian officials.",
+    "id": "gdelt-92bb19d05b272c5d-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Finland's Defence Forces (declaración oficial citada en dailymail.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://realitatea.net/stiri/extern/nava-ruseasca-lovita-de-drone-si-cuprinsa-de-flacari-langa-finlanda-nato-a-fost-alertata-4buop1",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T16:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Incidentul s-a produs în estul Golfului Finlandei, la vest de insula Suursaari, într-o zonă de ape internaționale aflată în apropierea Rusiei.",
+    "id": "gdelt-092e972eb6cc3d31",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "realitatea.net",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://realitatea.net/stiri/extern/nava-ruseasca-lovita-de-drone-si-cuprinsa-de-flacari-langa-finlanda-nato-a-fost-alertata-4buop1",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T16:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Forțele Armate Finlandeze au detectat atacul asupra navei comerciale rusești",
+    "id": "gdelt-092e972eb6cc3d31-declaracion-3",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Forțele Armate Finlandeze (declaración oficial citada en realitatea.net)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://news.yam.md/ro/story/89884132",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T16:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "O navă de marfă rusească a fost atacată cu drone sâmbătă dimineață, în Golful Finlandei, în apele internaționale",
+    "id": "gdelt-238234987b2160d0",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "news.yam.md",
+    "publica": true,
+    "replicas": 1
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://news.yam.md/ro/story/89884132",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T16:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Armata finlandeză a detectat atacul, iar Ministerul Apărării de la Helsinki a informat aliații NATO despre incident.",
+    "id": "gdelt-238234987b2160d0-declaracion-1",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Armata finlandeză (declaración oficial citada en news.yam.md)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://news.yam.md/ro/story/89884132",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T16:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Ministerul Apărării de la Helsinki a informat aliații NATO despre incident.",
+    "id": "gdelt-238234987b2160d0-declaracion-2",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministerul Apărării al Finlandei (declaración oficial citada en news.yam.md)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://gcaptain.com/russian-military-linked-cargo-ship-burns-after-suspected-drone-strike-in-gulf-of-finland",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T17:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "A Russian cargo ship linked to Moscow’s military logistics network caught fire after a drone strike in the Gulf of Finland on Saturday",
+    "id": "gdelt-56b7f3359caab25b",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "gcaptain.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://gcaptain.com/russian-military-linked-cargo-ship-burns-after-suspected-drone-strike-in-gulf-of-finland",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T17:15Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "was struck in international waters west of Gogland Island, known in Finnish as Suursaari, according to Finland’s Ministry of Defence.",
+    "id": "gdelt-56b7f3359caab25b-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Finland's Ministry of Defence (declaración oficial citada en gcaptain.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://gcaptain.com/russian-military-linked-cargo-ship-burns-after-suspected-drone-strike-in-gulf-of-finland",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-21T17:15Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Finnish military authorities detected the attack at approximately 8:40–8:50 a.m. local time",
+    "id": "gdelt-56b7f3359caab25b-declaracion-2",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Finnish military authorities (declaración oficial citada en gcaptain.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "dron_estatal",
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://samaa.tv/2087360765-russian-cargo-ship-ablaze-after-suspected-ukrainian-drone-strike",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T06:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "caught fire after being hit by drones in the Baltic Sea on Saturday",
+    "id": "gdelt-848d9017500abdae",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "samaa.tv",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://samaa.tv/2087360765-russian-cargo-ship-ablaze-after-suspected-ukrainian-drone-strike",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T06:15Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "caught fire after being hit by drones in the Baltic Sea on Saturday, prompting its 16-member crew to evacuate, Finnish authorities said",
+    "id": "gdelt-848d9017500abdae-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Finnish authorities (declaración oficial citada en samaa.tv)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://samaa.tv/2087360765-russian-cargo-ship-ablaze-after-suspected-ukrainian-drone-strike",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T06:15Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Finnish armed forces spokesperson Aki-Mauri Huhtinen said Ukraine was likely responsible for the attack",
+    "id": "gdelt-848d9017500abdae-declaracion-2",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Finnish armed forces spokesperson Aki-Mauri Huhtinen (declaración oficial citada en samaa.tv)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "dron_estatal",
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://ghafla.co.ke/russian-cargo-ship-catches-fire-after-suspected-ukrainian-drone-attack-in-gulf-of-finland",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T08:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "has caught fire after being struck by drones in the eastern Gulf of Finland",
+    "id": "gdelt-3e76374f67feb26e",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "ghafla.co.ke",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://ghafla.co.ke/russian-cargo-ship-catches-fire-after-suspected-ukrainian-drone-attack-in-gulf-of-finland",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T08:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Finnish defence officials said Ukraine was likely responsible for the attack, although Kyiv had not commented on the incident.",
+    "id": "gdelt-3e76374f67feb26e-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Finnish defence officials (declaración oficial citada en ghafla.co.ke)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://ghafla.co.ke/russian-cargo-ship-catches-fire-after-suspected-ukrainian-drone-attack-in-gulf-of-finland",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T08:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Finnish defence officials said Ukraine was likely responsible for the attack",
+    "id": "gdelt-3e76374f67feb26e-declaracion-2",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Finnish defence officials (declaración oficial citada en ghafla.co.ke)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "pais",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://news.yam.md/ro/story/90107992",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T10:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Nava cargo rusească Sparta II, lovită sâmbătă, 21 noiembrie, de două drone în Golful Finlandei",
+    "id": "gdelt-6c5dbc68cbafe5bc",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "news.yam.md",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://news.yam.md/ro/story/90107992",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T10:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Autoritățile finlandeze consideră probabilă implicarea Ucrainei în atac, dar nu au stabilit motivul pentru care a fost vizată nava.",
+    "id": "gdelt-6c5dbc68cbafe5bc-declaracion-1",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Autoritățile finlandeze (declaración oficial citada en news.yam.md)",
+    "publica": false,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://news.yam.md/ro/story/90108017",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T10:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Nava rusească atacată cu drone în Marea Baltică: Autoritățile finlandeze nu exclud transportul de materiale militare",
+    "id": "gdelt-f8e8dfba40fe4855",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "news.yam.md",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://theguardian.com/world/2026/nov/22/blast-russian-ship-suspected-drone-attack-benghazi-libya",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-22T17:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Blast on Russian ship in Benghazi a suspected drone attack, say Libyan authorities",
+    "id": "gdelt-0b4bc835f7bf2ead",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "theguardian.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://taz.de/Ukrainische-Drohnen-auf-Nato-Gebiet/!6232448",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-23T23:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Am Samstag kam es im Finnischen Meerbusen nun zu einem besonders heiklen Vorfall.",
+    "id": "gdelt-0954473f401258a4",
+    "idioma": "de",
+    "interna_fuera_de_ucrania": false,
+    "medio": "taz.de",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://taz.de/Ukrainische-Drohnen-auf-Nato-Gebiet/!6232448",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-23T23:15Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Laut Finnlands Grenzschutz handelte es sich um eine ukrainische Drohne.",
+    "id": "gdelt-0954473f401258a4-declaracion-1",
+    "idioma": "de",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Finnlands Grenzschutz (declaración oficial citada en taz.de)",
+    "publica": true,
+    "replicas": 0
+   }
+  ],
+  "id": "EODI-2026-00952",
+  "lugar": {
+   "nivel": "region",
+   "pais": "FI",
+   "region": "Gulf of Finland",
+   "suceso": "Gulf of Finland"
+  },
+  "presencia_dron": "no_confirmada",
+  "pruebas": {
+   "dron_estatal": true,
+   "entrada_exterior": false,
+   "evidencia": []
+  },
+  "tiempo": {
+   "inicio": {
+    "precision": "dia",
+    "valor": "2026-11-21T00:00Z"
+   },
+   "origen_inicio": {
+    "fuente_id": "gdelt-92bb19d05b272c5d",
+    "motivo": "«saturday» en una nota publicada el 2026-11-21 16:30 (hora local del medio)",
+    "tipo": "relativa"
+   }
+  },
+  "tipo": "sobrevuelo",
+  "titulo": {
+   "en": "Russian cargo ship hit by possible drones in the Gulf of Finland",
+   "es": "Un carguero ruso es alcanzado por posibles drones en el golfo de Finlandia"
+  },
+  "zona": {
+   "grupo": "frontera",
+   "motivo": "cerca_de_la_frontera"
+  }
+ }
+}

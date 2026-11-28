@@ -18,6 +18,8 @@ antes no es lo que queda.
 import copy
 import json
 import re
+import sqlite3
+from collections.abc import Callable
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -57,6 +59,26 @@ def fijar_fusiones(fundido_en: dict[str, str]) -> None:
     """El almacén abierto da sus fusiones vigentes (el mismo diccionario, que mantiene al día)."""
     global _FUNDIDO_EN
     _FUNDIDO_EN = fundido_en
+
+
+# Las fuentes de una ficha en que el control de las fichas lee que no se encontró el dron o que se
+# desmiente (`negadas`), que fija el almacén al abrirse (almacen/base.Almacen._negadas_por_el_
+# control): la validación las mira igual que `decidir_presencia` (`autoridad_que_atribuye`).
+_NEGADAS: Callable[[str], set[str]] = lambda _id: set()  # noqa: E731
+
+
+def fijar_negadas(negadas: Callable[[str], set[str]]) -> None:
+    """El almacén abierto da sus negadas por ficha (una función: las lee al pedirlas)."""
+    global _NEGADAS
+    _NEGADAS = negadas
+
+
+def negadas_de(id_: str) -> frozenset[str]:
+    """Las negadas de la ficha según el almacén abierto; sin almacén (o ya cerrado), ninguna."""
+    try:
+        return frozenset(_NEGADAS(id_))
+    except sqlite3.ProgrammingError:
+        return frozenset()
 
 
 def ficha_que_queda(id_: str) -> str:
@@ -225,6 +247,67 @@ def _abierta(incidente: Documento, negadas: frozenset[str]) -> bool:
     ):
         return True
     return bool(negadas & {str(f["id"]) for f in incidente.get("fuentes", [])})
+
+
+def autoridad_que_atribuye(
+    incidente: Documento, negadas: frozenset[str] | None = None
+) -> Documento | None:
+    """La regla única de «una autoridad atribuye el suceso a un dron, así que el dron está
+    confirmado»: la fuente oficial que llevó el suceso a confirmado o atribuido y afirma el dron
+    con su frase, en cualquier lengua (`declaraciones.afirma_el_dron`: la frase en otra lengua, con
+    su traducción inglesa) y sin dejarlo abierto, ni ella ni la noticia que la cita. None si no la
+    hay o si algo que la regla respeta manda sobre ella: la presencia revisada a mano, una
+    rectificación, el documento oficial que dice la presencia y lo que la deja abierta
+    (`_abierta`: un desmentido, una fuente que cuenta que no se encontró el dron, las `negadas`).
+
+    La usan los tres que juzgan la presencia, para que nunca juzguen distinto: la validación
+    (validaciones.errores_presencia: con ella, la presencia no puede quedar «no confirmada»), la
+    regla (`decidir_presencia` la confirma: esta fuente es una de las que la regla 5 acepta) y el
+    cerrojo (proceso/protegido.py: deja pasar la presencia confirmada con esta frase, y si retiene
+    la presencia retiene también el estado). El 28/11/2026 el cerrojo retuvo «no confirmada» en
+    EODI-2026-01037 (Crocmaz) mientras la validación la exigía confirmada, y la escritura entera se
+    rechazó."""
+    from proceso.validaciones import _dict
+
+    estado = _dict(incidente.get("estado"))
+    if estado.get("actual") not in (Estado.CONFIRMADO, Estado.ATRIBUIDO):
+        return None
+    if incidente.get("id") in presencias_revisadas():
+        return None
+    # La rectificación decide la presencia (`decidir_presencia`, regla 1): si dice otra cosa que
+    # «confirmada», manda sobre la autoridad que lo atribuía.
+    pasos = rectificaciones.pasos_de_valor(incidente)
+    if pasos and pasos[-1].get("valor") != "confirmada":
+        return None
+    fuentes = [f for f in incidente.get("fuentes", []) if isinstance(f, dict)]
+    if any(
+        f.get("documento_oficial") and "presencia_dron" in f.get("campos_respaldados", [])
+        for f in fuentes
+    ):
+        return None
+    # Las fuentes oficiales que llevaron el suceso a confirmado o atribuido.
+    confirmantes = {
+        p.get("fuente_id")
+        for p in estado.get("historial", [])
+        if isinstance(p, dict) and p.get("estado") in (Estado.CONFIRMADO, Estado.ATRIBUIDO)
+    }
+    # La frase de la noticia que cita a la autoridad también puede dejarlo abierto.
+    contexto = {
+        f.get("enlace"): str(f.get("frase_origen", ""))
+        for f in fuentes
+        if not f.get("es_autoridad")
+    }
+    for fuente in fuentes:
+        if (
+            fuente.get("id") in confirmantes
+            and declaraciones.de_autoridad(fuente)
+            and declaraciones.afirma_el_dron(fuente)
+            and not declaraciones.abierto(contexto.get(fuente.get("enlace"), ""))
+        ):
+            if negadas is None:
+                negadas = negadas_de(str(incidente.get("id")))
+            return None if _abierta(incidente, negadas) else fuente
+    return None
 
 
 def decidir_presencia(

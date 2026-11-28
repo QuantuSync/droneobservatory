@@ -363,20 +363,61 @@ def _reconocido(documento: Documento, fuente_id: str | None) -> bool:
 
 
 def _decidido_por_autoridad(guardado: Documento, dato: str) -> bool:
+    """El valor guardado del estado o de la presencia lo decide una autoridad: la regla
+    (proceso/decidir.py), con las fuentes de la propia ficha, da ese mismo valor y la fuente que lo
+    decide es de una autoridad. Si la regla da hoy otro valor, lo guardado no es lo que dice
+    ninguna autoridad y no se protege: el 28/11/2026 «no confirmada» de EODI-2026-01037 (Crocmaz)
+    era lo provisional de una frase rumana que esperaba su traducción inglesa (`ESPERA_TRADUCCION`,
+    con el id de la autoridad); al llegar la traducción, la misma autoridad confirmaba el dron y el
+    cerrojo seguía guardando «no confirmada» como si ella lo hubiera dicho."""
     if dato == "estado":
-        fuente_id = decidir.decidir_estado(guardado).fuente_id
+        decision_estado = decidir.decidir_estado(guardado)
+        actual = (guardado.get("estado") or {}).get("actual")
+        if decision_estado.valor != actual:
+            return False
         # Una confirmación cuya autoridad no reconoce el suceso (solo lo investiga o recibe el
         # aviso) no la decide una autoridad: la corrige la regla (EODI-2026-00937, 22/11/2026).
-        if (guardado.get("estado") or {}).get("actual") == "confirmado":
-            return _reconocido(guardado, fuente_id)
-        return _autoridad(guardado, fuente_id)
+        if actual == "confirmado":
+            return _reconocido(guardado, decision_estado.fuente_id)
+        return _autoridad(guardado, decision_estado.fuente_id)
     confirmada = guardado.get("presencia_dron") == "confirmada"
-    decision = decidir.decidir_presencia(guardado, confirmada=confirmada)
-    if decision.regla == decidir.SIN_SUCESO_CONFIRMADO:
+    negadas = decidir.negadas_de(str(guardado.get("id")))
+    decision = decidir.decidir_presencia(guardado, negadas, confirmada=confirmada)
+    if decision.regla in (decidir.SIN_SUCESO_CONFIRMADO, decidir.ESPERA_TRADUCCION):
         # Confirmada con el suceso sin confirmar: no la decide ninguna autoridad, la corrige la
-        # regla (EODI-2025-00278).
+        # regla (EODI-2025-00278). Y lo que espera la traducción es provisional.
+        return False
+    if decision.valor != guardado.get("presencia_dron"):
         return False
     return decision.regla == "rectificacion" or _autoridad(guardado, decision.fuente_id)
+
+
+# El motivo con que pasa la presencia confirmada que exige la autoridad que atribuye el dron.
+AUTORIDAD_ATRIBUYE = "autoridad_atribuye"
+# El motivo con que pasa un grupo de datos que la guardada ya no tiene coherente con la regla de
+# hoy (una traducción que llegó, una regla nueva): `coherente`.
+REGLA_COMUN = "regla_comun"
+
+
+def atribuye_la_autoridad(nuevo: Documento, cambio: Cambio) -> bool:
+    """La presencia sube a confirmada porque una autoridad atribuye el suceso a un dron con su
+    frase. El cerrojo la deja pasar con esa frase en los dos casos en que la confirma la regla:
+
+    - la validación la exige (`decidir.autoridad_que_atribuye`, la autoridad que confirmó el
+      suceso): con la presencia de antes, la versión nueva no validaría (EODI-2026-01037);
+    - la regla la confirma con cualquier autoridad de la ficha que afirma el dron sin dejarlo
+      abierto (`decidir.decidir_presencia`, regla «autoridad_atribuye»): EODI-2026-00952, el
+      carguero del golfo de Finlandia, seguía con «posibles drones» porque una frase de prensa
+      («suspected drone strike») sostenía la presencia de antes en una ficha revisada a mano por
+      su zona, aunque las autoridades finlandesas decían que lo alcanzaron drones."""
+    if cambio.dato != "presencia_dron" or cambio.despues != "confirmada":
+        return False
+    con_la_de_antes = {**nuevo, "presencia_dron": cambio.antes}
+    if decidir.autoridad_que_atribuye(con_la_de_antes) is not None:
+        return True
+    negadas = decidir.negadas_de(str(nuevo.get("id")))
+    decision = decidir.decidir_presencia(nuevo, negadas)
+    return decision.valor == "confirmada" and decision.regla == AUTORIDAD_ATRIBUYE
 
 
 def _numeros_de(frase: str) -> set[int]:
@@ -800,6 +841,8 @@ def juzgar(
             return "revision"
         if rectificada and cambio.dato in ("presencia_dron", "titulo"):
             return "rectificacion"
+        if atribuye_la_autoridad(nuevo, cambio):
+            return AUTORIDAD_ATRIBUYE
         if cambio.dato == "presencia_dron" and sin_suceso_confirmado(guardado, nuevo):
             return decidir.SIN_SUCESO_CONFIRMADO
         if cambio.nivel == PUBLICADA and por_decision(pasos):
@@ -844,6 +887,104 @@ def juzgar(
             antes, despues = valor(guardado, dato), valor(nuevo, dato)
             if dato not in vistos and antes != despues and incidentes.activo(guardado):
                 veredicto.retenidos.append(Cambio(dato, CON_CITA, antes, despues))
+    return coherente(veredicto, guardado, nuevo)
+
+
+# --- Lo retenido, siempre válido ---------------------------------------------------------------
+
+
+def _errores_de_presencia(documento: Documento) -> list[str]:
+    """Lo que la validación y la regla piden juntos al estado y a la presencia: la presencia
+    confirmada que exige la autoridad que atribuye el dron (validaciones.errores_presencia), el
+    historial de rectificaciones que acaba en la presencia (rectificaciones.errores) y la presencia
+    confirmada solo con el suceso confirmado (decidir.SIN_SUCESO_CONFIRMADO)."""
+    errores = [e.mensaje for e in validaciones.errores_presencia(documento)]
+    errores += rectificaciones.errores(documento)
+    if (
+        documento.get("presencia_dron") == "confirmada"
+        and (documento.get("estado") or {}).get("actual") not in incidentes.CONFIRMADOS
+    ):
+        errores.append("presencia confirmada con el suceso sin confirmar")
+    return errores
+
+
+def _errores_de_tipo(documento: Documento) -> list[str]:
+    """Lo que la validación pide juntos al tipo, al cierre, a los vuelos y a la instalación
+    (validaciones.errores_tipo: con una interrupción del aeropuerto, ese tipo)."""
+    return [e.mensaje for e in validaciones.errores_tipo(documento)]
+
+
+# Los datos protegidos que la validación juzga juntos, con lo que les pide. Retener uno solo de un
+# grupo puede dejar una combinación que no valida: la presencia «no confirmada» con el estado que
+# confirma una autoridad que atribuye el dron (EODI-2026-01037, 28/11/2026), el estado de una
+# autoridad que lo atribuye con la presencia que la versión nueva bajaba, el tipo de antes con
+# el cierre del aeropuerto nuevo o la instalación de antes con el cierre y el tipo nuevos (el
+# barrido del historial del 28/11/2026: 1.351 cambios, 172 combinaciones que no validaban).
+GRUPOS: tuple[tuple[tuple[str, ...], Callable[[Documento], list[str]]], ...] = (
+    (("estado", "presencia_dron"), _errores_de_presencia),
+    (("tipo", "cierre", "lugar", "objetivo"), _errores_de_tipo),
+)
+
+
+def _retener_grupo(
+    veredicto: Veredicto, guardado: Documento, nuevo: Documento, datos: Iterable[str]
+) -> None:
+    """Los datos del grupo que cambian se quedan todos como en la guardada, y con ellos el titular
+    y el estado si siguen a uno retenido (`SIGUEN_A`)."""
+    retenidos = {c.dato for c in veredicto.retenidos}
+    for dato in (*datos, *SEGUIDORES):
+        antes, despues = valor(guardado, dato), valor(nuevo, dato)
+        if dato in retenidos or not _distinto(dato, antes, despues):
+            continue
+        sigue = dato in SEGUIDORES and any(r.dato in SIGUEN_A for r in veredicto.retenidos)
+        if dato not in datos and not sigue:
+            continue
+        permitido = next((p for p in veredicto.permitidos if p[0].dato == dato), None)
+        if dato not in datos and permitido is not None and permitido[1] in RESPALDO_FIRME:
+            continue
+        if permitido is not None:
+            veredicto.permitidos.remove(permitido)
+        veredicto.retenidos.append(Cambio(dato, CON_CITA, antes, despues))
+        retenidos.add(dato)
+
+
+def _soltar_grupo(veredicto: Veredicto, guardado: Documento, datos: Iterable[str]) -> None:
+    """Los datos retenidos del grupo pasan con la regla (`REGLA_COMUN`), y el titular con ellos si
+    ya no sigue a nada retenido y no lo fija una revisión a mano."""
+    datos = tuple(datos)
+    for cambio in [c for c in veredicto.retenidos if c.dato in datos]:
+        veredicto.retenidos.remove(cambio)
+        veredicto.permitidos.append((cambio, REGLA_COMUN))
+    if not any(r.dato in SIGUEN_A for r in veredicto.retenidos):
+        for cambio in [c for c in veredicto.retenidos if c.dato in SEGUIDORES]:
+            if not _fijado_a_mano(guardado, cambio.dato):
+                veredicto.retenidos.remove(cambio)
+                veredicto.permitidos.append((cambio, "sigue_a_lo_justificado"))
+
+
+def coherente(veredicto: Veredicto, guardado: Documento, nuevo: Documento) -> Veredicto:
+    """El veredicto sin ninguna combinación que la validación rechace, grupo a grupo (`GRUPOS`):
+
+    1. si lo retenido deja el grupo sin validar, se retiene el grupo entero, como estaba en la
+       guardada (si el cerrojo no deja pasar la presencia, tampoco pasa el estado que la
+       atribuye; si no deja pasar el estado, la presencia se queda con el suyo);
+    2. si ni así valida, la guardada ya no cumple la regla de hoy (una traducción que llegó, una
+       regla nueva): el grupo pasa como lo da la regla en la versión nueva (`REGLA_COMUN`).
+
+    Antes, lo retenido que no validaba hacía volver la guardada entera, que tampoco validaba si la
+    regla había cambiado, y la escritura se rechazaba (EODI-2026-01037)."""
+    if any(c.dato in ("retirado", COHERENCIA) for c in veredicto.retenidos):
+        # Se queda la versión guardada entera: su coherencia la cuida el almacén.
+        return veredicto
+    for datos, errores_de in GRUPOS:
+        if not veredicto.retenidos:
+            break
+        if not errores_de(conservar(nuevo, guardado, veredicto.retenidos)):
+            continue
+        _retener_grupo(veredicto, guardado, nuevo, datos)
+        if not errores_de(conservar(nuevo, guardado, veredicto.retenidos)):
+            continue
+        _soltar_grupo(veredicto, guardado, datos)
     return veredicto
 
 

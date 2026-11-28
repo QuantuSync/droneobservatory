@@ -260,44 +260,17 @@ def errores_presencia(documento: Documento) -> list[Error]:
     oficial atribuye el suceso a un dron (sin dejarlo abierto) tiene el dron confirmado. Lo que
     dice una autoridad en su propio documento sobre la presencia manda, y también la presencia
     revisada a mano con su cita (EODI-2025-00378: el MApN sitúa los drones en el espacio aéreo
-    ucraniano)."""
-    from proceso import decidir, declaraciones
+    ucraniano). La regla es una sola, `decidir.autoridad_que_atribuye`, la misma que aplican
+    `decidir_presencia` y el cerrojo (proceso/protegido.py): los tres juzgan igual una ficha."""
+    from proceso import decidir
 
-    estado = _dict(documento.get("estado")).get("actual")
-    if estado not in (Estado.CONFIRMADO, Estado.ATRIBUIDO):
-        return []
-    if documento.get("id") in decidir.presencias_revisadas():
-        return []
     if documento.get("presencia_dron") != "no_confirmada":
         return []
-    fuentes = [f for f in documento.get("fuentes", []) if isinstance(f, dict)]
-    if any(
-        f.get("documento_oficial") and "presencia_dron" in f.get("campos_respaldados", [])
-        for f in fuentes
-    ):
+    fuente = decidir.autoridad_que_atribuye(documento)
+    if fuente is None:
         return []
-    # Las fuentes oficiales que llevaron el suceso a confirmado o atribuido.
-    confirmantes = {
-        p.get("fuente_id")
-        for p in _dict(documento.get("estado")).get("historial", [])
-        if isinstance(p, dict) and p.get("estado") in (Estado.CONFIRMADO, Estado.ATRIBUIDO)
-    }
-    # La frase de la noticia que cita a la autoridad también puede dejarlo abierto.
-    contexto = {
-        f.get("enlace"): str(f.get("frase_origen", ""))
-        for f in fuentes
-        if not f.get("es_autoridad")
-    }
-    for fuente in fuentes:
-        if (
-            fuente.get("id") in confirmantes
-            and declaraciones.de_autoridad(fuente)
-            and declaraciones.afirma_el_dron(fuente)
-            and not declaraciones.abierto(contexto.get(fuente.get("enlace"), ""))
-        ):
-            return [Error("presencia_dron", f"la fuente oficial {fuente.get('id')} atribuye el "
-                          "suceso a un dron y la presencia no está confirmada")]  # fmt: skip
-    return []
+    return [Error("presencia_dron", f"la fuente oficial {fuente.get('id')} atribuye el "
+                  "suceso a un dron y la presencia no está confirmada")]  # fmt: skip
 
 
 def errores_incidente(documento: Documento, vocabulario_modelos: frozenset[str]) -> list[Error]:
