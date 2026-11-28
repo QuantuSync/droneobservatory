@@ -537,6 +537,9 @@ class Almacen:
         # su traducción inglesa también lo afirma (proceso/declaraciones.afirma_el_dron).
         self._traducciones_leidas: dict[str, Documento] | None = None
         declaraciones.fijar_traducciones(self._traducciones_vigentes)
+        # Las fuentes que el control lee como «no se encontró el dron»: la validación de la
+        # presencia las mira igual que la regla (decidir.autoridad_que_atribuye).
+        decidir.fijar_negadas(self._negadas_por_el_control)
 
     @classmethod
     def abrir(cls, ruta: Path | str = ":memory:") -> "Almacen":
@@ -766,7 +769,25 @@ class Almacen:
             return self._cerrojo_reapertura(resultado, guardado, pasos, aplica, ahora)
         except Exception as error:
             self._fallo_del_cerrojo(documento, error, ahora)
-            return copy.deepcopy(guardado) if aplica else documento
+            if not aplica:
+                return documento
+            return self._guardada_valida(guardado, ahora, vocabulario_modelos)
+
+    def _guardada_valida(
+        self, guardado: Documento, ahora: datetime, vocabulario_modelos: frozenset[str]
+    ) -> Documento:
+        """La versión guardada que deja el cerrojo cuando no puede comprobar la nueva. Si con la
+        regla de hoy ya no valida (una traducción que llegó, una regla nueva: EODI-2026-01037 el
+        28/11/2026), la misma regla aplicada a sus propias fuentes (proceso/decidir.aplicar): así el
+        cerrojo nunca devuelve algo que la validación rechaza."""
+        from proceso import decidir
+
+        respaldo = copy.deepcopy(guardado)
+        if not validar_incidente(respaldo, ahora, vocabulario_modelos):
+            return respaldo
+        id_ = str(guardado["id"])
+        confirmada = guardado.get("presencia_dron") == "confirmada"
+        return decidir.aplicar(respaldo, decidir.negadas_de(id_), confirmada)
 
     def _cerrojo_vuelta(
         self, documento: Documento, guardado: Documento, pasos: list[str], aplica: bool,
