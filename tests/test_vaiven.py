@@ -7,7 +7,7 @@ from datetime import timedelta
 
 from almacen.base import Almacen, sin_afirmaciones_repetidas
 from proceso import control_fichas as reglas
-from proceso import presencia
+from proceso import presencia, titulares
 from tests.test_declaraciones import afirmaciones_de_presencia, extraer_con_declaracion
 from tests.test_extraccion import AHORA, MODELOS
 
@@ -23,6 +23,10 @@ def _sin_confirmar(almacen: Almacen) -> str:
     anterior = {**nuevo, "presencia_dron": "no_confirmada",
                 "afirmaciones": [a for a in nuevo["afirmaciones"]
                                  if a not in afirmaciones_de_presencia(nuevo)]}  # fmt: skip
+    # Con el titular que el control deja con ella («Posibles drones…»): antes de la regla común
+    # (28/11/2026) la validación no respetaba lo que niega el control, ninguna escritura de esta
+    # ficha validaba y el titular incoherente se quedaba sin corregir.
+    anterior = titulares.ajustar_incidente(anterior)
     with almacen._conexion:
         almacen._upsert("incidentes", {"id": id_, "tipo": anterior["tipo"],
                                        "estado": anterior["estado"]["actual"],
