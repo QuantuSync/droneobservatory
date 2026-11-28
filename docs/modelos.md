@@ -299,13 +299,9 @@ Principio (desde el 15 de octubre de 2026): **lo crítico nunca espera a que se 
   (`control_fichas.espera_vigente`): el 20 de octubre de 2026 el par EODI-2025-00438|00444 siguió
   esperando después de que la regla de fusión uniera 00438 a 00444, retuvo 00444 y abrió la
   incidencia del experto. La decisión no se borra.
-- **Segunda lectura** (del 18 de octubre al 28 de noviembre de 2026, retirada): lo que marcaba la capa secundaria
-  ([`docs/segunda_lectura.md`](segunda_lectura.md)) lo revisa el experto con el modo
-  `segunda_lectura`, como mucho 0,30 USD al día desde el 25 de octubre de 2026 (0,30 hasta el 19
-  de octubre: de 30 candidatos revisados, 2 cambiaron algo; 0,10 del 19 al 25, con el experto
-  parado cada día por el tope), al ritmo de su tope normal y nunca de la reserva
-  crítica; lo que no cabe espera al día siguiente. El servicio secundario de modelos que marca los
-  candidatos es gratuito y no decide nada.
+- **Segunda lectura**: retirada el 28 de noviembre de 2026 ([`docs/segunda_lectura.md`](segunda_lectura.md)).
+  Lo que dejó en la cola de las rectificaciones lo sigue pagando el experto con el modo
+  `segunda_lectura` (0,30 USD al día como mucho, nunca de la reserva crítica).
 
 ### Tope mensual
 
@@ -337,11 +333,9 @@ publicadas. Topes de cada día desde entonces:
 
 Gasto esperado: unos 1,0-1,5 USD al día del experto (lo medido del 15 al 19 de octubre con tope de
 1 USD: de 0,69 a 1,44), unos 0,10 de la recogida horaria, 0,10-0,20 del control y hasta 0,40 de la
-segunda búsqueda (0,019 USD por caso de media): unos 40-55 USD al mes, por debajo de los 60. Los
-descartes dudosos del base van al experto en el momento (cabe en el tope). Un mismo candidato no
-vuelve al experto por otra entrega de la segunda lectura si el experto ya lo extrajo con los mismos
-artículos en las 12 horas anteriores (`recogida/segunda_busqueda.ya_con_experto`; la noche del 20
-de octubre el de Núremberg y el de Pasvalio fueron dos veces).
+segunda búsqueda (0,019 USD por caso de media, hasta su retirada el 28 de noviembre de 2026):
+unos 40-55 USD al mes, por debajo de los 60. Los descartes dudosos del base van al experto en el
+momento (cabe en el tope).
 
 Lo de abajo describe el funcionamiento, que no cambia; las cifras de entonces se conservan como
 historia.
@@ -357,7 +351,8 @@ mes), casi todo en el experto de la recogida horaria (4,50 USD en 172 llamadas).
   **cupo propio del experto**, como mucho 0,06 USD al día, `coste.comprobar_control_experto`; de
   madrugada, por lote; sus casos críticos siguen con el tope del experto y su reserva); partes de
   Ucrania 0,20;
-  rectificaciones 0,30; cupo de la segunda búsqueda 1,10 (`segunda_busqueda`, docs/segunda_lectura.md);
+  rectificaciones 0,30; cupo de la segunda búsqueda 1,10 (`segunda_busqueda`, sin uso desde que se
+  retiró la segunda lectura el 28 de noviembre de 2026);
   otros 0,30 (lo que no es de ningún modo de cada día: sesiones, catálogo vivo; cuenta pero no se
   frena aquí). Antes: experto 4,30, horaria 2,80, control 2,00, otros 0,40. Medido del 15 al 20 de
   octubre, por día: base de la recogida 0,068 a 0,125 (media 0,10); base del control 0,037 a 0,119
@@ -382,7 +377,7 @@ mes), casi todo en el experto de la recogida horaria (4,50 USD en 172 llamadas).
   final de cada recogida horaria que no sea un ensayo; estado en `~/.eodi/gasto_api.json`).
 - **Al 100 %** solo siguen la recogida horaria con el modelo base (sin ella no se sabe qué caso es
   crítico) y los casos críticos con la reserva del experto. Paran el control de las fichas, los
-  partes de Ucrania, las rectificaciones y la segunda lectura (`PARAN_AL_TOPE_MENSUAL`) y los
+  partes de Ucrania y las rectificaciones (`PARAN_AL_TOPE_MENSUAL`) y los
   escalados que no son críticos, hasta el mes siguiente. Se avisa una vez.
 - **Saldo agotado**: si el servicio contesta que no queda saldo (HTTP 402, error de facturación o
   «credit balance»), el cliente lo trata como un límite de gasto (`cliente.ErrorSaldo`): la llamada
@@ -398,7 +393,7 @@ del tope (0,45 USD al día como mucho) y 40 escalan siempre (0,17 USD al día, c
 |---|---|---|
 | recogida horaria, experto | 27 | 4,3 como mucho entre todo el experto, más lo crítico de la reserva |
 | control de las fichas, experto | 5 | (dentro del experto; lo de la noche, por lote) |
-| segunda lectura, experto | 4,5 | 0,30 al día como mucho, dentro del experto |
+| segunda lectura, experto (retirada el 28/11/2026) | 4,5 | lo que queda en la cola, 0,30 al día como mucho |
 | recogida horaria, base | 3 | 2,8 |
 | control de las fichas, base | 2 | 2,0 |
 | partes de Ucrania, rectificaciones | 0,4 | 0,5 |
