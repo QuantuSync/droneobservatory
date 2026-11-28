@@ -27,7 +27,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 from zoneinfo import ZoneInfo
 
-from almacen.base import Almacen
+from almacen.base import Almacen, DocumentoInvalido
 from esquema import Documento
 from proceso import buques, cita_titular, fechas, suceso
 from proceso.credibilidad import Declaracion, Fiabilidad, Postura, credibilidad
@@ -676,8 +676,27 @@ def fusionar(
         nuevo, aportadas = absorber(destino, absorbido, ahora)
         fundido = {**copy.deepcopy(absorbido), "fusionado_en": destino["id"]}
         fundido.pop("episodio", None)
-        almacen.guardar_incidente(nuevo, ahora, modelos)
-        almacen.guardar_incidente(fundido, ahora, modelos)
+        # Una unión que no se puede guardar válida se aparta y las demás siguen: sin esto, una sola
+        # ficha tumbaba todo el extractor cada hora con los candidatos pendientes (EODI-2026-01037,
+        # 28/11/2026 18:23 UTC: lo que el cerrojo retenía no validaba la presencia).
+        try:
+            almacen.guardar_incidente(nuevo, ahora, modelos)
+        except DocumentoInvalido as error:
+            registro.warning(
+                "unión de %s en %s apartada: no valida (%s)", absorbido["id"], destino["id"], error
+            )
+            continue
+        try:
+            almacen.guardar_incidente(fundido, ahora, modelos)
+        except DocumentoInvalido as error:
+            # La de destino ya lleva lo absorbido; la absorbida sigue activa y la unión se vuelve
+            # a intentar en la próxima ejecución. Mejor eso que parar el extractor.
+            registro.error(
+                "unión de %s en %s a medias: la absorbida no valida (%s)",
+                absorbido["id"], destino["id"], error,
+            )  # fmt: skip
+            vivos[destino["id"]] = nuevo
+            continue
         almacen.registrar_fusion(
             _instante(ahora, "minuto")["valor"], absorbido["id"], destino["id"], motivo, aportadas,
             instantanea(almacen, destino, absorbido),
