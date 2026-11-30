@@ -8,7 +8,9 @@ base y el tope mensual (modelo/coste.py, 10 USD por defecto):
   los casos críticos con la reserva del experto;
 - con el saldo agotado o un error de facturación (modelo/cliente.ErrorSaldo, anotado en
   ~/.eodi/saldo_api.json), una vez por episodio: «Saldo de la API agotado: recargar». La
-  recogida sigue publicando lo que no necesita el modelo, con el mismo código de salida.
+  recogida sigue publicando lo que no necesita el modelo, con el mismo código de salida;
+- con la clave que el servicio no acepta (401 o 403, anotada en ~/.eodi/clave_api.json), una vez
+  por episodio: «Clave de la API no válida: crear una nueva», con el paso para cambiarla.
 
 Lo ya avisado queda en ~/.eodi/gasto_api.json (EODI_GASTO_API_ESTADO la cambia en pruebas).
 Sin token de ntfy (fuera del servidor) no se avisa ni se anota nada.
@@ -31,6 +33,7 @@ registro = logging.getLogger(__name__)
 VARIABLE_ESTADO = "EODI_GASTO_API_ESTADO"
 RUTA_ESTADO = casa() / ".eodi" / "gasto_api.json"
 TITULO_SALDO = "Saldo de la API agotado: recargar"
+TITULO_CLAVE = "Clave de la API no válida: crear una nueva"
 TITULO_80 = "Gasto de la API al 80 % del tope del mes"
 TITULO_100 = "Gasto de la API: tope del mes alcanzado"
 
@@ -71,7 +74,12 @@ def revisar(almacen: Almacen, ahora: datetime, avisador: Avisador) -> list[str]:
         # Un mes nuevo o un tope nuevo: los avisos del 80 % y del 100 % vuelven a valer (el 19 de
         # octubre de 2026 el del 80 % ya constaba con el tope de antes y a 48 de 60 USD no habría
         # avisado). Sin «tope» guardado (lo anterior al 25 de octubre de 2026) cuenta como nuevo.
-        estado = {"mes": mes, "tope": tope, "saldo_avisado": estado.get("saldo_avisado")}
+        estado = {
+            "mes": mes,
+            "tope": tope,
+            "saldo_avisado": estado.get("saldo_avisado"),
+            "clave_avisada": estado.get("clave_avisada"),
+        }
     total = coste.del_mes(almacen, ahora).total
     enviados: list[str] = []
     resumen = f"Gastado en {mes}: {total:.2f} de {tope:.2f} USD."
@@ -96,6 +104,19 @@ def revisar(almacen: Almacen, ahora: datetime, avisador: Avisador) -> list[str]:
     if desde and _llamada_despues(almacen, str(saldo.get("ultimo") or desde)):
         # Se recargó: el episodio termina y el siguiente vuelve a avisar.
         _escribir(cliente.ruta_saldo(), {})
+    clave = _leer(cliente.ruta_clave())
+    desde_clave = clave.get("desde")
+    if desde_clave and desde_clave != estado.get("clave_avisada"):
+        texto = (f"La API no acepta la clave desde {desde_clave} ({clave.get('motivo', '')}): no "
+                 "se extrae nada nuevo. Hay que crear una clave en la consola de la API y ponerla "
+                 "como EODI_EXTRACTOR_CLAVE en ~/.eodi/extractor.env del usuario eodi. La recogida "
+                 "sigue publicando lo que no necesita el modelo.")  # fmt: skip
+        if _enviar(avisador, TITULO_CLAVE, texto):
+            estado["clave_avisada"] = desde_clave
+            enviados.append(TITULO_CLAVE)
+    if desde_clave and _llamada_despues(almacen, str(clave.get("ultimo") or desde_clave)):
+        # Clave nueva: el episodio termina y el siguiente vuelve a avisar.
+        _escribir(cliente.ruta_clave(), {})
     if enviados or estado != _leer(ruta):
         _escribir(ruta, estado)
     return enviados
