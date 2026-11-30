@@ -130,7 +130,7 @@ def _contexto(almacen: Almacen, cliente: Any | None, ahora: datetime = AHORA) ->
     resultado = control_fichas.Resultado()
     fabrica = (lambda: _Servicio(cliente)) if cliente is not None else None
     llamador = control_fichas.Llamador(almacen, fabrica, coste.Modo.CONTROL, ahora, None,
-                                       resultado)  # type: ignore[arg-type]  # fmt: skip
+                                       resultado)  # fmt: skip
     return control_fichas.Contexto(almacen, ahora, VOCABULARIO_MODELOS, llamador, resultado,
                                    None, None, almacen.controles())  # fmt: skip
 
