@@ -20,7 +20,11 @@ Los demás errores (petición inválida, clave inválida, saldo agotado) no se
 arreglan reintentando y salen enseguida como ErrorDefinitivo. El de saldo agotado
 o facturación (ErrorSaldo) es además un límite de gasto: quien llama para como con
 su tope, sin otro código de salida, y queda anotado en ~/.eodi/saldo_api.json
-para que la recogida avise una vez al responsable (recogida/gasto_api.py).
+para que la recogida avise una vez al responsable (recogida/gasto_api.py). La clave
+que el servicio no acepta (401 o 403, authentication_error o permission_error) queda
+anotada igual en ~/.eodi/clave_api.json: sin ella no se extrae nada y solo el
+responsable puede crear otra (30 de noviembre de 2026: «invalid x-api-key» desde
+las 19:20 UTC, sin otro aviso que el del silencio).
 """
 
 import http.client
@@ -57,6 +61,11 @@ RUTA_LOCAL = casa() / ".eodi" / "extractor.env"
 # Dónde queda anotado el saldo agotado; EODI_SALDO_ESTADO la cambia (pruebas).
 VARIABLE_SALDO = "EODI_SALDO_ESTADO"
 RUTA_SALDO = casa() / ".eodi" / "saldo_api.json"
+# Dónde queda anotada la clave que el servicio no acepta; EODI_CLAVE_ESTADO la cambia (pruebas).
+VARIABLE_CLAVE = "EODI_CLAVE_ESTADO"
+RUTA_CLAVE = casa() / ".eodi" / "clave_api.json"
+CODIGOS_CLAVE = frozenset({401, 403})
+TIPOS_CLAVE = ("authentication_error", "permission_error")
 # El servicio contesta 402 con el saldo agotado; algunos, 400 con el tipo billing_error o un
 # mensaje sobre el saldo.
 HTTP_PAGO = 402
@@ -103,6 +112,16 @@ def ruta_saldo() -> Path:
     return Path(os.environ.get(VARIABLE_SALDO) or RUTA_SALDO)
 
 
+def ruta_clave() -> Path:
+    return Path(os.environ.get(VARIABLE_CLAVE) or RUTA_CLAVE)
+
+
+def es_clave(codigo: int, detalle: str) -> bool:
+    """La clave que el servicio no acepta (no vale reintentar ni esperar: hace falta otra)."""
+    texto = detalle.lower()
+    return codigo in CODIGOS_CLAVE or any(t in texto for t in TIPOS_CLAVE)
+
+
 def es_saldo(codigo: int, detalle: str) -> bool:
     texto = detalle.lower()
     return codigo == HTTP_PAGO or TIPO_FACTURACION in texto or any(t in texto for t in TEXTOS_SALDO)
@@ -111,7 +130,15 @@ def es_saldo(codigo: int, detalle: str) -> bool:
 def anotar_saldo(motivo: str) -> None:
     """Anota el saldo agotado (la primera vez y la última) para el aviso; sin la carpeta de
     estado (fuera del servidor) no anota nada."""
-    ruta = ruta_saldo()
+    _anotar(ruta_saldo(), motivo)
+
+
+def anotar_clave(motivo: str) -> None:
+    """Anota la clave que el servicio no acepta, como el saldo agotado."""
+    _anotar(ruta_clave(), motivo)
+
+
+def _anotar(ruta: Path, motivo: str) -> None:
     if not ruta.parent.is_dir():
         return
     ahora = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
@@ -273,6 +300,8 @@ class Cliente:
                     if es_saldo(codigo, detalle):
                         anotar_saldo(motivo)
                         raise ErrorSaldo(motivo)
+                    if es_clave(codigo, detalle):
+                        anotar_clave(motivo)
                     raise ErrorDefinitivo(motivo)
                 pedida = {k.lower(): v for k, v in cabeceras.items()}.get("retry-after", "")
             if intento < insistencia.reintentos:

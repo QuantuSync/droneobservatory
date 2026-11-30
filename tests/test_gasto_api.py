@@ -23,6 +23,7 @@ def dos_modelos(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("EODI_MODELO_EXPERTO", EXPERTO)
     monkeypatch.setenv(gasto_api.VARIABLE_ESTADO, str(tmp_path / "gasto_api.json"))
     monkeypatch.setenv(cliente.VARIABLE_SALDO, str(tmp_path / "saldo_api.json"))
+    monkeypatch.setenv(cliente.VARIABLE_CLAVE, str(tmp_path / "clave_api.json"))
     monkeypatch.delenv(coste.VARIABLE_TOPE_MENSUAL, raising=False)
 
 
@@ -219,6 +220,33 @@ def test_saldo_agotado_un_aviso_por_episodio(tmp_path: Path) -> None:
     _llamada(almacen, "2999-01-01T00:00:00Z", 0.001)
     assert gasto_api.revisar(almacen, AHORA, avisos) == []
     assert json.loads((tmp_path / "saldo_api.json").read_text(encoding="utf-8")) == {}
+
+
+def test_clave_no_valida_un_aviso_por_episodio(tmp_path: Path) -> None:
+    # 30 de noviembre de 2026: «invalid x-api-key» desde las 19:20 UTC y ningún aviso propio.
+    almacen = Almacen.abrir()
+    avisos = Avisos()
+    with pytest.raises(cliente.ErrorDefinitivo) as error:
+        _cliente_con(401, {"error": {
+            "type": "authentication_error", "message": "invalid x-api-key",
+        }}).mensaje({})  # fmt: skip
+    assert not isinstance(error.value, cliente.ErrorSaldo)
+    anotado = json.loads((tmp_path / "clave_api.json").read_text(encoding="utf-8"))
+    assert anotado["desde"] and "authentication_error" in anotado["motivo"]
+    assert gasto_api.revisar(almacen, AHORA, avisos) == [gasto_api.TITULO_CLAVE]
+    assert "EODI_EXTRACTOR_CLAVE" in avisos.enviados[0][1]
+    assert gasto_api.revisar(almacen, AHORA, avisos) == []
+    # Una petición inválida no es de la clave.
+    with pytest.raises(cliente.ErrorDefinitivo):
+        _cliente_con(400, {"error": {"type": "invalid_request_error", "message": "x"}}).mensaje({})
+    assert (
+        json.loads((tmp_path / "clave_api.json").read_text(encoding="utf-8"))["motivo"]
+        == (anotado["motivo"])
+    )
+    # Clave nueva: una llamada después cierra el episodio; el siguiente vuelve a avisar.
+    _llamada(almacen, "2999-01-01T00:00:00Z", 0.001)
+    assert gasto_api.revisar(almacen, AHORA, avisos) == []
+    assert json.loads((tmp_path / "clave_api.json").read_text(encoding="utf-8")) == {}
 
 
 def test_sin_token_de_ntfy_no_se_avisa_ni_se_anota() -> None:
