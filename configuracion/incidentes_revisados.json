@@ -875,6 +875,16 @@
       "antes_en": "EODI-2026-00923",
       "motivo": "el mismo suceso: los dos misiles Kh-101 y el dron rusos que entraron en Polonia la mañana del viernes 20 de noviembre de 2026 (EODI-2026-00903). El control de las fichas fundió EODI-2026-00959, 00970 y 00979 en EODI-2026-00923, el aviso a la policía por un objeto sobre una universidad de Rzeszów, cuando esa ficha ya llevaba por error las noticias de los misiles («At a press conference on Friday, Tusk said he had spoken with Mark Rutte after the morning incident», albeu.com, en EODI-2026-00959); salen de ella y van a su suceso (revisado el 27 de noviembre de 2026)",
       "motivo_en": "the same event: the two Russian Kh-101 missiles and the drone that entered Poland on the morning of Friday 20 November 2026 (EODI-2026-00903). The record check merged EODI-2026-00959, 00970 and 00979 into EODI-2026-00923, the report to the police about an object over a university in Rzeszów, when that record already carried the missile reports by mistake («At a press conference on Friday, Tusk said he had spoken with Mark Rutte after the morning incident», albeu.com, in EODI-2026-00959); they leave it and go to their event (reviewed on 27 November 2026)"
+    },
+    {
+      "revisado_el": "2026-11-30",
+      "registros": [
+        "EODI-2026-00821",
+        "EODI-2026-01052"
+      ],
+      "conserva": "EODI-2026-00821",
+      "motivo": "el mismo suceso: los drones sobre RAF Lakenheath del viernes 13 de noviembre de 2026 (EODI-2026-00821). EODI-2026-01052 es el teletipo de PA Media/dpa del 29 y el 30 de noviembre sobre la información del Financial Times del 28 («U.S. forces repelled half a dozen drones when they swarmed a U.K. military base earlier this month», columbian.com y hawaiitribune-herald.com; «The U.S. Air Force issued a statement on Nov. 13 saying that it was responding to \"suspected unauthorized drone activity\" over Royal Air Force (RAF) Lakenheath»): salió con la fecha de su publicación. Una noticia posterior es del suceso que cuenta (docs/definicion_suceso.md) (revisado el 30 de noviembre de 2026)",
+      "motivo_en": "the same event: the drones over RAF Lakenheath on Friday 13 November 2026 (EODI-2026-00821). EODI-2026-01052 is the PA Media/dpa wire story of 29 and 30 November on the Financial Times report of the 28th («U.S. forces repelled half a dozen drones when they swarmed a U.K. military base earlier this month», columbian.com and hawaiitribune-herald.com; «The U.S. Air Force issued a statement on Nov. 13 saying that it was responding to \"suspected unauthorized drone activity\" over Royal Air Force (RAF) Lakenheath»): it came out with its publication date. A later report belongs to the event it is about (docs/definicion_suceso.md) (reviewed on 30 November 2026)"
     }
   ],
   "reextraer": [
@@ -8646,6 +8656,14 @@
       "motivo": {
         "es": "La frase de la ministra de Exteriores Oana Ţoiu («Este inadmisibil şi intolerabil ca Federaţia Rusă să continue să încalce spaţiul aerian al României», europafm.ro) habla de las violaciones repetadas del espacio aéreo; el mismo comunicado dice que las investigaciones de los drones derribados el 25 y el 26 de julio de 2026 siguen en curso y que la protesta se basará en ellas: no atribuye este dron (revisado el 27 de noviembre de 2026).",
         "en": "The sentence by Foreign Minister Oana Ţoiu («Este inadmisibil şi intolerabil ca Federaţia Rusă să continue să încalce spaţiul aerian al României», europafm.ro) is about the repeated airspace violations; the same communiqué says the investigations into the drones shot down on 25 and 26 July 2026 are still under way and that the protest will be based on them: it does not attribute this drone (reviewed on 27 November 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-01052",
+      "fuente": "gdelt-6f17c3cc89295d0c",
+      "motivo": {
+        "es": "La nota de military.com del 30 de noviembre de 2026 sobre las dimisiones en Google DeepMind por el uso militar de sus sistemas habla de eso y de una entrevista con el director de Draganfly; no cuenta los drones de RAF Lakenheath. Entró porque el candidato agrupa las noticias por el punto en que GDELT las sitúa (Londres) y el tema militar (revisado el 30 de noviembre de 2026).",
+        "en": "The military.com article of 30 November 2026 on the resignations at Google DeepMind over the military use of its systems is about that and an interview with the head of Draganfly; it does not report the drones at RAF Lakenheath. It came in because the candidate groups articles by the point where GDELT places them (London) and the military theme (reviewed on 30 November 2026)."
       }
     }
   ],

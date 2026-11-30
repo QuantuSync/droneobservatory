@@ -136,6 +136,12 @@ class Validada:
     motivos: list[str] = field(default_factory=list)
     titulo_es: str = ""
     titulo_en: str = ""
+    # Las frases literales de los campos que no pasan por poca confianza: no dan su valor, pero
+    # lo que escriben sigue siendo de la fuente. El inicio de EODI-2026-01052 («swarmed a U.K.
+    # military base earlier this month», confianza 0,4) se descartaba con su frase, y la ficha
+    # salía con la fecha de la noticia sin que nada supiera que el suceso era anterior
+    # (fechas.inicio_de_ficha).
+    frases_descartadas: list[str] = field(default_factory=list)
 
     @property
     def publicable(self) -> bool:
@@ -339,6 +345,9 @@ def validar(ficha: dict[str, Any], contexto: Contexto) -> Validada:
             continue
         if confianza < UMBRAL_CONFIANZA:
             resultado.motivos.append(f"{nombre}: confianza baja")
+            textos_ = contexto.notas if campo.get("paso") and contexto.notas else contexto.textos
+            if _frase_valida(campo, textos_) is None:
+                resultado.frases_descartadas.append(" ".join(str(campo["frase"]).split()))
             continue
         if isinstance(campo.get("frase"), str) and len(campo["frase"].split()) > MAX_PALABRAS_FRASE:
             # Una frase más larga se recorta a sus primeras 25 palabras: sigue siendo cita literal.

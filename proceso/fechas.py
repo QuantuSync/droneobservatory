@@ -78,6 +78,18 @@ _ENLACES = frozenset({"de", "of", "di", "do", "da", "del", "the", "den", "d"})
 MARCA_PASADO = "suceso anterior a la publicación, entre el "
 _VENTANA = re.compile(re.escape(MARCA_PASADO) + r"(\d{4}-\d{2}-\d{2}) y el (\d{4}-\d{2}-\d{2})")
 DIAS_PASADO = 10
+# El motivo de un inicio fechado por la publicación cuando una frase dice que el suceso fue antes
+# sin decir cuándo («earlier this month», «el mes pasado»: `pasado_anterior`). La fecha sigue
+# siendo la de la noticia, pero la ficha queda marcada como retrospectiva (`retrospectiva`):
+# se retiene, se pregunta su fecha y se une a la ficha del suceso que vuelve a contar
+# (EODI-2026-01052, el teletipo del 29 de noviembre de 2026 sobre los drones del 13 en RAF
+# Lakenheath, EODI-2026-00821).
+MARCA_ANTERIOR = "el suceso es anterior a la nota y ninguna frase dice qué día"
+_EXPRESION_ANTERIOR = re.compile(r"«([^»]*)»[^«]*" + re.escape(MARCA_ANTERIOR))
+# Un día escrito antes del comienzo del registro no es el de un suceso que llega por una noticia
+# de hoy: es el de una foto de archivo o un antecedente («An entrance gate for RAF Lakenheath …
+# on June 15, 2020», pie de foto de la nota de EODI-2026-01052).
+PRIMER_DIA_REGISTRO = date(2025, 1, 1)
 
 
 def _normal(texto: str) -> str:
@@ -616,6 +628,10 @@ def resolver(
     if pasado is not None:
         # «La semana pasada»: el suceso no es del día de la nota.
         return pasado
+    anterior = _resolucion_anterior(frases, publicacion, zona_medio, corregido=True)
+    if anterior is not None:
+        # «Earlier this month»: tampoco, y no se sabe el día.
+        return anterior
     if (
         valor is not None
         and precision in {"minuto", "hora"}
@@ -719,6 +735,32 @@ def _resolucion_pasado(frases: list[str], publicacion: datetime, zona_medio: Zon
     return None
 
 
+def _resolucion_anterior(frases: list[str], publicacion: datetime, zona_medio: ZoneInfo,
+                         corregido: bool) -> Resolucion | None:  # fmt: skip
+    """La fecha de publicación, marcada con la expresión que dice que el suceso fue antes sin
+    decir cuándo (`pasado_anterior`, MARCA_ANTERIOR), o None si ninguna frase la lleva."""
+    for frase in frases:
+        expresion = pasado_anterior(frase)
+        if expresion is None:
+            continue
+        publicado = publicacion.astimezone(zona_medio).strftime("%Y-%m-%d %H:%M")
+        return Resolucion(
+            publicacion.astimezone(UTC), "aproximada", PUBLICACION,
+            f"«{expresion}» en una nota publicada el {publicado} (hora local del medio): "
+            f"{MARCA_ANTERIOR}",
+            corregido=corregido,
+        )  # fmt: skip
+    return None
+
+
+def anterior_del_motivo(incidente: dict[str, Any]) -> str | None:
+    """La expresión que marcó el inicio como de un suceso anterior a la nota (MARCA_ANTERIOR),
+    o None."""
+    origen = (incidente.get("tiempo") or {}).get("origen_inicio") or {}
+    hallada = _EXPRESION_ANTERIOR.search(str(origen.get("motivo") or ""))
+    return hallada.group(1) if hallada else None
+
+
 def _momento(texto: str) -> datetime:
     return datetime.fromisoformat(texto.replace("Z", "+00:00")).astimezone(UTC)
 
@@ -748,11 +790,14 @@ def inicio_de_ficha(
     pais_suceso: str | None,
     lat: float | None = None,
     lon: float | None = None,
+    descartadas: list[str] | None = None,
 ) -> Resolucion:
     """El inicio del incidente que sale de su ficha validada, comprobado con su frase.
 
     `articulos` son los del candidato (con fecha, país del medio, idioma y titular). Sin
     inicio en la ficha, la fecha es la del primer artículo: la de publicación, aproximada.
+    `descartadas` son las frases literales de los campos que no pasaron por poca confianza
+    (Validada.frases_descartadas): no dan un día, pero sí que el suceso fue antes de la nota.
     """
     por_url = {a["url"]: a for a in articulos}
     zona_suceso = zona(pais_suceso, lat, lon) or ZoneInfo("UTC")
@@ -764,7 +809,8 @@ def inicio_de_ficha(
         medio = zona(primero.get("pais")) if primero else None
         frases_ficha = [str(c.get("frase") or "") for c in campos.values() if c.get("frase")]
         frases_ficha += [str(a.get("titular") or "") for a in articulos if a.get("titular")]
-        pasado = _resolucion_pasado(frases_ficha, publicacion, medio or zona_suceso, False)
+        con_descartadas = frases_ficha + list(descartadas or [])
+        pasado = _resolucion_pasado(con_descartadas, publicacion, medio or zona_suceso, False)
         if pasado is not None:
             return pasado
         local = publicacion.astimezone(medio or zona_suceso).strftime("%Y-%m-%d %H:%M")
@@ -777,7 +823,7 @@ def inicio_de_ficha(
             lectura.dia
             for frase in frases_ficha
             for lectura in leer(frase, publicacion, medio or zona_suceso, idioma)
-            if lectura.origen == EXPLICITA and lectura.dia < hoy
+            if lectura.origen == EXPLICITA and PRIMER_DIA_REGISTRO <= lectura.dia < hoy
         }
         if len(escritos) == 1:
             dia = next(iter(escritos))
@@ -787,6 +833,9 @@ def inicio_de_ficha(
                 f"{local}, hora local del medio)",
                 corregido=True,
             )  # fmt: skip
+        anterior = _resolucion_anterior(con_descartadas, publicacion, medio or zona_suceso, False)
+        if anterior is not None:
+            return anterior
         return Resolucion(
             publicacion, "aproximada", PUBLICACION,
             f"la ficha no da el inicio: fecha de publicación de la primera nota ({local}, hora "
@@ -935,7 +984,9 @@ def retrospectiva(incidente: dict[str, Any]) -> str | None:
         for expresion in _anteriores():
             if _contiene(frase, expresion) >= 0:
                 return expresion
-    return None
+    # La frase que lo dice puede no ser la cita de ninguna fuente (la del inicio que no pasó por
+    # poca confianza, EODI-2026-01052): el inicio la lleva en su motivo.
+    return anterior_del_motivo(incidente)
 
 
 def _mes_anterior(incidente: dict[str, Any], fuente: dict[str, Any]) -> tuple[str, int] | None:

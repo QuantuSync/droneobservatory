@@ -1,0 +1,4424 @@
+{
+ "descripcion": "EODI-2026-01052 (nota) y EODI-2026-00821 (suceso) tal como estaban en la base el 30 de noviembre de 2026 a las 18:50 UTC, con números que ninguna revisión conoce (09952 y 09821). A la nota se le quitó la fuente de military.com, que no habla del suceso.",
+ "nota": {
+  "afirmaciones": [
+   {
+    "campo": "dron_estatal",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": true
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": true
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "England"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-af9f580fddd21e7e",
+    "valor": "sobrevuelo"
+   }
+  ],
+  "consecuencias": {
+   "cierre": {
+    "valor": "desconocido"
+   }
+  },
+  "control": {
+   "alta": {
+    "precision": "minuto",
+    "valor": "2026-11-30T01:17Z"
+   },
+   "candidato": "CAND-20261130T0000-gkg:4:51.5000:-0.1167:GB:London-militar",
+   "huella_fuentes": "0d1a52ba1d812d155b3c292d0af6b93ae7a66f682d4d8947dea90706efb4be00",
+   "modelos": {
+    "dron_estatal": "proveedor-sonnet-5-5",
+    "drones": "proveedor-sonnet-5-5",
+    "es_incidente": "proveedor-sonnet-5-5",
+    "lugar_nuevo": "proveedor-sonnet-5-5",
+    "lugar_suceso": "proveedor-sonnet-5-5",
+    "objetivo_categoria": "proveedor-sonnet-5-5",
+    "objetivo_conocido": "proveedor-sonnet-5-5",
+    "objetivo_nombre": "proveedor-sonnet-5-5",
+    "pais": "proveedor-sonnet-5-5",
+    "presencia_dron": "proveedor-sonnet-5-5",
+    "tipo": "proveedor-sonnet-5-5"
+   },
+   "ultima_actualizacion": {
+    "precision": "minuto",
+    "valor": "2026-11-30T15:17Z"
+   },
+   "version_extractor": "ficha/5"
+  },
+  "drones": {
+   "numero": "desconocido"
+  },
+  "estado": {
+   "actual": "notificado",
+   "historial": [
+    {
+     "estado": "notificado",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-11-30T00:00Z"
+     },
+     "fuente_id": "gdelt-30b5c784f5d54101"
+    }
+   ]
+  },
+  "fuentes": [
+   {
+    "credibilidad": 3,
+    "enlace": "https://columbian.com/news/2026/nov/29/u-s-forces-repelled-suspected-iranian-drones-at-u-k-air-base",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-30T00:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "U.S. forces repelled suspected Iranian drones at U.K. air base",
+    "id": "gdelt-30b5c784f5d54101",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "columbian.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "dron_estatal",
+     "drones",
+     "es_incidente",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://hawaiitribune-herald.com/2026/11/30/nation-world-news/us-forces-repelled-suspected-iranian-drone-attack-at-uk-air-base",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-30T11:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "An entrance gate for RAF (Royal Air Force) Lakenheath, home of the U.S. Air Force's 48th Fighter Wing, near the village of Lakenheath, England",
+    "id": "gdelt-af9f580fddd21e7e",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "hawaiitribune-herald.com",
+    "publica": true,
+    "replicas": 0
+   }
+  ],
+  "id": "EODI-2026-09952",
+  "lugar": {
+   "geocodificacion": "nomenclator",
+   "nivel": "instalacion",
+   "pais": "GB",
+   "punto": {
+    "lat": 52.4047,
+    "lon": 0.55783
+   },
+   "radio_km": 5.0,
+   "region": "England",
+   "suceso": "RAF Lakenheath"
+  },
+  "objetivo": {
+   "categoria": "aeropuerto",
+   "nombre": "RAF Lakenheath",
+   "oaci": "EGUL"
+  },
+  "presencia_dron": "no_confirmada",
+  "pruebas": {
+   "dron_estatal": true,
+   "entrada_exterior": false,
+   "evidencia": []
+  },
+  "tiempo": {
+   "inicio": {
+    "precision": "aproximada",
+    "valor": "2026-11-30T00:00Z"
+   },
+   "origen_inicio": {
+    "motivo": "la ficha no da el inicio: fecha de publicación de la primera nota (2026-11-30 00:00, hora local del medio)",
+    "tipo": "publicacion"
+   }
+  },
+  "tipo": "sobrevuelo",
+  "titulo": {
+   "en": "Suspected drones repelled at RAF Lakenheath air base",
+   "es": "Posibles drones sospechosos de origen iraní repelidos en la base aérea RAF Lakenheath"
+  },
+  "zona": {
+   "grupo": "interior",
+   "motivo": "lejos_de_la_frontera"
+  }
+ },
+ "suceso": {
+  "afirmaciones": [
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-0b1599da036d6342",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0b1599da036d6342",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0b1599da036d6342",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-0b1599da036d6342",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e77d69bf2f46b9e0",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-0b1599da036d6342",
+    "valor": true
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e77d69bf2f46b9e0",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-0b1599da036d6342",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-0b1599da036d6342",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0b1599da036d6342",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-e525610e4688a9cc",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "2026-11-13T17:30"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "hora"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.36,
+     "lon": 0.49,
+     "nombre": "RAF Mildenhall",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Mildenhall",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "RAF Mildenhall"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-8ac92a4fbdf124cd",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3ac1bcc1d7876c7d",
+    "valor": true
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-3ac1bcc1d7876c7d",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-3ac1bcc1d7876c7d",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-3ac1bcc1d7876c7d",
+    "valor": "GB"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-3ac1bcc1d7876c7d",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-c0bfeb4b81648ccb",
+    "valor": true
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-c0bfeb4b81648ccb",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-c0bfeb4b81648ccb",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-c0bfeb4b81648ccb",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-c0bfeb4b81648ccb",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-c0bfeb4b81648ccb",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-c0bfeb4b81648ccb",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-c0bfeb4b81648ccb",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-c0bfeb4b81648ccb",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-f8f66b2615692132",
+    "valor": true
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-764fb735f098f74e",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-764fb735f098f74e",
+    "valor": true
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-f8f66b2615692132",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.75,
+    "fuente_id": "gdelt-f8f66b2615692132",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-f8f66b2615692132",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-b4830fe3146a210b",
+    "valor": true
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-b4830fe3146a210b",
+    "valor": {
+     "nivel": "pais",
+     "nombre": "UK",
+     "pais": "GB",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-b4830fe3146a210b",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-b4830fe3146a210b",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-b4830fe3146a210b",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-b4830fe3146a210b",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-b4830fe3146a210b",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "England"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-716a51618b995fd8",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-f8f66b2615692132",
+    "valor": true
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-f8f66b2615692132",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-f8f66b2615692132",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-f8f66b2615692132",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": {
+     "max": 1,
+     "min": 1
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.41,
+     "lon": 0.56,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": "GB"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-2ef31724a42d1bf3",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": true
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.75,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "hora"
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "RAF Mildenhall"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-0a7059353d7954c5",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": "dia"
+   },
+   {
+    "campo": "localidad",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": "Lakenheath"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": "Real Fuerza Aérea de Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.75,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-695216d869d138bb",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": {
+     "max": 1,
+     "min": 1
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.41,
+     "lon": 0.56,
+     "nombre": "RAF di Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF di Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": "RAF di Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": "GB"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-69ffbe9aab494205",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-ada8e9468187b86a",
+    "valor": true
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-ada8e9468187b86a",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.41,
+     "lon": 0.56,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-ada8e9468187b86a",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-ada8e9468187b86a",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-ada8e9468187b86a",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-ada8e9468187b86a",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-ada8e9468187b86a",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-ada8e9468187b86a",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-ada8e9468187b86a",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "Royal Air Force (RAF) Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "Royal Air Force (RAF) Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": "Royal Air Force (RAF) Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": "GB"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-5ce5e6a815674c47",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.41,
+     "lon": 0.56,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-196035fb2cd4c3a3",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-97930ff852030684",
+    "valor": true
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-97930ff852030684",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-97930ff852030684",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-97930ff852030684",
+    "valor": true
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-97930ff852030684",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-97930ff852030684",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-97930ff852030684",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-97930ff852030684",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": {
+     "max": 10,
+     "min": 2
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.41,
+     "lon": 0.56,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "Inglaterra"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-e3cac84e66a6d679",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-ed9416a3a54def7d",
+    "valor": true
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.5,
+    "fuente_id": "gdelt-ed9416a3a54def7d",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-ed9416a3a54def7d",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "England"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-ed9416a3a54def7d",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-ed9416a3a54def7d",
+    "valor": true
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-ed9416a3a54def7d",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-ed9416a3a54def7d",
+    "valor": "GB"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-ed9416a3a54def7d",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": true
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": ""
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": [
+     "inhibicion"
+    ]
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "England"
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-afb8c6a7372a010a",
+    "valor": [
+     "inhibicion"
+    ]
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": true
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-92efa57cc6544533",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 1.0,
+    "fuente_id": "gdelt-497a329d9c320721-declaracion-3",
+    "valor": "confirmada"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "England"
+    }
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-d60e27dc53d33811",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.93,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": true
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": ""
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": [
+     "inhibicion"
+    ]
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": true
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": true
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": "GB"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-9c47ac8f836f56f4",
+    "valor": true
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.41,
+     "lon": 0.56,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-fac38d45582974df",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "England"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": true
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-3851d8771a85250c",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": "dia"
+   },
+   {
+    "campo": "localidad",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": "Lakenheath"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "England"
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": [
+     "inhibicion"
+    ]
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-07d67b58132af1d0",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": true
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "Lakenheath airbase",
+     "pais": "GB",
+     "region": "England"
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": [
+     "inhibicion"
+    ]
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-bfb341298eba805d",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": true
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "England"
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": [
+     "inhibicion"
+    ]
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-005741fd8559cf8a",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.55,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": "2026-11-28"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.55,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.409,
+     "lon": 0.561,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-f41e2afe8f6c4690",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.41,
+     "lon": 0.56,
+     "nombre": "Royal Air Force (RAF) Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "Royal Air Force (RAF) Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": [
+     "inhibicion"
+    ]
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": "Royal Air Force (RAF) Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.85,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-d356d1a2acbf30fe",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.41,
+     "lon": 0.56,
+     "nombre": "Royal Air Force (RAF) Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "Royal Air Force (RAF) Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": "Royal Air Force (RAF) Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-52347d320d78a5f6",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.41,
+     "lon": 0.56,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": ""
+    }
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-611042009153719d",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "drones",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": {
+     "max": 6,
+     "min": 6
+    }
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": "2026-11-13"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_nuevo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": {
+     "categoria": "base_militar",
+     "lat": 52.42,
+     "lon": 0.56,
+     "nombre": "RAF Lakenheath",
+     "pais": "GB"
+    }
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": {
+     "nivel": "instalacion",
+     "nombre": "RAF Lakenheath",
+     "pais": "GB",
+     "region": "Suffolk"
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": [
+     "inhibicion"
+    ]
+   },
+   {
+    "campo": "objetivo_categoria",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": "base_militar"
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": false
+   },
+   {
+    "campo": "objetivo_nombre",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": "RAF Lakenheath"
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": "GB"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-bc08f0abac2a9c60",
+    "valor": "sobrevuelo"
+   }
+  ],
+  "consecuencias": {
+   "cierre": {
+    "valor": "desconocido"
+   }
+  },
+  "control": {
+   "alta": {
+    "precision": "minuto",
+    "valor": "2026-11-13T22:17Z"
+   },
+   "candidato": "CAND-20261113T2115-EGUL-aeropuerto",
+   "huella_fuentes": "3265dea0e623d8844852ae88b06d14e203b3cdf46e65f8db4f509df6bd283816",
+   "modelos": {
+    "es_incidente": "proveedor-haiku-5-5",
+    "inicio": "proveedor-haiku-5-5",
+    "inicio_precision": "proveedor-haiku-5-5",
+    "lugar_suceso": "proveedor-haiku-5-5",
+    "objetivo_categoria": "proveedor-haiku-5-5",
+    "objetivo_conocido": "proveedor-haiku-5-5",
+    "objetivo_nombre": "proveedor-haiku-5-5",
+    "pais": "proveedor-haiku-5-5",
+    "presencia_dron": "proveedor-haiku-5-5",
+    "tipo": "proveedor-haiku-5-5"
+   },
+   "ultima_actualizacion": {
+    "precision": "minuto",
+    "valor": "2026-11-30T15:17Z"
+   },
+   "version_extractor": "ficha/5"
+  },
+  "drones": {
+   "numero": "desconocido"
+  },
+  "estado": {
+   "actual": "confirmado",
+   "historial": [
+    {
+     "estado": "notificado",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-11-13T21:15Z"
+     },
+     "fuente_id": "gdelt-0b1599da036d6342"
+    },
+    {
+     "estado": "confirmado",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-11-13T21:15Z"
+     },
+     "fuente_id": "gdelt-0b1599da036d6342-declaracion-2"
+    }
+   ]
+  },
+  "fuentes": [
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://winnipegfreepress.com/world/2026/11/13/drone-activity-over-us-base-in-britain-prompts-security-response-us-military-says",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T21:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Drone activity over US base in Britain prompts security response, US military says",
+    "id": "gdelt-3ac1bcc1d7876c7d",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "winnipegfreepress.com",
+    "publica": true,
+    "replicas": 13
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://bbc.co.uk/news/articles/c6jd75geegzyo",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T21:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "The US Air Force said it responded to \"suspected unauthorised drone activity\" over RAF Lakenheath in Suffolk on Friday evening.",
+    "id": "gdelt-0b1599da036d6342",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "bbc.co.uk",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://bbc.co.uk/news/articles/c6jd75geegzyo",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T21:15Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "A Ministry of Defence spokesperson told the BBC it was \"coordinating with all relevant parties\"",
+    "id": "gdelt-0b1599da036d6342-declaracion-2",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministry of Defence (declaración oficial citada en bbc.co.uk)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://eadt.co.uk/news/26729041.suspected-drone-activity-raf-lakenheath-suffolk",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T21:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Suspected drone activity over RAF Lakenheath in Suffolk",
+    "id": "gdelt-cb92909491b2ed1e",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "eadt.co.uk",
+    "publica": true,
+    "replicas": 1
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://cyprus-mail.com/2026/11/13/us-air-force-responds-to-suspected-drone-activity-over-raf-lakenheath-base-in-uk",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T21:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US air force responds to suspected drone activity over RAF Lakenheath base in UK",
+    "id": "gdelt-43dd3f27d9a1a7de",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "cyprus-mail.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "objetivo_categoria",
+     "objetivo_nombre"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://theguardian.com/uk-news/2026/nov/13/us-air-force-responds-to-suspected-drone-activity-at-raf-lakenheath",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T21:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Sirens were heard at RAF Lakenheath in Suffolk, one of several airbases in the UK used by the US military.",
+    "id": "gdelt-e77d69bf2f46b9e0",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "theguardian.com",
+    "publica": true,
+    "replicas": 1
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://bbc.co.uk/news/articles/cwj3k1g55nypo",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T21:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Suspected drone at RAF Lakenheath is not a public threat, says MP",
+    "id": "gdelt-47d71d791c663c03",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "bbc.co.uk",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://inewsgr.com/97/seirines-ichisan-se-amerikanikes-vaseis-sti-vretania--ypopti-drastiriotita-apo-drones-sti-RAF-Lakenheath.htm",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T21:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Σειρήνες ήχησαν σε αμερικανικές βάσεις στη Βρετανία – Ύποπτη δραστηριότητα από drones στη RAF Lakenheath",
+    "id": "gdelt-63bf2bb8a7f2e818",
+    "idioma": "el",
+    "interna_fuera_de_ucrania": false,
+    "medio": "inewsgr.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://arabnews.com/world/us-air-force-responds-to-suspected-drone-activity-over-uk-base-3011728",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T22:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US air force responds to suspected drone activity over UK base.",
+    "id": "gdelt-8ac92a4fbdf124cd",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "arabnews.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://manchestereveningnews.co.uk/news/uk-news/raf-lakenheath-put-alert-after-34910799",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T22:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "RAF Lakenheath put on alert after suspected unauthorised drone activity",
+    "id": "gdelt-fe179a40accbead6",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "manchestereveningnews.co.uk",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://naftemporiki.gr/kosmos/2188961/vretania-o-amerikanikos-stratos-antapokrithike-se-ypopti-drastiriotita-drone-sti-vasi-raf-lakenheath",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T22:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Βρετανία: Ο αμερικανικός στρατός ανταποκρίθηκε σε ύποπτη δραστηριότητα drone στη βάση RAF Lakenheath",
+    "id": "gdelt-35ca245485f5b2fb",
+    "idioma": "el",
+    "interna_fuera_de_ucrania": false,
+    "medio": "naftemporiki.gr",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://zazoom.it/2026-11-13/russia-e-nato-giornata-di-tensione-dalla-finlandia-e-droni-nel-baltico-cosa-sta-succedendo/19926145",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T22:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Russia e Nato giornata di tensione | dalla Finlandia e droni nel Baltico cosa sta succedendo",
+    "id": "gdelt-a1672e15f3a93c2d",
+    "idioma": "it",
+    "interna_fuera_de_ucrania": false,
+    "medio": "zazoom.it",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://sapo.pt/artigo/forca-aerea-norte-americana-responde-a-suspeita-de-drone-nao-autorizado-em-base-militar-no-reino-unido-6af786668caa48e7bea9dfa6",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T22:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "na base aérea de RAF Lakenheath, em Suffolk, no leste de Inglaterra",
+    "id": "gdelt-e525610e4688a9cc",
+    "idioma": "pt",
+    "interna_fuera_de_ucrania": false,
+    "medio": "sapo.pt",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://dailystar.co.uk/news/latest-news/sirens-ring-out-over-raf-37876511",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T22:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Residents near RAF Mildenhall and RAF Lakenheath in Suffolk, along with RAF Feltwell over the border in Norfolk, reported hearing the alarms on Friday evening.",
+    "id": "gdelt-0a7059353d7954c5",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "dailystar.co.uk",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://theaviationist.com/2026/11/13/raf-lakenheath-sounds-alarm-drone-activity",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T22:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "RAF Lakenheath Sounds Alarm After Suspected Unauthorized Drone Activity",
+    "id": "gdelt-0d6b171e154137a0",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "theaviationist.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://vanguardngr.com/2026/11/us-says-forces-responded-to-suspected-drone-activity-over-base-in-britain",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T22:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US says forces responded to suspected drone activity over base in Britain",
+    "id": "gdelt-fa75ddf62fc0e645",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "vanguardngr.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://lbc.co.uk/article/raf-lakenheath-suffolk-latest-us-military-5HjdmMJ_2",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T23:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "RAF Lakenheath in Suffolk responded to 'suspected drone activity', US military says",
+    "id": "gdelt-3ea33c1ba835739e",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "lbc.co.uk",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://inewsgr.com/375/amerikanikos-stratos-kai-ypopti-drastiriotita-drone-sti-vretaniki-vasi-RAF-Lakenheath.htm",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T23:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Αμερικανικός στρατός και ύποπτη δραστηριότητα drone στη βρετανική βάση RAF Lakenheath",
+    "id": "gdelt-ddc1f94205821d04",
+    "idioma": "el",
+    "interna_fuera_de_ucrania": false,
+    "medio": "inewsgr.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "objetivo_categoria",
+     "objetivo_conocido"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://express.co.uk/news/uk/2266136/raf-base-lockdown-us-military",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T23:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "RAF base on lockdown as US military respond to 'unauthorised drone activity'",
+    "id": "gdelt-764fb735f098f74e",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "express.co.uk",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://zocalo.com.mx/misteriosos-drones-sobrevuelan-base-militar-en-gran-bretana-y-desatan-alerta-de-las-tropas-de-eu",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-13T23:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Misteriosos drones sobrevuelan base militar en Gran Bretaña y desatan alerta de las tropas de EU – Periódico Zócalo",
+    "id": "gdelt-aa2ca204828f8759",
+    "idioma": "es",
+    "interna_fuera_de_ucrania": false,
+    "medio": "zocalo.com.mx",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://sconeadvocate.com.au/story/9391547/us-responds-to-suspected-drone-activity-at-uk-air-base",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T00:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US Air Force personnel at an air base in the UK have responded to \"suspected ‌unauthorised drone activity\"",
+    "id": "gdelt-f8f66b2615692132",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "sconeadvocate.com.au",
+    "publica": true,
+    "replicas": 6
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://sconeadvocate.com.au/story/9391547/us-responds-to-suspected-drone-activity-at-uk-air-base",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T00:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Britain's Ministry of Defence said US Air Force Security Forces personnel had responded to reports of unauthorised drone activity and that the situation had been",
+    "id": "gdelt-f8f66b2615692132-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministry of Defence (declaración oficial citada en sconeadvocate.com.au)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://lastampa.it/esteri/2026/11/13/news/droni-sospetti-base-militare-usa-gran-bretagna-lakenheath-intervento-americano-15797834",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T00:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "nei pressi della base RAF di Lakenheath, nel Suffolk, nell'Inghilterra orientale",
+    "id": "gdelt-c0bfeb4b81648ccb",
+    "idioma": "it",
+    "interna_fuera_de_ucrania": false,
+    "medio": "lastampa.it",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://redstate.com/wardclark/2026/11/13/unauthorized-drones-trigger-real-world-shelter-alert-at-us-base-in-britain-n2209384",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T01:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Unauthorized Drones Trigger â€˜Real Worldâ€™ Shelter Alert at UK Base Hosting US Forces",
+    "id": "gdelt-b4830fe3146a210b",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "redstate.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://rnz.co.nz/news/world/2591774/us-air-force-responds-to-suspected-drone-activity-over-uk-air-base",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T02:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US Air Force personnel at the RAF Lakenheath base in Britain responded to \"suspected unauthorised drone activity\" on Friday evening",
+    "id": "gdelt-716a51618b995fd8",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "rnz.co.nz",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://rnz.co.nz/news/world/2591774/us-air-force-responds-to-suspected-drone-activity-over-uk-air-base",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T02:45Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "US Air Force personnel at the RAF Lakenheath base in Britain responded to \"suspected unauthorised drone activity\" on Friday evening",
+    "id": "gdelt-716a51618b995fd8-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "US Air Force (declaración oficial citada en rnz.co.nz)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://ynetnews.com/article/rjmwf11razl",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T02:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Drone threat triggers security response at US air base in Britain, third incident in",
+    "id": "gdelt-8b7965d4600b452f",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "ynetnews.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://ziarulnational.md/fortele-aeriene-americane-au-intervenit-dupa-activitatea-suspecta-a-unor-drone-la-o-baza-din-marea-britanie",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T04:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Personalul Forţelor Aeriene ale SUA de la baza RAF Lakenheath din Marea Britanie a intervenit vineri seara",
+    "id": "gdelt-2ef31724a42d1bf3",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "ziarulnational.md",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://timesofindia.indiatimes.com/world/us/drone-sightings-trigger-security-response-at-us-airbase-in-britain-amid-spate-of-incidents/articleshow/135821301.cms",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T04:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Drone sightings trigger security response at US airbase in Britain amid spate of incidents",
+    "id": "gdelt-da3f4b2ca22ed791",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "indiatimes.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "localidad",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://spanish.xinhuanet.com/20261114/a5943c0c88cc4895a06ea54b0069cde8/c.html",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T05:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "en la base de la Real Fuerza Aérea (RFA) de Lakenheath en Suffolk, en el este de Inglaterra",
+    "id": "gdelt-695216d869d138bb",
+    "idioma": "es",
+    "interna_fuera_de_ucrania": false,
+    "medio": "xinhuanet.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://ilpost.it/2026/11/14/stati-uniti-drone-raf-lakenheath",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T07:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "nella base RAF di Lakenheath, una base dell’aeronautica militare britannica nel Suffolk",
+    "id": "gdelt-69ffbe9aab494205",
+    "idioma": "it",
+    "interna_fuera_de_ucrania": false,
+    "medio": "ilpost.it",
+    "publica": true,
+    "replicas": 1
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://ilpost.it/2026/11/14/stati-uniti-drone-raf-lakenheath",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T07:15Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Il ministero della Difesa del Regno Unito ha detto che tutto si è risolto.",
+    "id": "gdelt-69ffbe9aab494205-declaracion-2",
+    "idioma": "it",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministero della Difesa del Regno Unito (declaración oficial citada en ilpost.it)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://libertaddigital.com/defensa/2026-11-14/alerta-en-una-base-de-reino-unido-con-tropas-de-eeuu-por-drones-sospechosos-7491472",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T08:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "base de la Real Fuerza Aérea (RAF) en Lakenheath, situada en el condado inglés de Suffolk",
+    "id": "gdelt-ada8e9468187b86a",
+    "idioma": "es",
+    "interna_fuera_de_ucrania": false,
+    "medio": "libertaddigital.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://kyivpost.com/post/90107",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T09:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "The US Air Force responded to “suspicious unauthorized drone activity” over Royal Air Force (RAF) Lakenheath in Suffolk, England",
+    "id": "gdelt-5ce5e6a815674c47",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "kyivpost.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://artvoice.com/military-base-in-england-responds-to-suspected-drone-activity",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T22:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "suspected unauthorized drone activity over RAF Lakenheath, a US-used base in Suffolk, England",
+    "id": "gdelt-196035fb2cd4c3a3",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "artvoice.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://artvoice.com/military-base-in-england-responds-to-suspected-drone-activity",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-14T22:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Britain’s Ministry of Defence said it was coordinating with all relevant parties on the reports.",
+    "id": "gdelt-196035fb2cd4c3a3-declaracion-3",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministry of Defence (declaración oficial citada en artvoice.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://eadt.co.uk/news/26730417.raf-lakenheath-drone-scare-councillor-hopes-no-major-threat",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-16T08:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "RAF Lakenheath drone scare: Councillor hopes no major threat.",
+    "id": "gdelt-97930ff852030684",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "eadt.co.uk",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://ilmessaggero.it:443/mondo/base_usa_f35_allarme_droni_cosa_e_successo-9893469.html",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-16T13:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Il 13 novembre al personale militare statunitense di stanza presso la base RAF Lakenheath è stato ordinato di mettersi al riparo",
+    "id": "gdelt-e3cac84e66a6d679",
+    "idioma": "it",
+    "interna_fuera_de_ucrania": false,
+    "medio": "ilmessaggero.it",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "es_incidente",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://dailymail.com/news/article-16307669/Ex-British-Army-pilot-caused-drone-alert-RAF-Lakenheath.html",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-20T03:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "shortly before the alert went out at RAF Lakenheath.",
+    "id": "gdelt-ed9416a3a54def7d",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "dailymail.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://arabnews.com/world/us-military-repelled-drones-at-uk-air-base-this-month-ft-reports-3014346",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Arab News | US military repelled drones at UK air base this month, FT reports",
+    "id": "gdelt-84dd3eee21304d44",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "arabnews.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "medidas",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://centralwesterndaily.com.au/story/9399871/us-military-reportedly-repelled-drones-at-uk-air-base",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "The US military repelled a half dozen drones swarming Britain's RAF Lakenheath ‌base earlier in November",
+    "id": "gdelt-d60e27dc53d33811",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "centralwesterndaily.com.au",
+    "publica": true,
+    "replicas": 1
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://centralwesterndaily.com.au/story/9399871/us-military-reportedly-repelled-drones-at-uk-air-base",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:15Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Ministry of Defence ​Police and Suffolk Police worked closely with USAF Security Forces to respond to reports of unauthorised drone activity at RAF Lakenheath on",
+    "id": "gdelt-d60e27dc53d33811-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministry of Defence (declaración oficial citada en centralwesterndaily.com.au)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://inewsgr.com/441/ipa-apothisan-exi-drones-apo-ti-RAF-Lakenheath-sti-vretania--ypopsies-gia-syndesi-me-to-iran.htm",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "ΗΠΑ: Απώθησαν έξι drones από τη RAF Lakenheath στη Βρετανία – Υποψίες για σύνδεση με το Ιράν",
+    "id": "gdelt-497a329d9c320721",
+    "idioma": "el",
+    "interna_fuera_de_ucrania": false,
+    "medio": "inewsgr.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://inewsgr.com/441/ipa-apothisan-exi-drones-apo-ti-RAF-Lakenheath-sti-vretania--ypopsies-gia-syndesi-me-to-iran.htm",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:45Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "στις 13 Νοεμβρίου καταγράφηκαν αναφορές για μη εξουσιοδοτημένη δραστηριότητα drones στη RAF Lakenheath",
+    "id": "gdelt-497a329d9c320721-declaracion-3",
+    "idioma": "el",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministerio de Defensa del Reino Unido (declaración oficial citada en inewsgr.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://inewsgr.com/441/ipa-apothisan-exi-drones-apo-ti-RAF-Lakenheath-sti-vretania--ypopsies-gia-syndesi-me-to-iran.htm",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:45Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Η κατάσταση διευθετήθηκε γρήγορα και η βάση επέστρεψε στα συνήθη μέτρα ασφαλείας και προστασίας των δυνάμεών της",
+    "id": "gdelt-497a329d9c320721-declaracion-4",
+    "idioma": "el",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Υπουργείο Άμυνας της Βρετανίας (declaración oficial citada en inewsgr.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://jpost.com/international/article-916365",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "About six drones swarmed RAF Lakenheath in eastern England earlier this month and were never recovered after being repelled by US counter-drone equipment",
+    "id": "gdelt-92efa57cc6544533",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "jpost.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://jpost.com/international/article-916365",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:45Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "It said MoD Police and Suffolk Police worked closely with US Air Force security forces to respond to the incident, which was \"quickly resolved.\"",
+    "id": "gdelt-92efa57cc6544533-declaracion-2",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "UK Ministry of Defense (declaración oficial citada en jpost.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://jpost.com/international/article-916365",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:45Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "It said MoD Police and Suffolk Police worked closely with US Air Force security forces to respond to the incident, which was \"quickly resolved.\"",
+    "id": "gdelt-92efa57cc6544533-declaracion-4",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministerio de Defensa del Reino Unido (declaración oficial citada en jpost.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://news.az/news/us-military-repelled-drones-at-raf-base-report",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US military repelled drones at RAF base: Report",
+    "id": "gdelt-a5a4a1f3838f5353",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "news.az",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://whbl.com/2026/11/27/us-military-repelled-drones-at-raf-base-ft-reports",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T07:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US military repelled drones at UK airbase this month, FT reports",
+    "id": "gdelt-e139049bc2988665",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "whbl.com",
+    "publica": true,
+    "replicas": 2
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "lugar_suceso",
+     "medidas",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://samaa.tv/2087361172-us-military-repels-drones-at-british-airbase",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T08:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "The US military repelled a half dozen drones swarming Britain's RAF Lakenheath base earlier ​this month, the Financial Times reported on Saturday",
+    "id": "gdelt-9c47ac8f836f56f4",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "samaa.tv",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://samaa.tv/2087361172-us-military-repels-drones-at-british-airbase",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T08:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "to respond to reports of unauthorised drone activity at RAF Lakenheath on 13 November",
+    "id": "gdelt-9c47ac8f836f56f4-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministry of Defence (declaración oficial citada en samaa.tv)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "medidas"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://economictimes.indiatimes.com/news/defence/us-military-repelled-drones-at-britains-raf-lakenheath-airbase-this-month-report/articleshow/136241427.cms",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T08:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "the US military neutralised a drone swarm at RAF Lakenheath with counter-drone technology",
+    "id": "gdelt-afb8c6a7372a010a",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "indiatimes.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://economictimes.indiatimes.com/news/defence/us-military-repelled-drones-at-britains-raf-lakenheath-airbase-this-month-report/articleshow/136241427.cms",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T08:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "The UK’s Ministry of Defence confirmed a coordinated response with US Air Force Security Forces.",
+    "id": "gdelt-afb8c6a7372a010a-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministry of Defence (declaración oficial citada en indiatimes.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://cnbc.com/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month-ft-reports.html",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T08:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "U.S. military repelled drones at UK airbase this month, FT reports",
+    "id": "gdelt-f135e636446c79c9",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "cnbc.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://tribune.com.pk/story/2642797/us-forces-drove-off-drones-at-british-air-base-financial-times-reports",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T09:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US forces drove off drones at British air base, Financial Times reports",
+    "id": "gdelt-93346d19b4a30a02",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "tribune.com.pk",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://freemalaysiatoday.com/category/world/2026/11/28/us-military-repelled-drones-at-uk-airbase-this-month",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T09:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US military repelled drones at UK airbase this month",
+    "id": "gdelt-ece7cd5559b752ef",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "freemalaysiatoday.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://dailymail.com/news/article-16328589/US-military-repelled-swarm-six-suspected-Iranian-drones-British-RAF-base-carrying-weapons.html",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T11:15Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US military repelled swarm of six suspected Iranian drones at British RAF base that may have been carrying weapons",
+    "id": "gdelt-ccd863ff054b03f0",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "dailymail.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "credibilidad": 3,
+    "enlace": "https://heraldscotland.com/news/26771324.us-repels-suspected-iran-linked-drones-uk-raf-base",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T11:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "US repels suspected Iran-linked drones at UK RAF base",
+    "id": "gdelt-5ad102f007c6bfc5",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "heraldscotland.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://wiadomosci.gazeta.pl/polityka/7,198013,33154835,drony-nad-najwieksza-baza-amerykanskich-mysliwcow-w-europie.html",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T12:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Podczas incydentu w bazie położonej w hrabstwie Suffolk we wschodniej Anglii ogłoszono alarm, a amerykańskim żołnierzom nakazano udanie się do schronów.",
+    "id": "gdelt-f41e2afe8f6c4690",
+    "idioma": "pl",
+    "interna_fuera_de_ucrania": false,
+    "medio": "wiadomosci.gazeta.pl",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://lanouvelletribune.info/2026/11/une-base-americaine-survolee-par-six-drones-en-angleterre-ce-que-lon-sait-liran-soupconne",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T13:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Environ six drones auraient survolé la base américaine de RAF Lakenheath, au Royaume-Uni, le 13 novembre 2026",
+    "id": "gdelt-fac38d45582974df",
+    "idioma": "fr",
+    "interna_fuera_de_ucrania": false,
+    "medio": "lanouvelletribune.info",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://fenlandcitizen.co.uk/national/us-forces-repelled-suspected-iranian-drone-attack-at-raf-base-174890",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T15:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "The US Air Force issued a statement on November 13 saying that it was responding to “suspected unauthorised drone activity” over RAF Lakenheath in Suffolk.",
+    "id": "gdelt-3851d8771a85250c",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "fenlandcitizen.co.uk",
+    "publica": true,
+    "replicas": 3
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://fenlandcitizen.co.uk/national/us-forces-repelled-suspected-iranian-drone-attack-at-raf-base-174890",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T15:30Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "MoD Police and Suffolk Police worked closely with USAF Security Forces to respond to the incident",
+    "id": "gdelt-3851d8771a85250c-declaracion-2",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministry of Defence (MoD) (declaración oficial citada en fenlandcitizen.co.uk)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "localidad",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "medidas",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://i24news.tv/en/news/international/artc-report-iran-suspected-of-role-in-november-drone-swarm-at-us-used-airbase-in-britain",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T15:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "The newspaper said approximately six drones flew around RAF Lakenheath in Suffolk, where US personnel were ordered to shelter in place.",
+    "id": "gdelt-07d67b58132af1d0",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "i24news.tv",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://i24news.tv/en/news/international/artc-report-iran-suspected-of-role-in-november-drone-swarm-at-us-used-airbase-in-britain",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T15:45Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Britain's Defense Ministry told Reuters that military police and Suffolk Police worked with US Air Force security personnel to respond",
+    "id": "gdelt-07d67b58132af1d0-declaracion-2",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Britain's Defense Ministry (declaración oficial citada en i24news.tv)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "medidas",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://legalinsurrection.com/2026/11/u-s-military-defended-uk-airbase-from-suspected-iranian-drone-swarm",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T21:45Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "The incident happened two weeks ago when a formation of around six drones approached Lakenheath airbase in eastern England.",
+    "id": "gdelt-bfb341298eba805d",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "legalinsurrection.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "medidas",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://gdnonline.com:443/Details/1414277",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T23:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "The US military repelled a half dozen drones swarming Britain’s RAF Lakenheath base earlier this month",
+    "id": "gdelt-005741fd8559cf8a",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "gdnonline.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://gdnonline.com:443/Details/1414277",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-28T23:30Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "respond to reports of unauthorised drone activity at RAF Lakenheath on 13 November",
+    "id": "gdelt-005741fd8559cf8a-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministry of Defence (Reino Unido) (declaración oficial citada en gdnonline.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "medidas",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://nypost.com/2026/11/28/us-news/us-forces-respond-to-suspected-iranian-drone-activity-at-uk-air-base",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-29T04:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Approximately six drones were spotted around Royal Air Force (RAF) Lakenheath in Suffolk, England, on Nov. 13",
+    "id": "gdelt-d356d1a2acbf30fe",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "nypost.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://breitbart.com/europe/2026/11/29/u-s-forces-repelled-drones-from-british-air-base-in-suspected-iranian-operation",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-29T17:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "approximately six drones were seen at the Royal Air Force (RAF) Lakenheath base in Suffolk, England on November 13th",
+    "id": "gdelt-52347d320d78a5f6",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "breitbart.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://theyeshivaworld.com/news/israel-news/2629575/iranian-fingerprints-u-s-forces-repelled-mystery-drones-over-uk-air-base-iran-suspected.html",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-29T22:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "The Financial Times reported Saturday that U.S. forces repelled about six drones at RAF Lakenheath in eastern England",
+    "id": "gdelt-611042009153719d",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "theyeshivaworld.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://theyeshivaworld.com/news/israel-news/2629575/iranian-fingerprints-u-s-forces-repelled-mystery-drones-over-uk-air-base-iran-suspected.html",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-29T22:30Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Ministry of Defence Police and Suffolk Police worked closely with USAF Security Forces to respond to reports of unauthorised drone activity at RAF Lakenheath on",
+    "id": "gdelt-611042009153719d-declaracion-2",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministry of Defence (declaración oficial citada en theyeshivaworld.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "drones",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_nuevo",
+     "lugar_suceso",
+     "medidas",
+     "objetivo_categoria",
+     "objetivo_conocido",
+     "objetivo_nombre",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://military.com/us-forces-stopped-swarm-suspected-iranian-drones-at-british-military-base-report",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-30T14:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "around six drones flew around RAF Lakenheath in Suffolk on Nov. 13",
+    "id": "gdelt-bc08f0abac2a9c60",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "military.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://military.com/us-forces-stopped-swarm-suspected-iranian-drones-at-british-military-base-report",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-30T14:30Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "The British Ministry of Defense confirmed the incident to The Telegraph on Saturday.",
+    "id": "gdelt-bc08f0abac2a9c60-declaracion-1",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "British Ministry of Defense (declaración oficial citada en military.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://military.com/us-forces-stopped-swarm-suspected-iranian-drones-at-british-military-base-report",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-11-30T14:30Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "reports of unauthorized drone activity at RAF Lakenheath on Nov 13 and the situation was quickly resolved",
+    "id": "gdelt-bc08f0abac2a9c60-declaracion-2",
+    "idioma": "en",
+    "interna_fuera_de_ucrania": false,
+    "medio": "British Ministry of Defense (declaración oficial citada en military.com)",
+    "publica": true,
+    "replicas": 0
+   }
+  ],
+  "id": "EODI-2026-09821",
+  "lugar": {
+   "geocodificacion": "nomenclator",
+   "nivel": "instalacion",
+   "pais": "GB",
+   "punto": {
+    "lat": 52.4047,
+    "lon": 0.55783
+   },
+   "radio_km": 5.0,
+   "region": "Suffolk",
+   "suceso": "RAF Lakenheath"
+  },
+  "objetivo": {
+   "categoria": "aeropuerto",
+   "nombre": "RAF Lakenheath",
+   "oaci": "EGUL"
+  },
+  "presencia_dron": "no_confirmada",
+  "pruebas": {
+   "dron_estatal": false,
+   "entrada_exterior": false,
+   "evidencia": []
+  },
+  "respuesta": {
+   "medidas": [
+    "inhibicion"
+   ]
+  },
+  "tiempo": {
+   "inicio": {
+    "precision": "dia",
+    "valor": "2026-11-13T00:00Z"
+   },
+   "origen_inicio": {
+    "fuente_id": "gdelt-0b1599da036d6342",
+    "motivo": "«friday» en una nota publicada el 2026-11-13 21:15 (hora local del medio)",
+    "tipo": "relativa"
+   }
+  },
+  "tipo": "sobrevuelo",
+  "titulo": {
+   "en": "Possible drones over RAF Lakenheath in Suffolk",
+   "es": "Posibles drones sobre la base de RAF Lakenheath, en Suffolk"
+  },
+  "zona": {
+   "grupo": "interior",
+   "motivo": "lejos_de_la_frontera"
+  }
+ }
+}
