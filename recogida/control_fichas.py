@@ -50,6 +50,7 @@ import copy
 import hashlib
 import json
 import logging
+import re
 import sys
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
@@ -1722,7 +1723,13 @@ def retrospectivas(ctx: Contexto, vistos: set[str]) -> None:
     ficha anterior del mismo sitio, sin ventana de días (docs/control_fichas.md, «Noticias
     retrospectivas»). Si es el mismo, se unen; si da la fecha con su frase, la ficha la toma; si
     no lo es, queda marcada. Mientras no hay respuesta comprobada, `retener` no la publica. Lo ya
-    decidido se vuelve a poner si una extracción nueva devuelve la fecha de publicación."""
+    decidido se vuelve a poner si una extracción nueva devuelve la fecha de publicación.
+
+    Una ficha ya vista (que salió) también se pregunta si una palabra de sus fuentes dice que el
+    suceso fue antes (fechas.retrospectiva): una fuente nueva puede volver a extraerla con la
+    fecha de su noticia después de salir. EODI-2026-01052 salió a las 13:17 del 30/11/2026 con un
+    día de un pie de foto y a las 15:17 se volvió a extraer con la fecha del 30, «earlier this
+    month» y RAF Lakenheath, sin que nadie preguntara si era el suceso del 13 (EODI-2026-00821)."""
     activos = _activos(ctx.almacen)
     por_id = {d["id"]: d for d in activos}
     for clave, decision in ctx.decisiones.items():
@@ -1742,7 +1749,9 @@ def retrospectivas(ctx: Contexto, vistos: set[str]) -> None:
     for incidente in activos:
         try:
             id_ = incidente["id"]
-            if id_ in vistos or (motivo := reglas.pide_fecha(incidente, activos)) is None:
+            if (motivo := reglas.pide_fecha(incidente, activos)) is None:
+                continue
+            if id_ in vistos and fechas.retrospectiva(incidente) is None:
                 continue
             clave = reglas.clave_retrospectiva(id_)
             huella = reglas.huella_fuentes(incidente)
@@ -2115,6 +2124,16 @@ def salida_tras_una_recogida(
         if resolver_sin_fecha(ctx, incidente, textos):
             return _retirada(ctx, incidente, f"retirada como duplicada de {otra_id}")
         return None
+    if (de := mismo_con_fecha_lejana(decision, incidente)) is not None:
+        # El experto, con las fuentes de las dos delante, dice que es el suceso de otra ficha y
+        # la fecha de esta está lejos de su propia noticia: es una nota tardía de ese suceso (o
+        # una fecha leída mal), no un suceso nuevo. No sale con lo que tiene: se retira como
+        # duplicada, con el aviso privado (EODI-2026-01052 salió el 30/11/2026 con el 15 de
+        # junio de 2020 de un pie de foto, «el mismo suceso que EODI-2026-00821»).
+        textos = (MOTIVO_DUPLICADO.format(otra=de), MOTIVO_DUPLICADO_EN.format(otra=de))
+        if resolver_sin_fecha(ctx, incidente, textos):
+            return _retirada(ctx, incidente, f"retirada como duplicada de {de}")
+        return None
     if MOTIVO_ENTRADA_SIN_FECHA in motivos:
         if resolver_sin_fecha(ctx, incidente):
             return _retirada(ctx, incidente, "retirada: ninguna frase da la fecha")
@@ -2122,6 +2141,24 @@ def salida_tras_una_recogida(
     return f"{NOTA_SALE} tras una recogida, con la corrección de la puerta ({'; '.join(motivos)})"[
         :300
     ]
+
+
+_MISMO_INVALIDO = re.compile(r"el mismo suceso que (EODI-\d{4}-\d{5}) con fechas firmes distintas")
+
+
+def mismo_con_fecha_lejana(decision: Documento, incidente: Documento) -> str | None:
+    """La ficha que el filtro de entrada dio por el mismo suceso sin poder unirla por sus fechas
+    firmes distintas (`entrada.preguntar`, «invalida»), si la fecha de `incidente` queda más de
+    suceso.DIAS_FIRMES días antes de su primera noticia; si no, None. Un suceso nuevo se cuenta el
+    día que pasa o el siguiente (el ataque a buques frente a Bulgaria del 12 de octubre de 2026,
+    EODI-2026-00512, frente al del 6: sale como suceso propio)."""
+    hallada = _MISMO_INVALIDO.search(str(decision.get("invalida") or ""))
+    if hallada is None:
+        return None
+    noticia = suceso.momento_primera_noticia(incidente)
+    if suceso.instante(incidente) >= noticia - timedelta(days=suceso.DIAS_FIRMES):
+        return None
+    return hallada.group(1)
 
 
 # Lo que el aviso de una retirada cuenta de la ficha: una ficha que nunca salió en la web no

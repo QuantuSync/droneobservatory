@@ -93,9 +93,12 @@ Desde el 19 de noviembre de 2026 (EODI-2026-00844 llevaba 87 horas retenida), lo
 entrada retiene sale de la retención en la recogida siguiente (`control_fichas.salida_tras_una_recogida`):
 se une a la ficha activa que la definición da por su mismo suceso si es una sola; una noticia
 retrospectiva toma la fecha que da su fuente o se retira; si el filtro dio otro día que no aplicó,
-lo toma; la que es el mismo suceso que otra sin poder unirse se retira como duplicada; la que
-ninguna frase fecha se retira como no verificable; lo demás sale con lo que tiene y lo corrige la
-coherencia de la puerta. Nunca se retira por un fallo (sin servicio, sin respuesta del experto).
+lo toma; la que es el mismo suceso que otra sin poder unirse se retira como duplicada (también,
+desde el 30 de noviembre de 2026, la que el filtro dio por el mismo suceso que otra con «fechas
+firmes distintas» si su fecha queda más de 2 días antes de su propia noticia: es una nota tardía o
+una fecha mal leída, como el pie de foto de 2020 de EODI-2026-01052, que salió así con lo que
+tenía); la que ninguna frase fecha se retira como no verificable; lo demás sale con lo que tiene
+y lo corrige la coherencia de la puerta. Nunca se retira por un fallo (sin servicio, sin respuesta del experto).
 Cada retirada lleva su motivo en su página y se avisa una vez por el tema privado («Retirada tras
 una recogida retenida»), nunca desde un ensayo.
 

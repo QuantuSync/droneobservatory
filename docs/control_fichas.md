@@ -391,7 +391,14 @@ EODI-2026-00271, Plauru); AJ, titular que dice del dron más o menos que la pres
 dron», «Posible caída de dron», o lo afirma con la presencia no confirmada, no acreditada o
 descartada; la misma lectura que la regla que ajusta el titular al guardar,
 `proceso/titulares.postura`; EODI-2025-00095, 2025-00299, 2026-00041 y 2026-00903; la letra que
-sigue a AH no se usa porque el gancho de antes de subir no deja escribir esa sigla). Los recuentos
+sigue a AH no se usa porque el gancho de antes de subir no deja escribir esa sigla); AK, el
+sitio de una ficha reciente con solo la fecha de la noticia (desde el 30/11/2026: la única fecha
+de la ficha es la de su noticia y otra ficha del mismo sitio tiene la fecha comprobada de 1 a 30
+días antes de su primera noticia, sin que el control haya preguntado si cuenta un suceso anterior
+ni nadie las haya dado por distintas; EODI-2026-01052, el teletipo del 29 y el 30 de noviembre
+sobre los drones del 13 en RAF Lakenheath, EODI-2026-00821. Ese día marcaba 28 pares más, todos
+de antes del 14 de noviembre y en su mayoría sucesos repetidos de verdad en el mismo aeropuerto:
+no bloquea la puerta, avisa cuando sube). Los recuentos
 del día y los
 identificadores quedan en `control.json` («auditoria»), el resumen diario los da con lo que
 cambian respecto al día anterior y, si una comprobación sube, el aviso de silencio lo cuenta una
@@ -485,6 +492,18 @@ así que nunca casaba con la ficha del suceso. Así entraron EODI-2026-00663 («
   `pasados.anterior`; `proceso/fechas.retrospectiva`), o su instalación tiene una ficha anterior
   del mismo sitio con la fecha comprobada en los 400 días anteriores
   (`proceso/control_fichas.previas_del_sitio`). «mai» en rumano es «más», no mayo.
+  Desde el 30 de noviembre de 2026 también cuenta la frase del inicio que la extracción no dio
+  por buena (poca confianza): su valor no vale, pero su frase sí dice que el suceso fue antes. La
+  fecha sigue siendo la de la publicación y su motivo lleva la expresión entre comillas y la marca
+  `fechas.MARCA_ANTERIOR` («el suceso es anterior a la nota y ninguna frase dice qué día»). Un
+  día escrito antes del 1 de enero de 2025 (el comienzo del registro) no se toma como el del
+  suceso: es el de una foto de archivo o un antecedente. Y una ficha que ya
+  salió también se pregunta si una extracción nueva la deja con la fecha de su noticia y una
+  palabra que dice que el suceso fue antes. Caso: EODI-2026-01052 (30/11/2026), el teletipo de PA
+  Media/dpa «U.S. forces repelled half a dozen drones when they swarmed a U.K. military base
+  earlier this month» sobre los drones del 13 en RAF Lakenheath (EODI-2026-00821): el inicio con
+  esa frase no pasó (confianza 0,4), la ficha tomó el 15 de junio de 2020 de un pie de foto, salió
+  tras una recogida y, ya publicada, una fuente nueva la dejó con la fecha del 30.
 - **Qué pregunta** (`modelo/control.cuerpo_retrospectiva`, siempre al experto): si cuenta un
   suceso anterior, si es el de una de las fichas anteriores del mismo sitio (sin ventana de días)
   y su fecha, con la frase literal que la respalda.

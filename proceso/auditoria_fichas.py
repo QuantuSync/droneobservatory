@@ -148,6 +148,12 @@ el resumen diario y, si alguno sube respecto al día anterior, el aviso de silen
   2026): el inglés había perdido la duda con el dron confirmado y el español no, y la T, que solo
   miraba el «posible» pegado al dron, no lo veía. La letra que sigue a AH no se usa: el gancho que
   revisa los ficheros antes de subirlos no deja escribir esa sigla.
+- **AK, el sitio de una ficha reciente con solo la fecha de la noticia**
+  (`sitio_de_una_ficha_reciente`): una ficha cuya única fecha es la de su noticia en el mismo
+  sitio que otra con la fecha comprobada de 1 a 30 días antes, sin que el control preguntara si
+  cuenta un suceso anterior. EODI-2026-01052 (30 de noviembre de 2026): el teletipo que contaba
+  tarde los drones del 13 de noviembre en RAF Lakenheath (EODI-2026-00821) salió como suceso nuevo
+  del 30.
 """
 
 import json
@@ -190,7 +196,7 @@ from proceso.ubicacion import CATEGORIA_LUGAR
 COMPROBACIONES = (
     "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R",
     "S", "T", "U", "V", "W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH",
-    "AJ",
+    "AJ", "AK",
 )  # fmt: skip
 NOMBRES = {
     "A": "cabecera de una palabra",
@@ -228,6 +234,7 @@ NOMBRES = {
     "AG": "la fecha de una nota que dice que el suceso fue antes",
     "AH": "presencia confirmada por un resumen del medio que otra fuente pone en duda",
     "AJ": "titular que dice del dron más o menos que la presencia",
+    "AK": "el sitio de una ficha reciente con solo la fecha de la noticia",
 }
 MIN_PALABRAS_CABECERA = 3
 # Lo que nombra una instalación en un titular (en español o en inglés, las dos versiones).
@@ -841,6 +848,50 @@ DIAS_SEGUIMIENTO = 4
 DIAS_NOTA_TARDIA = 2
 
 
+def sitio_de_una_ficha_reciente(
+    documentos: list[Documento], distintos: frozenset[frozenset[str]] = frozenset()
+) -> list[str]:
+    """AK: «posterior→anterior» de las fichas vigentes cuya única fecha es la de su noticia
+    (`suceso.fecha_de_su_publicacion`) en el mismo sitio (`suceso.mismo_sitio`) que otra vigente
+    con la fecha comprobada de 1 a suceso.DIAS_RELATO días antes de su primera noticia, sin que el
+    control haya preguntado si cuenta un suceso anterior (fechas.retrospectiva_revisada) ni una
+    revisión le haya fijado la fecha. Es la noticia que vuelve tarde sobre un suceso y entra
+    como uno nuevo con la fecha de su publicación: EODI-2026-01052, el teletipo del 29 y el 30 de
+    noviembre de 2026 («earlier this month») sobre los drones del 13 en RAF Lakenheath,
+    EODI-2026-00821, publicada el 30 con fecha del 30. No cuentan las que el experto o una
+    revisión dieron por distintas ni las enlazadas como sucesos relacionados."""
+    vigentes = [d for d in documentos if incidentes.activo(d)]
+    salida = []
+    for posterior in vigentes:
+        try:
+            if not suceso.fecha_de_su_publicacion(posterior):
+                continue
+            if fechas.retrospectiva_revisada(posterior) or decidir.inicio_revisado(posterior):
+                continue
+            primera = suceso.momento_primera_noticia(posterior)
+        except (KeyError, TypeError, ValueError):
+            continue
+        desde = primera - timedelta(days=suceso.DIAS_RELATO)
+        hasta = primera - timedelta(hours=suceso.HORAS_DESPUES_DEL_RELATO)
+        for anterior in vigentes:
+            if anterior is posterior:
+                continue
+            try:
+                if not (
+                    suceso.fecha_verificada(anterior)
+                    and desde <= suceso.instante(anterior) <= hasta
+                    and suceso.mismo_sitio(posterior, anterior)
+                ):
+                    continue
+            except (KeyError, TypeError, ValueError):
+                continue
+            par = frozenset((str(posterior["id"]), str(anterior["id"])))
+            if par in distintos or suceso.separados(posterior, anterior):
+                continue
+            salida.append(f"{posterior['id']}→{anterior['id']}")
+    return salida
+
+
 def _sitio(documento: Documento) -> tuple[str, str] | None:
     """(país, instalación) de una ficha situada en una instalación: el OACI o el nombre."""
     lugar = documento.get("lugar") or {}
@@ -1112,6 +1163,7 @@ def auditar(
     resultado["L"] = autoridad_perdida(vistos)
     resultado["V"] = uniones_marcadas(vistos, del_experto, a_mano)
     resultado["AF"] = seguimientos_de_otro_dia(vistos, del_experto)
+    resultado["AK"] = sitio_de_una_ficha_reciente(vistos, del_experto)
     resultado["K"] = [f"{i} {'/'.join(datos)}" for i, datos in oscilan(cambios).items()
                       if i in vigentes]  # fmt: skip
     if extracciones:

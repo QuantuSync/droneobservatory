@@ -402,6 +402,7 @@ def construir(
     resolucion = fechas.inicio_de_ficha(
         ficha.campos, enviadas, articulos, candidato["inicio"], ubicacion.pais,
         punto.lat if punto else None, punto.lon if punto else None,
+        ficha.frases_descartadas,
     )  # fmt: skip
     inicio = _instante(resolucion.valor, resolucion.precision)
     tiempo: Documento = {"inicio": inicio, "origen_inicio": origen_inicio(resolucion, enviadas,
