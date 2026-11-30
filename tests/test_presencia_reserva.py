@@ -220,6 +220,9 @@ def test_el_cerrojo_deja_pasar_la_correccion() -> None:
     from proceso import protegido
 
     guardado = lakenheath()
+    # Con otro número: desde el 30 de noviembre de 2026 la 00821 es del nivel manual (la revisión
+    # que le une EODI-2026-01052), y su presencia ya no la baja nadie más que una revisión.
+    guardado["id"] = "EODI-2026-09821"
     nuevo = decidir.aplicar(presencia.quitar_sin_base(copy.deepcopy(guardado)), confirmada=True)
     assert nuevo["presencia_dron"] == "no_confirmada"
     veredicto = protegido.juzgar(guardado, nuevo, ["proceso.presencia.revisar"], lambda fuente: "")
