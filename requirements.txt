@@ -1,17 +1,17 @@
 jsonschema==4.26.0
 pyrage==1.4.0
 # Zonas horarias (Europe/Kyiv) también en Windows, que no trae la base de zonas.
-tzdata==2026.4
+tzdata==2026.6
 # Texto de los informes en PDF de las fuentes oficiales de detalle (recogida/airprox.py).
-pypdf==6.21.4
+pypdf==7.2.0
 # Algunos PDF oficiales van cifrados con AES (con contraseña de propietario vacía).
 cryptography==50.0.2
 # Celdas hexagonales H3 de la interferencia GNSS (proceso/gnss.py).
-h3==4.5.0
+h3==4.5.1
 # Guerra por satélite: ventanas de imágenes de Sentinel-2 y gránulos de VIIRS (recogida/cog.py,
 # recogida/luces.py), lectura de HDF5 y recortes en JPEG (recogida/satelite.py).
-numpy==2.5.3
+numpy==2.5.5
 h5py==3.16.0
 pillow==13.0.0
 # Flujo WebSocket de NEPTUN para la captura del seguimiento en directo (recogida/seguimiento.py).
-websockets==17.1
+websockets==17.4
