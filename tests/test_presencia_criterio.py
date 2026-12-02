@@ -299,10 +299,11 @@ def test_dos_cierres_del_mismo_sitio_en_noches_distintas_no_se_funden() -> None:
 
 def test_un_cierre_que_se_repite_no_se_funde_en_el_de_la_noche_anterior() -> None:
     # Lieja: el cierre del sábado (con hora) y el del domingo, con la fecha de publicación y una
-    # fuente que dice «opnieuw stilgelegd».
-    sabado = lieja("EODI-2025-00092", "2025-11-08T19:00Z")
+    # fuente que dice «opnieuw stilgelegd». Con otros números: las reales (EODI-2025-00092 y
+    # 00408) son desde el 2 de diciembre de 2026 un par revisado de «distintos».
+    sabado = lieja("EODI-2025-09092", "2025-11-08T19:00Z")
     domingo = lieja(
-        "EODI-2025-00408",
+        "EODI-2025-09408",
         "2025-11-09T19:30Z",
         "aproximada",
         frase_origen="Vliegverkeer luchthaven Luik opnieuw stilgelegd na melding drone",
