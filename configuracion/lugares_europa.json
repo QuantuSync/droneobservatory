@@ -970,7 +970,12 @@
     "Брюссельський аеропорт"
    ],
    "ciudades": [
-    "Brussels"
+    "Brussels",
+    "Bruxelles",
+    "Brussel",
+    "Brüssel",
+    "Bruselas",
+    "Zaventem"
    ],
    "lat": 50.90093,
    "lon": 4.4858,
@@ -1008,8 +1013,7 @@
    ],
    "ciudades": [
     "Brussels South Charleroi",
-    "Charleroi",
-    "Bruxelles"
+    "Charleroi"
    ],
    "lat": 50.46364,
    "lon": 4.45946,
@@ -7394,13 +7398,12 @@
     "Warsaw-Modlin Airport",
     "Aeroporto di Varsavia-Modlin",
     "Аеропорт Варшава-Модлін",
-    "Аэропорт Варшава-Модлин"
+    "Аэропорт Варшава-Модлин",
+    "Warszawa-Modlin",
+    "Warsaw-Modlin"
    ],
    "ciudades": [
-    "Warsaw",
-    "Modlin",
-    "Port Lotniczy Warszawa",
-    "Warszawa"
+    "Modlin"
    ],
    "lat": 52.45169,
    "lon": 20.65061,
@@ -7517,13 +7520,13 @@
     "Aeroporto di Varsavia-Radom",
     "Aeroporto de Varsóvia-Radom",
     "Аеропорт Варшава-Радом",
-    "Аэропорт Варшава-Радом"
+    "Аэропорт Варшава-Радом",
+    "Warszawa-Radom",
+    "Warsaw-Radom"
    ],
    "ciudades": [
     "Warsaw Radom",
-    "Radom",
-    "Port Lotniczy Warszawa",
-    "Warszawa"
+    "Radom"
    ],
    "lat": 51.38876,
    "lon": 21.21495,
@@ -7645,7 +7648,11 @@
     "Warsaw Chopin",
     "Chopin",
     "Chopina",
-    "Шопена"
+    "Шопена",
+    "Warsaw",
+    "Warszawa",
+    "Varsovia",
+    "Okęcie"
    ],
    "lat": 52.16309,
    "lon": 20.96362,
