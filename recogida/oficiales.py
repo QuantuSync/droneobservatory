@@ -65,7 +65,7 @@ from urllib.robotparser import RobotFileParser
 
 from almacen.base import Almacen, DocumentoInvalido
 from esquema import Documento
-from proceso import declaraciones, fechas, incidentes
+from proceso import declaraciones, fechas, incidentes, relevancia
 from proceso import suceso as definicion
 from proceso.credibilidad import Credibilidad
 from proceso.estados import Estado, TransicionNoPermitida, transitar
@@ -408,10 +408,15 @@ def nombra_la_ficha(incidente: Documento, nota: Nota) -> bool:
 def posibles(almacen: Almacen, nota: Nota) -> list[Documento]:
     """Las fichas activas del país de la nota que pueden ser su suceso: las que encajan con su
     sitio por la regla de fusión y, del mismo día y un tipo compatible, las que no tienen punto
-    (solo el país o la región), las que la nota nombra (`nombra_la_ficha`) y, si la nota no
-    nombra un sitio que se sepa situar, todas. Las alertas que una autoridad va dando por
+    (solo el país o la región) y las que la nota nombra (`nombra_la_ficha` o el sitio de la ficha
+    en su texto, proceso/relevancia.py). Las alertas que una autoridad va dando por
     zonas en una misma noche son el mismo suceso (docs/definicion_suceso.md): la nota de otra
     zona y otra hora va a la ficha que ya tiene las de esa noche.
+
+    Hasta el 2 de diciembre de 2026, una nota que no nombraba un sitio que se supiera situar iba
+    a cualquier ficha del mismo día: la de forsvaret.dk sobre la cooperación europea contra
+    drones («Danmark var vært, da Europa tog endnu et skridt…») entró en EODI-2026-01057
+    (Roskilde) y le confirmó la presencia del dron.
 
     Una nota que solo habla de objetivos de un radar («ținte aeriene»), sin nombrar un dron, no
     va a una ficha solo por el día ni por tener otra nota de la misma autoridad: tiene que nombrar
@@ -431,11 +436,14 @@ def posibles(almacen: Almacen, nota: Nota) -> list[Documento]:
         por_sitio = punto is not None and definicion.encajan(incidente, punto)
         por_dia = (
             (
-                punto is None
-                or not definicion.con_punto(incidente)
+                not definicion.con_punto(incidente)
                 or nombra_la_ficha(incidente, nota)
+                or relevancia.habla_del_sitio([texto], incidente)
             )
             and (not solo_objetivos or nombra_su_localidad(incidente, nota))
+            # Por el día solo va la nota que cuenta un suceso concreto: una nota general sobre
+            # drones no es de ninguna ficha (EODI-2026-01057).
+            and suceso(nota)
             and tipo_compatible(incidente, nota)
             and mismo_dia(incidente, nota)
         )
@@ -493,7 +501,8 @@ def enlazar(almacen: Almacen, nota: Nota, ahora: datetime, modelos: frozenset[st
     for otra in incidente["fuentes"]:
         otra["credibilidad"] = int(Credibilidad.CONFIRMADO)
     # Confirma la nota que reconoce el suceso, no la que solo cuenta que se investiga
-    # (declaraciones.reconoce, EODI-2026-00937).
+    # (declaraciones.reconoce, EODI-2026-00937) ni una nota general sobre drones
+    # (declaraciones.general, EODI-2026-01057).
     if incidente["estado"]["actual"] != Estado.CONFIRMADO and declaraciones.reconoce(
         fuente, incidente
     ):
@@ -507,6 +516,7 @@ def enlazar(almacen: Almacen, nota: Nota, ahora: datetime, modelos: frozenset[st
     if (
         _AFIRMA.search(texto)
         and not _RESERVA.search(texto)
+        and not declaraciones.general(texto)
         and declaraciones.drones_afirmados(texto)
     ):
         incidente["presencia_dron"] = "confirmada"

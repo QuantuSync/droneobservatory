@@ -1216,6 +1216,17 @@ export const es: Textos = {
                 ],
               },
               {
+                termino: "Qué fuentes entran en una ficha",
+                texto: [
+                  "Una noticia o una nota oficial entra en una ficha, y puede cambiar sus datos, " +
+                    "solo si habla de ese suceso: su titular, su cita o el texto que se lee de su " +
+                    "página nombran el sitio o el país, o la extracción tomó de ella un dato del " +
+                    "suceso. Al unir dos fichas de sitios distintos solo pasan las fuentes que " +
+                    "nombran el sitio de la que queda. Una nota oficial que habla de drones en " +
+                    "general (la cooperación, una cumbre, una compra) no confirma ningún suceso.",
+                ],
+              },
+              {
                 termino: "Capa de Ucrania",
                 texto: [
                   "Partes de la Fuerza Aérea de Ucrania y comunicados del Ministerio de " +

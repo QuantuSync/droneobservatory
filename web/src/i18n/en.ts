@@ -1212,6 +1212,18 @@ export const en: Textos = {
                 ],
               },
               {
+                termino: "Which sources go into a record",
+                texto: [
+                  "A news item or an official statement goes into a record, and can change its " +
+                    "data, only if it is about that event: its headline, its quote or the text " +
+                    "read from its page name the site or the country, or the extraction took a " +
+                    "fact about the event from it. When two records of different sites are " +
+                    "merged, only the sources that name the site of the one that remains are " +
+                    "carried over. An official statement about drones in general (cooperation, " +
+                    "a summit, a purchase) confirms no event.",
+                ],
+              },
+              {
                 termino: "Ukraine layer",
                 texto: [
                   "Ukrainian Air Force reports and Russian Ministry of Defence statements. " +
