@@ -1023,10 +1023,12 @@ export const es: Textos = {
                 "ministerio, el gobierno, la fiscalía o la autoridad de aviación civil) dice " +
                 "que lo que se vio, detectó, derribó o causó el efecto era un dron. No se piden " +
                 "restos, grabación ni detección por sensor, y que después no lo encontrara no " +
-                "lo cambia. Queda sin confirmar si la propia autoridad lo deja abierto " +
-                "(«posible dron», «objeto no identificado», «se investiga si era un dron»), si " +
+                "lo cambia. Un «dron no identificado» es un dron: lo que no se sabe es de quién " +
+                "es. Queda sin confirmar si la propia autoridad lo deja abierto («posible " +
+                "dron», «objeto no identificado», «se investiga si era un dron»), si solo cuenta " +
+                "el aviso que recibió («se recibió información de que se vio un dron»), si " +
                 "actúa sin atribuirlo (un cierre, cazas o una patrulla no son atribución) o si " +
-                "solo lo cuentan la prensa o los testigos.",
+                "solo lo cuentan la prensa o los testigos. Vale igual en todas las lenguas.",
             ],
           },
           {

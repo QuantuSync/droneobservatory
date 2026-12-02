@@ -98,12 +98,13 @@ def test_drones_afirmados_por_las_fuerzas_armadas_confirman_la_presencia() -> No
     assert resultado["presencia_dron"] == "confirmada"
 
 
-def test_el_aviso_que_cuenta_lo_que_se_vio_confirma() -> None:
-    # La autoridad cuenta lo que se vio («que se vio un dron»): afirma el dron.
+def test_el_aviso_recibido_de_que_se_vio_un_dron_no_lo_confirma() -> None:
+    # La autoridad cuenta que recibió el aviso de que se vio un dron: es un aviso, no afirma el
+    # dron (criterio aprobado el 2 de diciembre de 2026; hasta entonces lo confirmaba). El suceso
+    # sí queda confirmado: la autoridad lo cuenta.
     resultado = aplicar(declaracion("drones", "Buvo gauta informacija, kad pastebėtas dronas"))
     assert resultado["estado"]["actual"] == "confirmado"
-    assert resultado["presencia_dron"] == "confirmada"
-    assert any(f["id"].endswith("-declaracion-1") for f in resultado["fuentes"])
+    assert resultado["presencia_dron"] != "confirmada"
 
 
 def test_los_avisos_de_drones_confirman_el_suceso_y_no_la_presencia() -> None:

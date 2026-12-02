@@ -1015,11 +1015,14 @@ export const en: Textos = {
                 "armed forces, a ministry, the government, the public prosecutor or the civil " +
                 "aviation authority) states that what was seen, detected, shot down or caused " +
                 "the disruption was a drone. No debris, footage or sensor detection is " +
-                "required, and not finding it afterwards does not change that. It stays not " +
-                "confirmed if the authority itself leaves it open («possible drone», " +
-                "«unidentified object», «investigating whether it was a drone»), if it acts " +
+                "required, and not finding it afterwards does not change that. An «unidentified " +
+                "drone» is a drone: what is unknown is whose it is. It stays not confirmed if " +
+                "the authority itself leaves it open («possible drone», «unidentified object», " +
+                "«investigating whether it was a drone»), if it only reports the alert it " +
+                "received («information was received that a drone had been seen»), if it acts " +
                 "without attributing it (a closure, fighter jets or a patrol are not an " +
-                "attribution) or if only the press or witnesses report it.",
+                "attribution) or if only the press or witnesses report it. The same applies in " +
+                "every language.",
             ],
           },
           {
