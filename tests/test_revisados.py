@@ -182,10 +182,13 @@ def test_lo_que_una_revision_separo_como_distinto_no_lo_vuelve_a_juntar_la_regla
     por la revisión, la regla de fusión los volvió a juntar porque el del 19 solo tenía la fecha
     de publicación. Solo la marca «distintos» lo impide: sin ella, un enlace de `relacionados`
     (una parte que coincide con otra ficha) no cambia nada."""
+    # Otro número: la EODI-2025-00468 real tiene desde el 2 de diciembre de 2026 su fecha
+    # revisada (un par de «distintos»), y la regla ya no la mueve.
+    id_otro = "EODI-2025-09468"
     almacen = Almacen.abrir()
     vispera = _registro("EODI-2025-00397", "2026-08-04T06:40Z", "explicita",
                         [("a1", "2026-08-04T07:37Z")])  # fmt: skip
-    otro = _registro("EODI-2025-00468", "2026-08-05T17:15Z", "publicacion",
+    otro = _registro(id_otro, "2026-08-05T17:15Z", "publicacion",
                      [("b1", "2026-08-05T17:15Z")])  # fmt: skip
     otro["tiempo"]["inicio"] = ejemplos.instante("2026-08-05T17:15Z", "aproximada")
     otro["control"]["alta"] = ejemplos.instante("2026-08-05T17:15Z")
@@ -205,7 +208,7 @@ def test_lo_que_una_revision_separo_como_distinto_no_lo_vuelve_a_juntar_la_regla
     assert incidentes.fusionar(almacen, AHORA, MODELOS) == 1
     monkeypatch.setattr(suceso, "separaciones_distintas",
                         lambda: frozenset({"EODI-2025-00397"}))  # fmt: skip
-    assert incidentes.revisar_fusiones(almacen, AHORA, MODELOS) == ["EODI-2025-00468"]
+    assert incidentes.revisar_fusiones(almacen, AHORA, MODELOS) == [id_otro]
 
 
 def test_la_marca_distintos_solo_esta_en_las_separaciones_revisadas() -> None:
