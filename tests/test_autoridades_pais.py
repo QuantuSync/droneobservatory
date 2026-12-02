@@ -215,13 +215,98 @@ def test_las_corregidas_que_senalo_la_auditoria() -> None:
 def test_cada_nombre_de_varios_paises_tiene_su_entrada_suelta() -> None:
     for nombre, paises in autoridades.por_pais().items():
         suelta = autoridades._datos()["autoridades"][nombre]
-        # Los rumanos no nombran país sueltos: Rumanía y Moldavia los escriben igual.
-        if "RO" in paises or "MD" in paises:
-            assert "pais" not in suelta, nombre
+        # Nunca por el nombre solo (2 de diciembre de 2026, «Forsvaret»): la entrada suelta no
+        # lleva país ni nombra ninguno de los de su lista.
+        assert "pais" not in suelta, nombre
+        for pais in paises:
+            for idioma, palabras in (("es", ESCRITO_ES), ("en", ESCRITO_EN)):
+                for palabra in palabras.get(pais, ()):
+                    assert palabra not in suelta[idioma].lower(), (nombre, idioma, palabra)
         assert len(paises) >= 2, nombre
         for pais, entrada in paises.items():
             assert entrada["es"] and entrada["en"], (nombre, pais)
             assert autoridades.pais_escrito(f"{nombre} ({pais})") == pais
+
+
+# Cómo nombran los textos de la tabla a cada país, para comprobar que una entrada suelta no lo hace.
+ESCRITO_ES = {
+    "NO": ("noruega",),
+    "DK": ("dinamarca", "danés", "danesa"),
+    "DE": ("alemania", "alemán"),
+    "AT": ("austria",),
+    "CH": ("suiza",),
+    "BE": ("bélgica",),
+    "NL": ("países bajos",),
+    "RO": ("rumanía", "rumano", "rumana"),
+    "MD": ("moldavia",),
+    "SE": ("suecia", "sueco"),
+    "FI": ("finlandia",),
+}
+ESCRITO_EN = {
+    "NO": ("norw",),
+    "DK": ("danish", "denmark"),
+    "DE": ("german",),
+    "AT": ("austria",),
+    "CH": ("swiss",),
+    "BE": ("belgi",),
+    "NL": ("netherlands", "dutch"),
+    "RO": ("romania",),
+    "MD": ("moldova",),
+    "SE": ("swed",),
+    "FI": ("finnish", "finland"),
+}
+
+
+def ficha_roskilde() -> dict[str, Any]:
+    """EODI-2026-01057 como se publicó el 2/12: la nota de forsvaret.dk ya fuera de las fuentes,
+    pero el paso de la presencia que dio sigue en presencia_cambios con «Forsvaret»."""
+    enlace = ("https://www.forsvaret.dk/da/nyheder/2026/danmark-var-vart-da-europa-tog-endnu-et-"
+              "skridt-i-det-falles-samarbejde-om-droner")  # fmt: skip
+    return {
+        "id": "EODI-2026-01057",
+        "lugar": {"pais": "DK", "localidad": "Gadstrup"},
+        "fuentes": [{"id": "forsvaret_dk-x", "medio": "Forsvaret", "enlace": enlace,
+                     "frase_origen": "Danmark var vært, da Europa tog endnu et skridt"}],
+        "afirmaciones_publicas": [{"campo": "presencia_dron", "fuente_id": "forsvaret_dk-x",
+                                   "medio": "Forsvaret"}],
+        "presencia_cambios": [{"de": "no_confirmada", "a": "confirmada", "medio": "Forsvaret",
+                               "fuente_id": "forsvaret_dk-x", "enlace": enlace,
+                               "frase": "Danmark var vært"}],
+    }  # fmt: skip
+
+
+def test_forsvaret_de_forsvaret_dk_es_el_danes_en_todo_lo_que_enseña_la_web() -> None:
+    """2 de diciembre de 2026: el paso de la presencia de EODI-2026-01057 decía «las Fuerzas
+    Armadas de Noruega» por «Forsvaret» de forsvaret.dk: la tabla lo daba por el nombre solo, y
+    con_pais no escribía con su país los pasos de la presencia ni las afirmaciones."""
+    doc = autoridades.con_pais(ficha_roskilde())
+    assert doc["fuentes"][0]["medio"] == "Forsvaret (DK)"
+    assert doc["afirmaciones_publicas"][0]["medio"] == "Forsvaret (DK)"
+    assert doc["presencia_cambios"][0]["medio"] == "Forsvaret (DK)"
+    assert autoridades.de_la_fuente("Forsvaret (DK)", "es").startswith(
+        "las Fuerzas Armadas de Dinamarca"
+    )
+    # El dominio basta, aunque el paso no tenga fuente ni la ficha sea danesa.
+    paso = ficha_roskilde()
+    paso["lugar"]["pais"] = "SE"
+    paso["fuentes"] = []
+    hecho = autoridades.con_pais(paso)
+    assert hecho["presencia_cambios"][0]["medio"] == "Forsvaret (DK)"
+    assert autoridades.pais_de("Forsvaret", "ifølge norske Forsvaret", "nrk.no", "SE") == "NO"
+    assert autoridades.pais_de("Forsvaret", "", "x", "SE", "https://forsvaret.dk/da/x") == "DK"
+    # Sin país de su lista ni dominio, el nombre suelto ya no dice Noruega.
+    assert autoridades.pais_de("Forsvaret", "", "nrk.no", "SE") is None
+    assert autoridades.escrita("Forsvaret", "es") == "las Fuerzas Armadas (Forsvaret)"
+    assert autoridades.pais_escrito("Forsvaret") is None
+    assert autoridades.con_pais(copy.deepcopy(doc)) == doc
+
+
+def test_forsvarsmakten_y_polisen_de_suecia_o_de_finlandia() -> None:
+    assert autoridades.pais_de("Försvarsmakten", "", "svt.se", "SE") == "SE"
+    assert autoridades.pais_de("Försvarsmakten", "", "yle.fi", "FI") == "FI"
+    assert autoridades.pais_de("Polisen", "", "hbl.fi", "FI") == "FI"
+    assert autoridades.pais_de("Polisen", "enligt svenska polisen", "hbl.fi", "FI") == "SE"
+    assert autoridades.escrita("Polisen (FI)", "es") == "la Policía de Finlandia (Polisen)"
 
 
 # --- Datos de otro país -------------------------------------------------------------------------

@@ -28,7 +28,7 @@ function retirado() {
   const declaracion = {
     ...fuente,
     id: "gdelt-0000000000000002-declaracion-1",
-    medio: "Bundesanwaltschaft (declaración oficial citada en tagesspiegel.de)",
+    medio: "Bundesanwaltschaft (DE) (declaración oficial citada en tagesspiegel.de)",
     frase_origen: CITA,
     idioma: "de",
   };
@@ -50,7 +50,7 @@ function retirado() {
     },
     investigacion: [
       {
-        autoridad: "Bundesanwaltschaft",
+        autoridad: "Bundesanwaltschaft (DE)",
         cita: CITA,
         fuente_id: declaracion.id,
         fecha: { valor: "2026-09-18T10:15Z", precision: "aproximada" },
@@ -86,8 +86,8 @@ describe("atribución retirada", () => {
   });
 
   it("la autoridad, traducida con su nombre original entre paréntesis", () => {
-    expect(autoridadEscrita("Bundesregierung", "es")).toBe("el Gobierno federal alemán (Bundesregierung)");
-    expect(autoridadEscrita("Bundesregierung", "en")).toBe("the German Federal Government (Bundesregierung)");
+    expect(autoridadEscrita("Bundesregierung (DE)", "es")).toBe("el Gobierno federal alemán (Bundesregierung)");
+    expect(autoridadEscrita("Bundesregierung (DE)", "en")).toBe("the German Federal Government (Bundesregierung)");
     expect(autoridadEscrita("Pre\u0219edintele Maia Sandu", "es")).toBe("la presidenta de Moldavia, Maia Sandu");
     expect(autoridadEscrita("Prefectul I\u0061\u0219i", "es")).toBe("el prefecto de I\u0061\u0219i");
     expect(autoridadEscrita("Københavns Politi", "es")).toBe("la Policía de Copenhague (Københavns Politi)");
@@ -98,16 +98,16 @@ describe("atribución retirada", () => {
     expect(medioEscrito("Tráfico aéreo medido (adsb.lol)", "en", en.ficha.declaracionCitada)).toBe(
       "Measured air traffic (adsb.lol)",
     );
-    expect(medioEscrito("Bundesregierung (declaración oficial citada en come-on.de)", "en", en.ficha.declaracionCitada)).toBe(
+    expect(medioEscrito("Bundesregierung (DE) (declaración oficial citada en come-on.de)", "en", en.ficha.declaracionCitada)).toBe(
       "Statement by the German Federal Government (Bundesregierung), quoted in come-on.de",
     );
     expect(medioEscrito("dr.dk", "es", es.ficha.declaracionCitada)).toBe("dr.dk");
     // «de el» se contrae en «del»; «de la», no.
     const declaracion = (medio: string) => medioEscrito(medio, "es", es.ficha.declaracionCitada);
-    expect(declaracion("Bundesregierung (declaración oficial citada en come-on.de)")).toBe(
+    expect(declaracion("Bundesregierung (DE) (declaración oficial citada en come-on.de)")).toBe(
       "Declaración del Gobierno federal alemán (Bundesregierung), citada en come-on.de",
     );
-    expect(declaracion("Bundesanwaltschaft (declaración oficial citada en tagesspiegel.de)")).toBe(
+    expect(declaracion("Bundesanwaltschaft (DE) (declaración oficial citada en tagesspiegel.de)")).toBe(
       "Declaración de la Fiscalía federal alemana (Bundesanwaltschaft), citada en tagesspiegel.de",
     );
   });

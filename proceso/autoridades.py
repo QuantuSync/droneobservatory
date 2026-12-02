@@ -10,6 +10,7 @@ import unicodedata
 from functools import cache
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 TABLA = Path(__file__).resolve().parent.parent / "configuracion" / "autoridades.json"
 SIN_NOMBRE = {"es": "una autoridad", "en": "an authority"}
@@ -49,10 +50,38 @@ def por_pais() -> dict[str, dict[str, Any]]:
 @cache
 def _paises_oficiales() -> dict[str, str]:
     """El país de cada medio oficial (configuracion/fuentes_oficiales.json): «Forsvaret» es el
-    danés."""
+    danés. Solo los nombres que no tienen dos fuentes oficiales de países distintos: esos se
+    distinguen por el dominio (_pais_del_dominio)."""
     fuentes = json.loads(FUENTES_OFICIALES.read_text(encoding="utf-8"))["fuentes"]
-    return {unicodedata.normalize("NFC", str(f["medio"])): str(f["pais"]) for f in fuentes
-            if f.get("medio") and f.get("pais")}  # fmt: skip
+    paises: dict[str, set[str]] = {}
+    for f in fuentes:
+        if f.get("medio") and f.get("pais"):
+            paises.setdefault(unicodedata.normalize("NFC", str(f["medio"])), set()).add(f["pais"])
+    return {medio: next(iter(p)) for medio, p in paises.items() if len(p) == 1}
+
+
+def _dominio(enlace: str) -> str:
+    servidor = urlsplit(enlace if "//" in enlace else f"//{enlace}").hostname or ""
+    return servidor.removeprefix("www.")
+
+
+@cache
+def _dominios_oficiales() -> dict[str, str]:
+    """El país de cada dominio de una fuente oficial: forsvaret.dk es el danés."""
+    fuentes = json.loads(FUENTES_OFICIALES.read_text(encoding="utf-8"))["fuentes"]
+    return {_dominio(str(f["url"])): str(f["pais"]) for f in fuentes
+            if f.get("url") and f.get("pais")}  # fmt: skip
+
+
+def _pais_del_dominio(enlace: str) -> str | None:
+    """El país del enlace de una fuente oficial por su dominio (o el de un dominio padre)."""
+    dominio = _dominio(enlace)
+    oficiales = _dominios_oficiales()
+    while dominio:
+        if dominio in oficiales:
+            return oficiales[dominio]
+        dominio = dominio.partition(".")[2] if "." in dominio.partition(".")[2] else ""
+    return None
 
 
 def pais_del_organismo(medio: str) -> str | None:
@@ -84,60 +113,92 @@ def _dice_su_pais(frase: str, candidatos: dict[str, Any]) -> str | None:
     return dichos[0] if len(dichos) == 1 else None
 
 
-def pais_de(nombre: str, frase: str, medio: str, pais_ficha: str | None) -> str | None:
-    """El país de una autoridad que se escribe igual en varios: el que dice la propia
-    declaración; si no, el del medio oficial que la da o la cita; si no, el de la ficha. None si
-    el nombre no es de varios países o ninguno de esos es de su lista."""
+def pais_de(
+    nombre: str, frase: str, medio: str, pais_ficha: str | None, enlace: str = ""
+) -> str | None:
+    """El país de una autoridad que se escribe igual en varios, nunca solo por el nombre: el que
+    dice la propia declaración; si no, el del dominio de su enlace oficial (forsvaret.dk) o el
+    del medio oficial que la da o la cita; si no, el de la ficha. None si el nombre no es de
+    varios países o ninguno de esos es de su lista."""
     candidatos = por_pais().get(unicodedata.normalize("NFC", nombre))
     if not candidatos:
         return None
     dicho = _dice_su_pais(frase, candidatos)
     if dicho is not None:
         return dicho
+    del_dominio = _pais_del_dominio(enlace) if enlace else None
+    if del_dominio in candidatos:
+        return del_dominio
     oficial = _paises_oficiales().get(unicodedata.normalize("NFC", medio))
     if oficial in candidatos:
         return oficial
     return pais_ficha if pais_ficha in candidatos else None
 
 
-def _con_su_pais(nombre: str, frase: str, medio: str, pais_ficha: str | None) -> str:
-    pais = pais_de(nombre, frase, medio, pais_ficha)
+def _con_su_pais(
+    nombre: str, frase: str, medio: str, pais_ficha: str | None, enlace: str = ""
+) -> str:
+    pais = pais_de(nombre, frase, medio, pais_ficha, enlace)
     return nombre if pais is None else f"{nombre} ({pais})"
+
+
+def _medio_con_su_pais(medio: str, frase: str, pais_ficha: str | None, enlace: str) -> str:
+    """El medio de una fuente, afirmación o paso de la presencia con la autoridad escrita con su
+    país: «Forsvaret (DK)», «Ministerul Apărării (MD) (declaración oficial citada en zdg.md)»."""
+    citada = DECLARACION_CITADA.match(medio)
+    if citada:
+        da = citada.group(2)
+        return (f"{_con_su_pais(citada.group(1), frase, da, pais_ficha, enlace)} "
+                f"(declaración oficial citada en {da})")  # fmt: skip
+    return _con_su_pais(medio, frase, medio, pais_ficha, enlace) if medio else medio
 
 
 def con_pais(documento: dict[str, Any]) -> dict[str, Any]:
     """El documento (in situ) con cada autoridad que se escribe igual en varios países escrita
-    con el suyo (pais_de): en el medio de las fuentes, en quien atribuye y en quien investiga.
+    con el suyo (pais_de): en el medio de las fuentes, de las afirmaciones públicas y de los
+    pasos de la presencia, en quien atribuye y en quien investiga: todo lo que la web enseña.
     Lo usan la exportación (exportacion/citas.py) y los avisos, para que la web y el aviso
-    escriban el ministerio de Moldavia en una ficha de Moldavia, no el de Rumanía."""
+    escriban el ministerio de Moldavia en una ficha de Moldavia, no el de Rumanía. Hasta el 2 de
+    diciembre de 2026 los pasos de la presencia y las afirmaciones no se escribían con su país, y
+    el paso de EODI-2026-01057 decía «las Fuerzas Armadas de Noruega» por «Forsvaret» de
+    forsvaret.dk."""
     if not por_pais():
         return documento
     pais_ficha = (documento.get("lugar") or {}).get("pais")
     pais_ficha = str(pais_ficha) if pais_ficha else None
     fuentes = [f for f in documento.get("fuentes", []) or [] if isinstance(f, dict)]
-    contexto: dict[str, tuple[str, str]] = {}
+    contexto: dict[str, tuple[str, str, str]] = {}
     for fuente in fuentes:
         medio = str(fuente.get("medio") or "")
         frase = str(fuente.get("frase_origen") or "")
+        enlace = str(fuente.get("enlace") or "")
         citada = DECLARACION_CITADA.match(medio)
         da = citada.group(2) if citada else medio
-        if citada:
-            fuente["medio"] = (f"{_con_su_pais(citada.group(1), frase, da, pais_ficha)} "
-                               f"(declaración oficial citada en {da})")  # fmt: skip
-        elif medio:
-            fuente["medio"] = _con_su_pais(medio, frase, medio, pais_ficha)
-        contexto[str(fuente.get("id"))] = (frase, da)
+        fuente["medio"] = _medio_con_su_pais(medio, frase, pais_ficha, enlace)
+        contexto[str(fuente.get("id"))] = (frase, da, enlace)
+    for afirmacion in documento.get("afirmaciones_publicas", []) or []:
+        if isinstance(afirmacion, dict) and afirmacion.get("medio"):
+            frase, _, enlace = contexto.get(str(afirmacion.get("fuente_id")), ("", "", ""))
+            frase = frase or str(afirmacion.get("cita") or "")
+            afirmacion["medio"] = _medio_con_su_pais(str(afirmacion["medio"]), frase,
+                                                     pais_ficha, enlace)  # fmt: skip
+    for paso in documento.get("presencia_cambios", []) or []:
+        if isinstance(paso, dict) and paso.get("medio"):
+            frase, _, enlace = contexto.get(str(paso.get("fuente_id")), ("", "", ""))
+            frase = str(paso.get("frase") or "") or frase
+            enlace = str(paso.get("enlace") or "") or enlace
+            paso["medio"] = _medio_con_su_pais(str(paso["medio"]), frase, pais_ficha, enlace)
     atribucion = documento.get("atribucion")
     if isinstance(atribucion, dict) and atribucion.get("autoridad"):
-        frase, medio = contexto.get(str(atribucion.get("fuente_id")), ("", ""))
+        frase, medio, enlace = contexto.get(str(atribucion.get("fuente_id")), ("", "", ""))
         atribucion["autoridad"] = _con_su_pais(str(atribucion["autoridad"]),
-                                               frase, medio, pais_ficha)  # fmt: skip
+                                               frase, medio, pais_ficha, enlace)  # fmt: skip
     for entrada in documento.get("investigacion", []) or []:
         if isinstance(entrada, dict) and entrada.get("autoridad"):
-            frase, medio = contexto.get(str(entrada.get("fuente_id")), ("", ""))
+            frase, medio, enlace = contexto.get(str(entrada.get("fuente_id")), ("", "", ""))
             frase = frase or str(entrada.get("cita") or "")
             entrada["autoridad"] = _con_su_pais(str(entrada["autoridad"]), frase, medio,
-                                                pais_ficha)  # fmt: skip
+                                                pais_ficha, enlace)  # fmt: skip
     return documento
 
 
