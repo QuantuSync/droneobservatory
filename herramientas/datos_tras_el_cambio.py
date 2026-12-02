@@ -10,7 +10,8 @@ titular de EODI-2026-01057, se fusionó en rojo).
 Ahora la comprobación parte de lo publicado y le aplica las revisiones a mano que el cambio trae y
 que aún no están en producción: las de la configuración del cambio que no están en la del commit
 que generó lo publicado (`codigo` del manifiesto que sube recogida/publicacion.py; si un manifiesto
-antiguo no lo trae, el commit que se le pasa con --base). Se aplica lo que se puede aplicar a los
+antiguo no lo trae, el commit que se le pasa con --base, y si tampoco vale, el punto en que la
+rama sale de main). Se aplica lo que se puede aplicar a los
 ficheros publicados sin la base de datos:
 
 - «titulares»: el titular en español y en inglés y, si la revisión la trae, la presencia del dron;
@@ -130,6 +131,16 @@ def configuracion_en(commit: str) -> Documento:
     return datos
 
 
+def desde_main() -> str:
+    """El commit en que la rama sale de main (el primer push de una rama nueva no trae el anterior:
+    `github.event.before` es todo ceros)."""
+    salida = subprocess.run(
+        ["git", "-C", str(RAIZ), "merge-base", "HEAD", "origin/main"],
+        capture_output=True, text=True, check=False,
+    )  # fmt: skip
+    return salida.stdout.strip() if salida.returncode == 0 else ""
+
+
 def principal(argumentos: list[str] | None = None) -> int:
     opciones = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     opciones.add_argument("--carpeta", type=Path, required=True)
@@ -138,7 +149,11 @@ def principal(argumentos: list[str] | None = None) -> int:
     )
     args = opciones.parse_args(argumentos)
     manifiesto = _leer(args.carpeta / MANIFIESTO) if (args.carpeta / MANIFIESTO).exists() else {}
-    base = str(manifiesto.get("codigo") or args.base or "")
+    base = str(manifiesto.get("codigo") or "")
+    if not base and args.base.strip("0"):
+        base = args.base
+    if not base:
+        base = desde_main()
     if not base:
         print("sin commit de lo publicado: se validan los datos tal como están en producción")
         return 0
