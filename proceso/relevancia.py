@@ -24,7 +24,7 @@ from functools import cache
 from pathlib import Path
 
 from esquema import Documento
-from proceso import cita_titular
+from proceso import cita_titular, noticias
 
 # Las fuentes publicadas antes del 2 de diciembre de 2026 que no nombran el sitio ni el país en su
 # titular ni en su cita, comprobadas una a una contra su página: hablan del suceso y se quedan
@@ -44,23 +44,59 @@ GENERICAS = cita_titular.GENERICAS | frozenset({
 })  # fmt: skip
 
 
+def del_catalogo(incidente: Documento) -> noticias.Lugar | None:
+    """La instalación del catálogo que es el objetivo de la ficha: por su código OACI o por su
+    nombre."""
+    objetivo = incidente.get("objetivo") or {}
+    nom = noticias.nomenclator()
+    codigo = objetivo.get("oaci")
+    if isinstance(codigo, str) and codigo in nom.lugares:
+        return nom.lugares[codigo]
+    nombre = objetivo.get("nombre")
+    if not isinstance(nombre, str) or not nombre.strip():
+        return None
+    return _por_nombre().get(noticias.normalizar(nombre))
+
+
+@cache
+def _por_nombre() -> dict[str, noticias.Lugar]:
+    por_nombre: dict[str, noticias.Lugar] = {}
+    for lugar in noticias.nomenclator().lugares.values():
+        for nombre in (lugar.nombre, *lugar.alias):
+            por_nombre.setdefault(noticias.normalizar(nombre), lugar)
+    return por_nombre
+
+
 def nombres_del_sitio(incidente: Documento) -> list[str]:
     """Las palabras que nombran el sitio de la ficha (sin el país): su suceso, su localidad, su
-    región y su objetivo, sin las genéricas."""
+    región y su objetivo, sin las genéricas; y, si el objetivo está en el catálogo, sus nombres,
+    sus alias y sus ciudades enteros («Aeropuerto Internacional de Múnich-Franz Josef Strauss»,
+    «Munich»). Sin ellos, de las 1.411 fuentes publicadas que no nombraban el sitio en su cita,
+    la regla solo lo veía en el titular de 14 (2 de diciembre de 2026)."""
     objetivo = incidente.get("objetivo") or {}
     palabras = [
         *cita_titular.nombres_del_lugar(incidente),
         *cita_titular.nombres_del_lugar({"lugar": {"suceso": objetivo.get("nombre")}}),
     ]
+    lugar = del_catalogo(incidente)
+    if lugar is not None:
+        enteros = (lugar.nombre, *lugar.alias, *lugar.ciudades)
+        palabras += [n for n in enteros if len(n) >= cita_titular.MIN_LETRAS]
     return [p for p in dict.fromkeys(palabras) if p.casefold() not in GENERICAS]
 
 
 def habla_del_sitio(textos: list[str], incidente: Documento) -> bool:
-    """Algún texto nombra el sitio de la ficha; si la ficha solo se sitúa en su país, el país o
-    una de sus regiones."""
+    """Algún texto nombra el sitio de la ficha, también como lo reconoce el catálogo al agrupar
+    las noticias (proceso/noticias.lugares_en: una ciudad con el tipo de lugar); si la ficha
+    solo se sitúa en su país, el país o una de sus regiones."""
     nombres = nombres_del_sitio(incidente)
     if not nombres:
         return cita_titular.nombra_el_pais(textos, str(incidente.get("lugar", {}).get("pais", "")))
+    lugar = del_catalogo(incidente)
+    if lugar is not None:
+        nom = noticias.nomenclator()
+        if any(lugar.id in noticias.lugares_en(t, nom) for t in textos if t):
+            return True
     return cita_titular.nombra(textos, nombres)
 
 
