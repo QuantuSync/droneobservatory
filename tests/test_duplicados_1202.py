@@ -5,6 +5,7 @@
   «Warsaw airport», que era Modlin.
 - EODI-2026-00311 y 00111 (Grindu y Tulcea, 52 km) y EODI-2026-00168 y 00263 (Hîrboveț y Hîrbovăț,
   97 km): el mismo dron de la misma noche en dos sitios del país; el par no llegaba al experto.
+  La distancia, entre los puntos y sin instalación por objetivo (el cierre de Rzeszów no).
 """
 
 import copy
@@ -55,6 +56,31 @@ def test_dos_incursiones_de_la_misma_noche_lejos_se_preguntan() -> None:
     )
     # Ni dos incursiones en las dos puntas del país.
     assert not suceso.candidatos(tulcea, _incursion("EODI-2026-09999", 47.75, 22.9))
+
+
+def test_el_cierre_de_un_aeropuerto_por_la_incursion_no_se_pregunta_a_120_km() -> None:
+    # EODI-2025-00295 (Cześniki) y el cierre del aeropuerto de Rzeszów (EODI-2025-00386), a
+    # 120,4 km: con los radios sumados (7 km) se preguntaban y el control los unía. La distancia
+    # va entre los puntos, sin los radios.
+    czesniki = _incursion("EODI-2025-09295", 50.705, 23.44111)
+    czesniki["lugar"]["pais"] = "PL"
+    rzeszow = _incursion("EODI-2025-09386", 50.11154, 22.0201)
+    rzeszow["lugar"]["pais"] = "PL"
+    assert suceso._distancia_km(czesniki, rzeszow) > suceso.KM_PAR_INCURSION
+    assert not suceso.candidatos(czesniki, rzeszow)
+    # El cierre de un aeropuerto por la incursión es su propio suceso (como el de Chopin,
+    # EODI-2025-00233): con la instalación por objetivo no se pregunta ni a 97 km.
+    aeropuerto = _incursion("EODI-2025-09387", 50.705, 22.07)
+    aeropuerto["lugar"]["pais"] = "PL"
+    assert suceso._distancia_km(czesniki, aeropuerto) < suceso.KM_PAR_INCURSION
+    pueblo = copy.deepcopy(aeropuerto)
+    assert suceso.candidatos(czesniki, pueblo)
+    aeropuerto["objetivo"] = {
+        "categoria": "aeropuerto",
+        "nombre": "Rzeszów-Jasionka",
+        "oaci": "EPRZ",
+    }
+    assert not suceso.candidatos(czesniki, aeropuerto)
 
 
 def test_los_duplicados_revisados_el_2_de_diciembre() -> None:
