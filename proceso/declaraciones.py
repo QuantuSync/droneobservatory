@@ -332,10 +332,46 @@ _PROCEDENCIA = re.compile(
 )
 
 
+# El dron sin identificar es un dron (criterio aprobado el 2 de diciembre de 2026, igual en todas
+# las lenguas): lo que no se sabe es de quién es o de dónde viene, no si era un dron. Hasta
+# entonces confirmaba en rumano («dronă neidentificată», que la lista no tenía) y dejaba abierto
+# en inglés, polaco, alemán... El objeto sin identificar («unidentified flying object», «objetos no
+# identificados») sigue abierto: no dice que fuera un dron.
+SIN_IDENTIFICAR = re.compile(
+    r"^(?:unidentified|no identificad\w*|non identifi\w*|niet[- ]ge(?:ï|i)dentificeerd\w*|"
+    r"nicht identifiziert\w*|niezidentyfikowan\w*|oidentifier\w*|uidentificer\w*|"
+    r"uidentifiser\w*)$",
+    re.IGNORECASE,
+)
+_DRON_PEGADO_DETRAS = re.compile(r"^[\s-]+(?:\w+\s+)?$")
+_DRON_PEGADO_DELANTE = re.compile(r"^\s+$")
+
+
+def dron_sin_identificar(texto: str, duda: re.Match[str]) -> bool:
+    """La duda es «sin identificar» y va pegada al dron: delante («unidentified drone»,
+    «niezidentyfikowany dron», con como mucho una palabra en medio) o detrás («un dron no
+    identificado», «drone non identifié»)."""
+    if not SIN_IDENTIFICAR.match(duda.group(0)):
+        return False
+    for dron in (*solo_dron().finditer(texto), *_DRONES_DECLINADOS.finditer(texto)):
+        if dron.start() >= duda.end() and _DRON_PEGADO_DETRAS.match(
+            texto[duda.end() : dron.start()]
+        ):
+            return True
+        if dron.end() <= duda.start() and _DRON_PEGADO_DELANTE.match(
+            texto[dron.end() : duda.start()]
+        ):
+            return True
+    return False
+
+
 def abierto(*textos: str) -> bool:
-    """Si alguno de los textos deja abierto que fuera un dron."""
+    """Si alguno de los textos deja abierto que fuera un dron. El dron sin identificar no lo deja
+    abierto (`dron_sin_identificar`)."""
     for texto in textos:
         for duda in ABIERTO.finditer(texto or ""):
+            if dron_sin_identificar(texto, duda):
+                continue
             despues = texto[duda.end() : duda.end() + 40]
             if not any(r.search(despues) for r in (_INFRACCION, _AUTOR, _PROCEDENCIA)):
                 return True
@@ -469,6 +505,66 @@ _SOBRE_PERSONA = re.compile(
     r"^[\s\"'„“”«»‘’‌-]+(?:of|for|om|af|på|wegen|o|z|de|di|du)(?!\w)", re.IGNORECASE
 )
 _ANTES = 80
+# El aviso contado con «que» (criterio aprobado el 2 de diciembre de 2026, igual en todas las
+# lenguas): «buvo gauta informacija, kad yra pastebėtas dronas» («se recibió información de que
+# se vio un dron», EODI-2025-00073), «received reports that a drone was seen». La autoridad cuenta
+# lo que le avisaron, no que hubiera un dron. Hasta entonces el aviso solo era reserva pegado al
+# dron («reports of a drone»), y el que se contaba con «que» confirmaba. La información sin «que»
+# no es aviso: «naujos informacijos apie droną neturima» (EODI-2025-00034, «no hay información
+# nueva sobre el dron») da el dron por existente.
+_INFORMACION = (
+    r"information\w*|informaci\w*|informaç\w*|informazion\w*|informatie\w*|informatio\w*|"
+    r"informasjon\w*|informati\w*|informacj\w*|informacij\w*|informācij\w*|informatsioon\w*|"
+    r"информаци\w*|інформаці\w*|πληροφορ\w*|információ\w*|tieto\w*|tiedo\w*|"
+    r"oplysning\w*|opplysning\w*|uppgift\w*|hinweis\w*|nachricht\w*|"
+    r"žini\w*|ziņ\w*|wiadomoś\w*|zpráv\w*|správ\w*|vijest\w*|vest\w*"
+)
+_QUE = (
+    r"that|que|de\s+que|că|ca|dass|daß|że|o\s+tym,?\s+że|at|att|om\s+at|kad|ka|et|dat|che|"
+    r"ότι|πως|da|hogy|että|че|що|что|kur|jog|ze|že"
+)
+_AVISO_CON_QUE = re.compile(
+    rf"(?<!\w)(?:{_AVISO}|{_INFORMACION})(?!\w)"
+    r"(?:[\s,\"'„“”«»‘’-]+[\w’'-]+){0,3}?"
+    rf"[\s,]+(?:{_QUE})(?!\w)"
+    r"(?:[\s\"'„“”«»‘’-]+[\w’'-]+){0,4}?[\s\"'„“”«»‘’-]+$",
+    re.IGNORECASE,
+)
+_ANTES_AVISO_CON_QUE = 140
+# El aviso es lo que se recibió: «buvo gauta informacija», «received reports», «mottok politiet
+# melding», «se recibió información». Sin recibirlo, el nombre es el verbo de la autoridad que
+# cuenta lo que pasó («It reports that the police seized the drone», la traducción de «Hun
+# opplyser at politiet tok beslag i dronen», EODI-2025-00071; «Polonia denuncia que drones
+# violaron su espacio aéreo», EODI-2025-00295; «informează că, astăzi, o dronă», EODI-2026-00943)
+# o la información que sugiere algo del dron («the available information suggests that it was a
+# drone of Ukrainian origin», EODI-2026-00593).
+_RECIBIR = re.compile(
+    r"(?<!\w)(?:receiv\w*|got|recib\w*|receb\w*|ricev\w*|reçu\w*|recev\w*|erhalt\w*|"
+    r"erhielt\w*|bekam\w*|bekommen|eingegangen\w*|ontv(?:a|i)ng\w*|kreeg|kregen|modtog\w*|"
+    r"modtaget|mottok|mottatt|mottog|mottagit|fick|fått|otrzyma\w*|dostal\w*|dostał\w*|"
+    r"wpłynęł\w*|gaut\w*|gavo|gavome|saņēm\w*|saņemt\w*|sai|saivat|saatiin|saapui|primi\w*|"
+    r"получ\w*|отрима\w*|έλαβ\w*|λήφθηκ\w*|ελήφθη\w*|dobi\w*|primil\w*|kapott|kaptunk|"
+    r"obdrž\w*|dostal\w*|получи\w*)(?!\w)",
+    re.IGNORECASE,
+)
+_ANTES_DEL_AVISO = 40
+
+
+def _aviso_con_que(frase: str, inicio: int) -> bool:
+    """El dron que empieza en `inicio` es lo que se avisó: un aviso o una información que se
+    recibió (`_RECIBIR`, delante o entre el aviso y el «que»), como mucho tres palabras, «que» y
+    como mucho cuatro palabras hasta el dron, en la misma oración."""
+    tramo = frase[max(0, inicio - _ANTES_AVISO_CON_QUE) : inicio]
+    tramo = tramo[max(tramo.rfind("."), tramo.rfind("!"), tramo.rfind("?")) + 1 :]
+    for m in re.finditer(rf"(?<!\w)(?:{_AVISO}|{_INFORMACION})(?!\w)", tramo, re.IGNORECASE):
+        if _AVISO_CON_QUE.fullmatch(tramo, m.start()) is None:
+            continue
+        hasta_que = re.search(rf"[\s,]+(?:{_QUE})(?!\w)", tramo[m.end() :], re.IGNORECASE)
+        fin = m.end() + (hasta_que.start() if hasta_que else 0)
+        if _RECIBIR.search(tramo[max(0, m.start() - _ANTES_DEL_AVISO) : fin]):
+            return True
+    return False
+
 
 # El dron como amenaza: la autoridad avisa de un peligro, no dice que hubiera un dron («NATO
 # allied fighter aircraft were also scrambled in response to the reported drone threat», el
@@ -526,7 +622,7 @@ def _con_reserva(frase: str, inicio: int) -> bool:
     """El dron que empieza en `inicio` lo nombra la frase como aviso, sospecha o respuesta: una
     marca (`_MARCA`) seguida del dron con como mucho tres palabras en medio (`_HASTA_EL_DRON`). O
     como amenaza o capacidad (`_reserva_de_amenaza_o_capacidad`)."""
-    if _reserva_de_amenaza_o_capacidad(frase, inicio):
+    if _reserva_de_amenaza_o_capacidad(frase, inicio) or _aviso_con_que(frase, inicio):
         return True
     desde = max(0, inicio - _ANTES)
     for marca in _MARCA.finditer(frase, desde, inicio):
@@ -931,8 +1027,7 @@ def traduccion_inglesa(fuente: Documento) -> str | None:
 
 # En la traducción, el dron sin identificar sigue siendo un dron («as a result of the observation
 # of an unidentified drone», la traducción de «ca urmare a observării unei drone neidentificate»
-# del IGSU, EODI-2026-01000): lo que no se sabe es de quién es, no si era un dron.
-_SIN_IDENTIFICAR_DRON = re.compile(r"^unidentified$", re.IGNORECASE)
+# del IGSU, EODI-2026-01000): `dron_sin_identificar`, igual que en la frase original.
 # Ni lo posible que es otra cosa: «It has not yet been possible to determine who it belonged to»
 # (la traducción de lo que dijo la policía lituana en EODI-2025-00034): posible es averiguar de
 # quién era el dron, no el dron.
@@ -946,9 +1041,7 @@ def reserva_en_ingles(texto: str) -> bool:
     («unmanned aerial vehicles»), o lo niegue («not a Russian drone, but a training machine»,
     EODI-2026-00648), no es una reserva: eso lo decide la frase original."""
     for duda in ABIERTO.finditer(texto):
-        if _SIN_IDENTIFICAR_DRON.match(duda.group(0)) and habla_de_drones(
-            texto[duda.end() : duda.end() + 30]
-        ):
+        if dron_sin_identificar(texto, duda):
             continue
         despues = texto[duda.end() : duda.end() + 40]
         if _POSIBLE_HACER.match(despues):
