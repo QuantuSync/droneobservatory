@@ -32,6 +32,7 @@ def incidente(**cambios: Any) -> dict[str, Any]:
         "id": "EODI-2026-00500",
         "tipo": "incursion",
         "estado": {"actual": "confirmado", "historial": []},
+        "presencia_dron": "confirmada",
         "titulo": {
             "es": "Dron militar entra en el espacio aéreo",
             "en": "Military drone enters the airspace",
@@ -134,6 +135,63 @@ def test_formato_del_aviso() -> None:
     # Sin emoticonos ni etiquetas.
     assert "tags" not in cuerpo
     assert all(ord(c) < 0x2000 or c in "·" for c in cuerpo["title"] + cuerpo["message"])
+
+
+def test_roskilde_sin_dron_confirmado_el_aviso_dice_posible_dron() -> None:
+    """1 de diciembre de 2026, 12:45 UTC: EODI-2026-01057 (Roskilde, presencia «no confirmada»,
+    suceso confirmado por la policía) salió a drones-denmark y drones-europe como «DINAMARCA ·
+    Sobrevuelo de drones confirmado». El aviso dice del dron lo que dice la presencia."""
+    doc = incidente(
+        id="EODI-2026-01057",
+        tipo="sobrevuelo",
+        presencia_dron="no_confirmada",
+        titulo={
+            "es": "Posible dron en la zona prohibida del aeropuerto de Roskilde moviliza a la "
+            "policía en Gadstrup",
+            "en": "Possible drone in restricted zone near Roskilde Airport prompts police call-out "
+            "at Gadstrup",
+        },
+        lugar={"pais": "DK", "localidad": "Gadstrup"},
+        pruebas={"evidencia": []},
+        fuentes=[fuente("Midt- og Vestsjællands Politi", "A", True)],
+    )
+    aviso = avisos.clasificar(doc, CONFIG, AHORA)
+    assert aviso is not None and aviso.presencia == "no_confirmada"
+    cuerpo = avisos.mensaje(aviso, doc, CONFIG, "drones-denmark")
+    assert cuerpo["title"] == "DINAMARCA · Posible dron (suceso confirmado)"
+    es, _, en = cuerpo["message"].split("\n")
+    assert en.startswith("DENMARK · Possible drone (event confirmed)")
+    assert "Estado: **confirmado**. Dron: **no confirmado**." in es
+    assert "Status: **confirmed**. Drone: **not confirmed**." in en
+    texto = (cuerpo["title"] + cuerpo["message"]).lower()
+    assert "sobrevuelo de drones confirmado" not in texto and "confirmed drone" not in texto
+    # Con la presencia confirmada, como antes; sin presencia, no confirmada.
+    confirmada = avisos.clasificar({**doc, "presencia_dron": "confirmada"}, CONFIG, AHORA)
+    assert confirmada is not None
+    assert avisos.titulos(confirmada) == ("Sobrevuelo de drones confirmado",
+                                          "Confirmed drone overflight")  # fmt: skip
+    sin = {k: v for k, v in doc.items() if k != "presencia_dron"}
+    sin_presencia = avisos.clasificar(sin, CONFIG, AHORA)
+    assert sin_presencia is not None and sin_presencia.presencia == "no_confirmada"
+    # Un cierre de aeropuerto sin el dron confirmado: el cierre consta, el dron es posible.
+    cierre = avisos.clasificar({**doc, "consecuencias": {"cierre": {"valor": "si"}}}, CONFIG, AHORA)
+    assert cierre is not None
+    assert avisos.titulos(cierre)[0] == "Cierre de aeropuerto confirmado por un posible dron"
+    # Con el dron no acreditado o descartado, no se avisa.
+    for presencia in ("no_acreditada", "descartada"):
+        assert avisos.clasificar({**doc, "presencia_dron": presencia}, CONFIG, AHORA) is None
+
+
+def test_todas_las_combinaciones_tienen_titulo() -> None:
+    for clave in avisos.FRASE_ES:
+        assert (
+            clave in avisos.FRASE_EN and clave in avisos.POSIBLE_ES and clave in avisos.POSIBLE_EN
+        )
+        assert "posible" in avisos.POSIBLE_ES[clave].lower()
+        assert "possible" in avisos.POSIBLE_EN[clave].lower()
+        assert "dron" not in avisos.POSIBLE_ES[clave].lower().replace("posible dron", "").replace(
+            "posibles drones", ""
+        ).replace("posible incursión de drones", "")
 
 
 def test_sin_hora_precisa_y_texto_sin_signos_de_markdown() -> None:
