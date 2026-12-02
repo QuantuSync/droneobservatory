@@ -12,6 +12,14 @@ país, en el servidor ntfy propio (configuracion/avisos.json). Se avisa, y nada 
 - con prioridad alta, de la incursión en un país de la OTAN o en Moldavia desde la guerra (un
   incidente de tipo incursión unido a un ataque de la capa de guerra o con entrada desde fuera).
 
+Lo que dice el aviso del dron es lo que dice la presencia de la ficha, y lo que dice del suceso, su
+estado (desde el 2 de diciembre de 2026). Antes el título salía solo del estado: el 1/12 a las
+12:45 UTC, EODI-2026-01057 (Roskilde, presencia «no confirmada», suceso confirmado) salió como
+«DINAMARCA · Sobrevuelo de drones confirmado». Ahora, sin la presencia confirmada, el título dice
+«posible dron» y el estado va aparte («DINAMARCA · Posible dron (suceso confirmado)»), y el texto
+lleva la línea «Dron: no confirmado» con las palabras de la web. Una ficha sin presencia se trata
+como no confirmada. Con la presencia no acreditada o descartada no se avisa: el aviso es de drones.
+
 La capa de guerra de Ucrania y Rusia no avisa: sus ataques no son incidentes. Un incidente se
 avisa una sola vez: lo enviado queda en una base propia (avisos.sqlite, en $AVISOS_DATOS) y las
 actualizaciones posteriores no avisan. Solo cuentan los incidentes publicados (el enlace del aviso
@@ -115,6 +123,48 @@ FRASE_EN = {
     ("sobrevuelo", "atribuido"): "Attributed drone overflight",
     ("sobrevuelo", "notificado"): "Drone overflight reported by official source",
 }
+# Sin la presencia del dron confirmada (docstring): el título dice «posible dron» y el estado del
+# suceso va aparte.
+POSIBLE_ES = {
+    ("incursion", "confirmado"): "Posible incursión de drones (suceso confirmado)",
+    ("incursion", "atribuido"): "Posible incursión de drones (suceso atribuido)",
+    ("incursion", "notificado"): "Posible incursión de drones notificada por fuente oficial",
+    ("cierre", "confirmado"): "Cierre de aeropuerto confirmado por un posible dron",
+    ("cierre", "atribuido"): "Cierre de aeropuerto atribuido a un posible dron",
+    (
+        "cierre",
+        "notificado",
+    ): "Cierre de aeropuerto por un posible dron, notificado por fuente oficial",
+    ("suspension", "confirmado"): "Suspensión en aeropuerto confirmada por un posible dron",
+    ("suspension", "atribuido"): "Suspensión en aeropuerto atribuida a un posible dron",
+    ("suspension", "notificado"): (
+        "Suspensión en aeropuerto por un posible dron, notificada por fuente oficial"
+    ),
+    ("sobrevuelo", "confirmado"): "Posible dron (suceso confirmado)",
+    ("sobrevuelo", "atribuido"): "Posible dron (suceso atribuido)",
+    ("sobrevuelo", "notificado"): "Posible dron notificado por fuente oficial",
+}
+POSIBLE_EN = {
+    ("incursion", "confirmado"): "Possible drone incursion (event confirmed)",
+    ("incursion", "atribuido"): "Possible drone incursion (event attributed)",
+    ("incursion", "notificado"): "Possible drone incursion reported by official source",
+    ("cierre", "confirmado"): "Confirmed airport closure over a possible drone",
+    ("cierre", "atribuido"): "Airport closure attributed to a possible drone",
+    ("cierre", "notificado"): "Airport closure over a possible drone, reported by official source",
+    ("suspension", "confirmado"): "Confirmed airport suspension over a possible drone",
+    ("suspension", "atribuido"): "Airport suspension attributed to a possible drone",
+    ("suspension", "notificado"): (
+        "Airport suspension over a possible drone, reported by official source"
+    ),
+    ("sobrevuelo", "confirmado"): "Possible drone (event confirmed)",
+    ("sobrevuelo", "atribuido"): "Possible drone (event attributed)",
+    ("sobrevuelo", "notificado"): "Possible drone reported by official source",
+}
+# La presencia como la escribe la web (web/src/i18n, «presencia»).
+DRON_ES = {"confirmada": "confirmado", "no_confirmada": "no confirmado"}
+DRON_EN = {"confirmada": "confirmed", "no_confirmada": "not confirmed"}
+# Con estas presencias no se avisa (docstring).
+SIN_AVISO = frozenset({"no_acreditada", "descartada"})
 ESTADO_ES = {
     "confirmado": "confirmado",
     "atribuido": "atribuido",
@@ -158,6 +208,8 @@ class Aviso:
     prioridad: int
     guerra: bool
     retraso: bool = False
+    # La presencia del dron de la ficha: confirmada | no_confirmada (sin ella, no_confirmada).
+    presencia: str = "no_confirmada"
 
 
 def _instante(valor: str | None) -> datetime | None:
@@ -216,6 +268,11 @@ def clasificar(incidente: Documento, config: Documento, ahora: datetime) -> Avis
     # nuevo: no se avisa.
     if incidente.get("presencia_historial"):
         return None
+    presencia = str(incidente.get("presencia_dron") or "no_confirmada")
+    if presencia in SIN_AVISO:
+        return None
+    if presencia not in DRON_ES:
+        presencia = "no_confirmada"
     pais = (incidente.get("lugar") or {}).get("pais")
     datos_pais = config["paises"].get(pais)
     if datos_pais is None:
@@ -252,7 +309,16 @@ def clasificar(incidente: Documento, config: Documento, ahora: datetime) -> Avis
         prioridad=PRIORIDAD_ALTA if alta_prioridad else PRIORIDAD_NORMAL,
         guerra=guerra,
         retraso=alta is not None,
+        presencia=presencia,
     )
+
+
+def titulos(aviso: Aviso) -> tuple[str, str]:
+    """Lo que el título dice del suceso y del dron (docstring), en español y en inglés."""
+    clave = (aviso.clase, aviso.estado)
+    if aviso.presencia == "confirmada":
+        return FRASE_ES[clave], FRASE_EN[clave]
+    return POSIBLE_ES[clave], POSIBLE_EN[clave]
 
 
 # --- Cómo se ve ------------------------------------------------------------------------------
@@ -312,23 +378,25 @@ def mensaje(aviso: Aviso, incidente: Documento, config: Documento, tema: str) ->
     # Las autoridades que se escriben igual en varios países, con el suyo, como en la web.
     incidente = autoridades.con_pais(copy.deepcopy(incidente))
     pais = config["paises"][aviso.pais]
-    clave = (aviso.clase, aviso.estado)
-    titulo_es = f"{pais['es'].upper()} · {FRASE_ES[clave]}"
-    titulo_en = f"{pais['en'].upper()} · {FRASE_EN[clave]}"
+    frase_es, frase_en = titulos(aviso)
+    titulo_es = f"{pais['es'].upper()} · {frase_es}"
+    titulo_en = f"{pais['en'].upper()} · {frase_en}"
     titular = nombres_lugar.titulo_corregido(incidente)
     traducidas = incidente.get("autoridades")
-    que_es = _limpio(autoridades.en_texto(str(titular.get("es") or FRASE_ES[clave]), "es",
+    que_es = _limpio(autoridades.en_texto(str(titular.get("es") or frase_es), "es",
                                           traducidas))  # fmt: skip
-    que_en = _limpio(autoridades.en_texto(str(titular.get("en") or FRASE_EN[clave]), "en",
+    que_en = _limpio(autoridades.en_texto(str(titular.get("en") or frase_en), "en",
                                           traducidas))  # fmt: skip
     cuando_es, cuando_en = _cuando(incidente, pais["zona_horaria"])
     linea_es = (
         f"{que_es}. **{_lugar(incidente, 'es')}**, {cuando_es}. "
-        f"Estado: **{ESTADO_ES[aviso.estado]}**. Fuente: {_fuente(incidente, 'es')}."
+        f"Estado: **{ESTADO_ES[aviso.estado]}**. Dron: **{DRON_ES[aviso.presencia]}**. "
+        f"Fuente: {_fuente(incidente, 'es')}."
     )
     linea_en = (
         f"{titulo_en}. {que_en}. **{_lugar(incidente, 'en')}**, {cuando_en}. "
-        f"Status: **{ESTADO_EN[aviso.estado]}**. Source: {_fuente(incidente, 'en')}."
+        f"Status: **{ESTADO_EN[aviso.estado]}**. Drone: **{DRON_EN[aviso.presencia]}**. "
+        f"Source: {_fuente(incidente, 'en')}."
     )
     texto = f"{linea_es}\n\n{linea_en}"
     if aviso.retraso:
