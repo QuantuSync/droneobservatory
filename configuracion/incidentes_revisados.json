@@ -8973,6 +8973,14 @@
   ],
   "quitar_fuentes": [
     {
+      "incidente": "EODI-2026-00637",
+      "fuente": "gdelt-ca894ae0d5744486",
+      "motivo": {
+        "es": "La nota de nltimes.nl del 20 de octubre de 2026 «Mystery drones spotted over Eemshaven, elsewhere in Groningen province» cuenta los drones desconocidos vistos desde el 3 de octubre (EODI-2026-00557), no la detención del hombre que voló un dron sobre Eemshaven ese martes, de la que la policía dice que no tiene relación con ellos (nos.nl) (revisado el 2 de diciembre de 2026).",
+        "en": "The nltimes.nl report of 20 October 2026 «Mystery drones spotted over Eemshaven, elsewhere in Groningen province» is about the unknown drones seen since 3 October (EODI-2026-00557), not the arrest of the man who flew a drone over Eemshaven that Tuesday, which the police say is unrelated to them (nos.nl) (reviewed on 2 December 2026)."
+      }
+    },
+    {
       "incidente": "EODI-2025-00051",
       "fuente": "revisada-534b7be4382f30fd-declaracion-1",
       "motivo": {
@@ -9021,14 +9029,6 @@
       "motivo": {
         "es": "La noticia de Forsvaret del 1 de diciembre de 2026 «Danmark var vært, da Europa tog endnu et skridt i det fælles samarbejde om droner» cuenta una reunión europea de cooperación en drones celebrada en Dinamarca; no habla del dron de Roskilde Lufthavn ni de Gadstrup, y con ella la ficha pasó a «dron confirmado» (revisado el 2 de diciembre de 2026).",
         "en": "Forsvaret's news item of 1 December 2026 «Danmark var vært, da Europa tog endnu et skridt i det fælles samarbejde om droner» is about a European drone cooperation meeting hosted by Denmark; it does not mention the drone at Roskilde Lufthavn or Gadstrup, and it was what moved the record to «drone confirmed» (reviewed on 2 December 2026)."
-      }
-    },
-    {
-      "incidente": "EODI-2026-00637",
-      "fuente": "gdelt-ca894ae0d5744486",
-      "motivo": {
-        "es": "La nota de nltimes.nl del 20 de octubre de 2026 «Mystery drones spotted over Eemshaven, elsewhere in Groningen province» cuenta los drones desconocidos vistos desde el 3 de octubre (EODI-2026-00557), no la detención del hombre que voló un dron sobre Eemshaven ese martes, de la que la policía dice que no tiene relación con ellos (nos.nl) (revisado el 2 de diciembre de 2026).",
-        "en": "The nltimes.nl report of 20 October 2026 «Mystery drones spotted over Eemshaven, elsewhere in Groningen province» is about the unknown drones seen since 3 October (EODI-2026-00557), not the arrest of the man who flew a drone over Eemshaven that Tuesday, which the police say is unrelated to them (nos.nl) (reviewed on 2 December 2026)."
       }
     }
   ],
