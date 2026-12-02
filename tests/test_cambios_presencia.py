@@ -245,3 +245,60 @@ def test_el_motivo_guardado_explica_el_cambio_y_cita_su_frase() -> None:
     assert cambio.frase == "Police responding to drone threats near the airport"
     sin = cambios_presencia.describir(ID, "2026-10-03T21:28:43Z", antes, despues)
     assert sin is not None and sin.regla == "sin_motivo" and sin.frase is None
+
+
+# --- EODI-2025-00228 (Aalborg): el paso a «no acreditada» citaba la frase de la confirmación ------
+TV2NORD = "https://www.tv2nord.dk/aalborg/politiet-melder-ud-om-droner-over-nordjylland-86803"
+GEO = "https://www.geo.tv/latest/625413-drones-disrupt-flights-at-second-danish-airport-in-a-week"
+CONCLUSION = (
+    "Konklusionen af undersøgelsen: Politikredsen kan hverken påvise eller afvise, hvorvidt der "
+    "har været tale om droneaktivitet."
+)
+
+
+def _aalborg_publicada() -> Documento:
+    """La ficha tal como sale en la web (sus fuentes ya no llevan «publica»)."""
+    return {
+        "id": "EODI-2025-00228",
+        "presencia_dron": "no_acreditada",
+        "fuentes": [
+            {"id": "revisada-eadb3474eb083fcd-declaracion-1", "enlace": GEO,
+             "medio": "Nordjyllands Politi (declaración oficial citada en geo.tv)",
+             "frase_origen": "Denmark's Aalborg airport was closed due to drones in its "
+                             "airspace, police said early on Thursday"},
+            {"id": "revisada-d57b5893948cf0de-declaracion-1", "enlace": TV2NORD,
+             "medio": "Nordjyllands Politi (declaración oficial citada en tv2nord.dk)",
+             "frase_origen": CONCLUSION},
+        ],
+        "presencia_historial": [
+            {"valor": "confirmada", "fuente_id": "revisada-eadb3474eb083fcd-declaracion-1"},
+            {"valor": "no_acreditada", "fuente_id": "revisada-d57b5893948cf0de-declaracion-1",
+             "revision": "rectificacion:revisada:EODI-2025-00228:revisada-d57b5893948cf0de-"
+                         "declaracion-1"},
+        ],
+    }  # fmt: skip
+
+
+def test_00228_el_paso_a_no_acreditada_cita_la_conclusion_de_la_policia() -> None:
+    cambio = {
+        "id": 959, "fecha": "2026-10-21T20:30:25Z", "de": "confirmada", "a": "no_acreditada",
+        "regla": "revision", "fuente_id": "revisada-eadb3474eb083fcd-declaracion-1",
+        "frase": "Denmark's Aalborg airport was closed due to drones in its airspace, police said",
+        "enlace": GEO, "medio": "Nordjyllands Politi (declaración oficial citada en geo.tv)",
+        "anterior": 1,
+    }  # fmt: skip
+    [paso] = cambios_presencia.pasos_publicos([cambio], "")
+    assert paso["motivo"]["es"].endswith("antes se apoyaba en esta frase")
+    corregido = cambios_presencia.con_su_rectificacion(paso, _aalborg_publicada())
+    assert corregido["frase"] == CONCLUSION
+    assert corregido["enlace"] == TV2NORD
+    assert corregido["medio"].startswith("Nordjyllands Politi")
+    assert corregido["motivo"]["es"] == "rectificación oficial de la autoridad"
+    assert (corregido["de"], corregido["a"], corregido["fecha"]) == (
+        paso["de"], paso["a"], paso["fecha"],
+    )  # fmt: skip
+    # Un paso con su propia frase de rectificación no cambia; uno a confirmada, tampoco.
+    propio = {**corregido, "motivo": {"es": "rectificación oficial de la autoridad", "en": "x"}}
+    assert cambios_presencia.con_su_rectificacion(propio, _aalborg_publicada()) == propio
+    subida = {**paso, "de": "no_confirmada", "a": "confirmada"}
+    assert cambios_presencia.con_su_rectificacion(subida, _aalborg_publicada()) == subida

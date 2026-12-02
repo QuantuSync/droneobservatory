@@ -116,6 +116,35 @@ class Cambio:
     anterior: bool = False
 
 
+# Las presencias que da una rectificación (configuracion/rectificaciones_oficiales.json o una
+# revisión): el paso cita la fuente que la da, guardada en presencia_historial.
+RECTIFICADAS = ("no_acreditada", "descartada")
+
+
+def _rectificacion(
+    documento: Documento, valor: str, publicado: bool = False
+) -> tuple[Documento, str] | None:
+    """La fuente pública de la última entrada de presencia_historial que da `valor` y la regla
+    de su motivo; None si no la hay. `publicado`: el documento es el de la web, cuyas fuentes ya
+    son todas públicas (no llevan «publica»)."""
+    entradas = [e for e in documento.get("presencia_historial") or []
+                if e.get("valor") == valor and e.get("fuente_id")]  # fmt: skip
+    if not entradas:
+        return None
+    fuente = _fuente(documento, str(entradas[-1]["fuente_id"]))
+    if fuente is None or not fuente.get("frase_origen"):
+        return None
+    if not publicado and not _publicable(fuente):
+        return None
+    revision = str(entradas[-1].get("revision") or "")
+    regla = (
+        "descartada"
+        if valor == "descartada" and not revision.startswith("rectificacion")
+        else ("rectificacion")
+    )
+    return fuente, regla
+
+
 def _fuente(documento: Documento, fuente_id: str | None) -> Documento | None:
     if not fuente_id:
         return None
@@ -242,6 +271,12 @@ def describir(
         fuente = _fuente_citada(motivo, nuevo, anterior)
     if not _publicable(fuente) and a == "confirmada":
         fuente = _autoridad_que_habla_del_dron(nuevo)
+    if not _publicable(fuente) and a in RECTIFICADAS:
+        # La rectificación que la da (EODI-2025-00228: no la frase de la policía que hablaba de
+        # drones el día del cierre, sino su conclusión de junio de 2026).
+        rectificacion = _rectificacion(nuevo, str(a))
+        if rectificacion is not None:
+            fuente, regla = rectificacion
     previa = False
     if not _publicable(fuente) and de == "confirmada":
         # Una bajada sin frase propia: la frase en que se apoyaba la confirmación.
@@ -373,6 +408,31 @@ def con_cambios(publicos: Iterable[Documento], almacen: Any) -> None:
     primeras = almacen.primeras_publicaciones()
     for publico in publicos:
         id_ = str(publico.get("id"))
-        pasos = pasos_publicos(todos.get(id_, []), primeras.get(id_))
+        pasos = [con_su_rectificacion(paso, publico)
+                 for paso in pasos_publicos(todos.get(id_, []), primeras.get(id_))]  # fmt: skip
         if pasos:
             publico["presencia_cambios"] = pasos
+
+
+def con_su_rectificacion(paso: Documento, publico: Documento) -> Documento:
+    """El paso público a no acreditada o descartada sin frase propia (o con la que sostenía la
+    confirmación de antes) con la de su rectificación (presencia_historial). Hasta el 2 de
+    diciembre de 2026, el paso de EODI-2025-00228 (Aalborg) a «no acreditada» citaba «was closed
+    due to drones in its airspace, police said» («antes se apoyaba en esta frase»): parecía que la
+    policía decía lo contrario de lo que se publicaba. Vale también para los pasos ya guardados."""
+    previa = str(paso.get("motivo", {}).get("es", "")).endswith(ANTES_SE_APOYABA[0])
+    if paso.get("a") not in RECTIFICADAS or (paso.get("frase") and not previa):
+        return paso
+    rectificacion = _rectificacion(publico, str(paso["a"]), publicado=True)
+    if rectificacion is None:
+        return paso
+    fuente, regla = rectificacion
+    es, en = MOTIVOS[regla]
+    nuevo = {c: v for c, v in paso.items() if c not in ("frase", "fuente_id", "medio", "enlace")}
+    nuevo["motivo"] = {"es": es, "en": en}
+    nuevo["frase"] = _frase(str(fuente["frase_origen"]))
+    for campo, valor in (("fuente_id", fuente.get("id")), ("medio", fuente.get("medio")),
+                         ("enlace", fuente.get("enlace"))):  # fmt: skip
+        if valor:
+            nuevo[campo] = str(valor)
+    return nuevo
