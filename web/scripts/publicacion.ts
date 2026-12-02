@@ -93,6 +93,9 @@ export async function descargar(
         }
         await writeFile(join(destino, nombre), datos);
       }
+      // El manifiesto también: dice con qué commit se generaron los datos (`codigo`), y de ahí parte
+      // la comprobación «datos-publicados» (herramientas/datos_tras_el_cambio.py).
+      await writeFile(join(destino, MANIFIESTO), crudo);
       return manifiesto;
     } catch (error) {
       ultimoError = error;

@@ -11,7 +11,10 @@ interruptor de la publicación (`~/.eodi/publicacion_modo`, servidor/recogida.sh
   `Cache-Control: public, max-age=60`;
 - al final, `publicacion/manifiesto.json` con el nombre, el tamaño y la huella de cada fichero:
   la web lo lee primero y comprueba con él cada fichero, así nunca construye con una mezcla de dos
-  recogidas;
+  recogidas. Desde el 2 de diciembre de 2026 lleva también `codigo`, el commit del clon con que
+  se generaron los datos: la comprobación «datos-publicados» de la integración continua parte de
+  él para saber qué revisiones a mano aún no están en producción
+  (herramientas/datos_tras_el_cambio.py);
 - la primera publicación de cada día (UTC), una instantánea fechada que no se sobrescribe:
   `publicacion/historial/AAAA-MM-DD/<fichero>.gz` y su manifiesto. Sustituye al historial de git
   de la carpeta publicacion/, que se queda donde estaba;
@@ -47,7 +50,9 @@ import hashlib
 import json
 import logging
 import os
+import re
 import sqlite3
+import subprocess
 import sys
 import time
 import urllib.error
@@ -110,18 +115,40 @@ def publicable(carpeta: Path, nombre: str, ahora: datetime) -> bytes:
     return licencia.con_licencia((carpeta / nombre).read_bytes(), ahora)
 
 
-def manifiesto(carpeta: Path, ahora: datetime) -> dict[str, Any]:
+def manifiesto(carpeta: Path, ahora: datetime, codigo: str | None = None) -> dict[str, Any]:
     ficheros = {}
     for nombre in FICHEROS:
         ruta = carpeta / nombre
         if ruta.exists():
             datos = publicable(carpeta, nombre, ahora)
             ficheros[nombre] = {"bytes": len(datos), "sha256": huella(datos)}
-    return {
+    resultado: dict[str, Any] = {
         "version": 1,
         "generado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "ficheros": ficheros,
     }
+    if codigo:
+        resultado["codigo"] = codigo
+    return resultado
+
+
+_COMMIT = re.compile(r"[0-9a-f]{40}")
+
+
+RAIZ_CLON = Path(__file__).resolve().parent.parent
+
+
+def codigo_actual(raiz: Path = RAIZ_CLON) -> str | None:
+    """El commit del clon que genera los datos (el de main en el servidor), o None si no se sabe:
+    la publicación nunca falla por esto."""
+    try:
+        salida = subprocess.run(
+            ["git", "-C", str(raiz), "rev-parse", "HEAD"],
+            capture_output=True, text=True, timeout=10, check=False,
+        ).stdout.strip()  # fmt: skip
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return salida if _COMMIT.fullmatch(salida) else None
 
 
 Subir = Callable[..., tuple[bool, str]]
@@ -135,11 +162,13 @@ def subir(
     registro_anterior: dict[str, Any],
     almacen: almacen_publico.Almacen | None = None,
     enviar: Subir = almacen_publico.subir,
+    codigo: str | None = None,
 ) -> tuple[bool, dict[str, Any], bool]:
-    """Sube lo que ha cambiado, el manifiesto y, si es la primera del día, la instantánea.
-    Devuelve (correcto, registro nuevo, si ha cambiado algo)."""
+    """Sube lo que ha cambiado, el manifiesto (con el commit que generó los datos, si se sabe) y,
+    si es la primera del día, la instantánea. Devuelve (correcto, registro nuevo, si ha cambiado
+    algo)."""
     almacen = almacen or almacen_publico.cargar()
-    nuevo = manifiesto(carpeta, ahora)
+    nuevo = manifiesto(carpeta, ahora, codigo)
     anteriores = registro_anterior.get("ficheros", {})
     cambiado = False
     for nombre, datos in nuevo["ficheros"].items():
@@ -480,8 +509,9 @@ def principal(argumentos: list[str] | None = None) -> int:
     anterior = leer_registro(args.registro)
     destino = almacen_publico.cargar_reserva() if args.reserva else almacen_publico.cargar()
     correcto, nuevo, cambiado = subir(
-        args.carpeta, datetime.now(UTC), clave_id, secreto, anterior, destino
-    )
+        args.carpeta, datetime.now(UTC), clave_id, secreto, anterior, destino,
+        codigo=codigo_actual(),
+    )  # fmt: skip
     if not correcto:
         registro.error("publicación en el almacén incompleta: la web no cambia")
         return 1
