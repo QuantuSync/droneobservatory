@@ -595,10 +595,14 @@ class Almacen:
         que el control proponía cada hora y el cerrojo retenía cada hora dejaba una versión nueva
         por hora, EODI-2026-00773). Lo que rectificó una autoridad oficial en la presencia del dron
         se conserva (proceso/rectificaciones.mantener). El estado y la presencia los decide un solo
-        sitio a partir de las pruebas (proceso/decidir.py)."""
+        sitio a partir de las pruebas (proceso/decidir.py). Una fuente que la revisión a mano
+        quitó del incidente no vuelve, la traiga el paso que la traiga (recogida/revisados.py,
+        `sin_quitadas`)."""
         from proceso import decidir, invariantes
+        from recogida import revisados
 
         guardado = self.incidente(documento["id"])
+        documento = revisados.sin_quitadas(self, documento)
         entrada = rectificaciones.mantener(documento, guardado)
         negadas = frozenset(self._negadas_por_el_control(documento["id"]))
         confirmada = guardado is not None and guardado.get("presencia_dron") == "confirmada"

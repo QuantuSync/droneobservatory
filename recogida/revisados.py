@@ -1338,6 +1338,31 @@ def _sin_afirmar(resultado: Documento, quitadas: set[str]) -> None:
             pruebas["evidencia"] = []
 
 
+def sin_quitadas(almacen: Almacen, documento: Documento) -> Documento:
+    """La versión que se va a guardar sin las fuentes que la revisión a mano quitó de ese
+    incidente (`quitar_fuentes`, también las de una ficha fundida en él), como las quita
+    `corregir`. La guarda cualquier paso: hasta el 2 de diciembre de 2026 solo las quitaba
+    `corregir`, y la versión rehecha desde las noticias de su candidato o la que vuelve a juntar
+    las de sus fichas fundidas las traía de nuevo en la misma recogida (EODI-2026-00084,
+    EODI-2026-00566, EODI-2026-00821 y EODI-2026-00121 en el ensayo de ese día). La misma si no
+    hay nada que quitar o si se quedaría sin fuentes."""
+    tiene = {f["id"] for f in documento.get("fuentes", [])}
+    entradas = cargar().get("quitar_fuentes", [])
+    if "fusionado_en" in documento or not tiene & {e["fuente"] for e in entradas}:
+        return documento
+    quitar = {
+        e["fuente"] for e in _por_incidente(almacen, entradas).get(str(documento["id"]), [])
+    } & tiene
+    if not quitar:
+        return documento
+    sin = sin_fuentes(documento, set(), frozenset(quitar))
+    if sin is None:
+        return documento
+    registro.info("%s: sin las fuentes quitadas en la revisión: %s", documento["id"],
+                  ", ".join(sorted(quitar)))  # fmt: skip
+    return sin
+
+
 def sin_fuentes(
     documento: Documento, enlaces: set[str], ids: frozenset[str] = frozenset()
 ) -> Documento | None:

@@ -39,13 +39,37 @@ def test_la_recogida_la_quita_una_vez(monkeypatch: pytest.MonkeyPatch) -> None:
              "motivo": {"es": "No es suya.", "en": "Not its own."}},
         ],
     }  # fmt: skip
-    monkeypatch.setattr(revisados, "cargar", lambda: configuracion)
     almacen = _base(documento)
+    monkeypatch.setattr(revisados, "cargar", lambda: configuracion)
     hechos = revisados.corregir(almacen, AHORA, VOCABULARIO_MODELOS)
     assert hechos.fuentes_quitadas == [documento["id"]]
     guardado = almacen.incidente(documento["id"])
     assert guardado is not None and AJENA not in {f["id"] for f in guardado["fuentes"]}
     assert revisados.corregir(almacen, AHORA, VOCABULARIO_MODELOS).fuentes_quitadas == []
+
+
+def test_la_fuente_quitada_no_vuelve_con_otro_paso(monkeypatch: pytest.MonkeyPatch) -> None:
+    # El ensayo del 2 de diciembre de 2026: `corregir` quitaba la fuente y, segundos después, la
+    # versión rehecha desde las noticias del candidato o la que juntaba las de sus fichas fundidas
+    # la traía de nuevo (EODI-2026-00084, 00566, 00821 y 00121). La quita el guardado.
+    documento = _nuremberg_alemana()
+    almacen = _base(documento)
+    configuracion: dict[str, Any] = {
+        "quitar_fuentes": [
+            {"incidente": documento["id"], "fuente": AJENA,
+             "motivo": {"es": "No es suya.", "en": "Not its own."}},
+        ],
+    }  # fmt: skip
+    monkeypatch.setattr(revisados, "cargar", lambda: configuracion)
+    revisados.corregir(almacen, AHORA, VOCABULARIO_MODELOS)
+    # Otro paso guarda la versión con la fuente quitada: no vuelve.
+    almacen.guardar_incidente(documento, AHORA, VOCABULARIO_MODELOS)
+    guardado = almacen.incidente(documento["id"])
+    assert guardado is not None and AJENA not in {f["id"] for f in guardado["fuentes"]}
+    assert not any(a.get("fuente_id") == AJENA for a in guardado["afirmaciones"])
+    # Una ficha que no la tiene en la revisión la conserva.
+    otra = {**documento, "id": "EODI-2026-09999"}
+    assert revisados.sin_quitadas(almacen, otra) is otra
 
 
 def test_la_configuracion_de_eindhoven() -> None:
