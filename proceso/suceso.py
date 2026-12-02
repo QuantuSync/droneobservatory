@@ -165,6 +165,18 @@ MOTIVO_NOTA_POSTERIOR = "nota posterior sobre un suceso ya registrado: mismo pa�
 VENTANA_PAR_ESCRITA = timedelta(hours=30)
 VENTANA_PAR = timedelta(hours=48)
 MARGEN_PAR_KM = 15.0
+# Dos fichas de drones que entran desde fuera en el mismo país y la misma jornada se preguntan
+# hasta esta distancia: un dron cruza el país en una hora y cada noticia lo sitúa donde lo vio o
+# donde cayó. El dron del 20 de agosto de 2026 entró junto a Galați y cayó junto a Grindu: una
+# ficha en la ciudad de Tulcea y otra en Grindu, a 52 km (EODI-2026-00111 y 00311); el del 30
+# de septiembre explotó junto a Hîrbovăț (Anenii Noi) y una noticia en alemán lo dejó en el
+# Hîrboveț de Călărași, a 97 km (EODI-2026-00263 y 00168). La distancia es entre los puntos, sin
+# sumar los radios, y no vale si una de las dos tiene una instalación por objetivo: el cierre de un
+# aeropuerto por la incursión es su propio suceso, como el de Chopin (EODI-2025-00233), y con los
+# radios sumados el cierre de Rzeszów (EODI-2025-00386, a 120,4 km de Cześniki) llegaba al control
+# y se unía a la incursión de EODI-2025-00295 (ensayo del 2 de diciembre de 2026). Medido ese día:
+# 6 pares de fichas vigentes, todos revisados a mano.
+KM_PAR_INCURSION = 120.0
 # Dos instalaciones de distinto tipo solo son el mismo sitio si están juntas.
 MARGEN_MISMO_SITIO_KM = 10.0
 # Dos fichas con su día sacado de una frase y a más de estos días no se unen sin revisión.
@@ -230,13 +242,30 @@ def mismo_sitio(a: Documento, b: Documento) -> bool:
 
 def _cerca_en_el_espacio(a: Documento, b: Documento) -> bool:
     """Pueden ser el mismo sitio: el mismo país y, si las dos tienen punto, a menos de la suma
-    de sus radios más MARGEN_PAR_KM."""
+    de sus radios más MARGEN_PAR_KM, o a menos de KM_PAR_INCURSION si las dos son de drones que
+    entran desde fuera y ninguna tiene una instalación por objetivo."""
     if a["lugar"]["pais"] != b["lugar"]["pais"]:
         return False
     if not con_punto(a) or not con_punto(b):
         return True
     radios = float(a["lugar"].get("radio_km", 0)) + float(b["lugar"].get("radio_km", 0))
-    return _distancia_km(a, b) <= radios + MARGEN_PAR_KM
+    distancia = _distancia_km(a, b)
+    if distancia <= radios + MARGEN_PAR_KM:
+        return True
+    return (
+        distancia <= KM_PAR_INCURSION
+        and entra_de_fuera(a)
+        and entra_de_fuera(b)
+        and not _con_instalacion(a)
+        and not _con_instalacion(b)
+    )
+
+
+def _con_instalacion(d: Documento) -> bool:
+    """La ficha tiene por objetivo una instalación (aeropuerto, base, puerto...)."""
+    from proceso.ubicacion import CATEGORIA_LUGAR
+
+    return (d.get("objetivo") or {}).get("categoria") in frozenset(CATEGORIA_LUGAR.values())
 
 
 def _mismo_tipo_de_sitio(a: Documento, b: Documento) -> bool:
