@@ -136,10 +136,16 @@ jobs:
   # (configuracion/publicacion_web.json: el repositorio o el almacén público): la barrera de
   # titulares y la validación de la web sobre ellos. Si el almacén no responde, falla: es lo mismo
   # que haría el build de producción.
+  # Valida los datos que quedarán publicados tras el cambio: lo que está en producción con las
+  # revisiones a mano del cambio que aún no se han aplicado (herramientas/datos_tras_el_cambio.py).
+  # Hasta el 2 de diciembre de 2026 validaba solo lo de producción, y el PR que corregía una ficha
+  # publicada fallaba siempre (el PR 507 se fusionó en rojo).
   datos-publicados:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
@@ -154,6 +160,10 @@ jobs:
       - name: Bajar los datos publicados
         working-directory: web
         run: echo "EODI_PUBLICACION=$(node scripts/publicacion.ts | tail -n 1)" >> "$GITHUB_ENV"
+      - name: Los datos tras el cambio (lo publicado con las revisiones del cambio que faltan)
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python herramientas/datos_tras_el_cambio.py --carpeta "$EODI_PUBLICACION" --base "$BASE"
       - name: Barrera de titulares sobre los datos publicados
         run: pytest -q tests/test_cita_titular.py
       - name: Nombres de lugar de todos los incidentes publicados, en español y en inglés
