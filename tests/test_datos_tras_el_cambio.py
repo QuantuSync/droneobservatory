@@ -112,3 +112,27 @@ def test_el_manifiesto_dice_con_que_commit_se_generaron_los_datos(tmp_path: Path
                          text=True, check=False).stdout.strip()  # fmt: skip
     assert publicacion.codigo_actual() == (git or None)
     assert publicacion.codigo_actual(tmp_path) is None
+
+
+def test_sin_commit_valido_parte_de_donde_la_rama_sale_de_main(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    herramienta = _herramienta()
+    carpeta = tmp_path / "pub"
+    _publicados(carpeta)
+    usados: list[str] = []
+    monkeypatch.setattr(herramienta, "desde_main", lambda: "b" * 40)
+
+    def configuracion_en(commit: str) -> dict[str, Any]:
+        usados.append(commit)
+        return {}
+
+    monkeypatch.setattr(herramienta, "configuracion_en", configuracion_en)
+    monkeypatch.setattr(
+        herramienta, "_leer", lambda r: {} if r.name != "incidentes.geojson" else None
+    )
+    monkeypatch.setattr(herramienta, "aplicar", lambda *a: [])
+    # El primer push de una rama nueva trae `before` todo ceros.
+    assert herramienta.principal(["--carpeta", str(carpeta), "--base", "0" * 40]) == 0
+    assert herramienta.principal(["--carpeta", str(carpeta), "--base", "c" * 40]) == 0
+    assert usados == ["b" * 40, "c" * 40]
