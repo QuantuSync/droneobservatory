@@ -261,6 +261,47 @@ def test_el_robot_de_ancho_cambiante_se_aparta_sin_mirar_el_pais(tmp_path: Path)
     otra.close()
 
 
+def test_el_robot_de_ancho_cambiante_que_va_despacio_se_aparta_mirando_la_semana(
+    tmp_path: Path,
+) -> None:
+    """26 y 29 de noviembre de 2026: el robot de ancho cambiante deja solo 6 o 7 sesiones en el día
+    (Chrome 148–150 desde China, Hong Kong y Singapur), menos que UMBRAL_ANCHOS_SUELTOS, y contaban
+    como personas. Con la semana se apartan; una persona que vuelve varios días con un ancho raro
+    (Chrome 145 en macOS a 1.366 px, como mucho 7 en la semana) sigue contando."""
+    filas = []
+    # Seis días anteriores con el robot (4 al día) y la persona (1 al día).
+    for d in range(1, visitas.DIAS_VENTANA):
+        dia = DIA - timedelta(days=d)
+        for n in range(4):
+            filas.append((en_madrid(dia, 10, n), f"r{d}-{n}", 1100 + 10 * d + n, "CN", "Windows",
+                          "10", 149, f"/en/EODI-2025-{d:03d}{n}", True, ""))  # fmt: skip
+        filas.append(
+            (en_madrid(dia, 12), f"h{d}", 1366, "US", "macOS", "10.15", 145, "/", True, "")
+        )
+    # El día del resumen: 6 del robot (menos que el umbral del día) y la persona.
+    for n in range(6):
+        filas.append((en_madrid(DIA, 15, n), f"hoy{n}", 1200 + n, "HK", "Windows", "10", 149,
+                      f"/en/EODI-2026-0010{n}", True, ""))  # fmt: skip
+    filas.append((en_madrid(DIA, 16), "persona", 1366, "SG", "macOS", "10.15", 145, "/", True, ""))
+    # Un ancho que tiene una sesión de otra combinación no se aparta (1920 px de otra persona).
+    filas.append((en_madrid(DIA, 17), "hoy-1920", 1920, "CN", "Windows", "10", 149, "/", True, ""))
+    filas.append(
+        (en_madrid(DIA, 17, 5), "otra", 1920, "ES", "Windows", "10", 158, "/", True, "x.es")
+    )
+    base = base_goatcounter(tmp_path / "goatcounter.sqlite3", [])
+    _con_navegador(base, filas)
+    conexion = visitas.abrir_goatcounter(base)
+    v = visitas.visitas_del_dia(conexion, DIA)
+    assert v.automaticas == 6
+    assert v.huellas == [(f"Chrome, {visitas.ANCHO_CAMBIANTE}", 6)]
+    assert v.visitantes == 3
+    assert visitas.totales(conexion, DIA) == (3, 3)
+    # Sin la semana (el día solo), las 6 seguirían contando.
+    solo_hoy, _ = visitas.de_personas(visitas.sesiones_del_dia(conexion, DIA))
+    assert len(solo_hoy) == 9
+    conexion.close()
+
+
 @pytest.mark.parametrize(
     ("ref", "esquema", "nombre"),
     [

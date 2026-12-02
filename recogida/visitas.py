@@ -49,6 +49,17 @@ navegador; el robot aparta 8 el 15/11 y 14 el 16/11 (ya pasaba despacio), 231 el
 que llega de un enlace, ve dos páginas, vuelve o tiene un ancho corriente (1920, 1536…) sigue
 contando.
 
+El mismo robot, despacio (desde el 2 de diciembre de 2026): hay días en que deja solo 6 o 7
+sesiones (26 y 29/11: Chrome 148–150 desde China, Hong Kong y Singapur), por debajo del umbral del
+día, y contaban como personas. Ahora también se mira la semana: una combinación de sistema y
+versión del navegador que junta `UMBRAL_SEMANA` sesiones de ancho suelto o más en los
+`DIAS_VENTANA` días que acaban en el del resumen es automática, y sus sesiones de ancho suelto de
+ese día se apartan (con la misma excepción del ancho que tiene una sesión de otra combinación).
+Medido del 12/11 al 2/12: las combinaciones del robot juntan de 48 a 164 en la semana; las de
+personas, como mucho 7 (Chrome 145 en macOS a 1.366 px, desde varios países, se queda como
+personas). Del 19/11 al 2/12 aparta 18 sesiones más, todas de Chrome 148–150 a anchos de 1.214 a
+1.386 px.
+
 Lo que se anota queda en `$SECRETOS/visitas.json`, que lee la vigilancia.
 
 Uso: python -m recogida.visitas pasada
@@ -201,6 +212,10 @@ UMBRAL_AUTOMATICO = 20
 UMBRAL_ANCHOS_SUELTOS = 8
 # Sesiones de ancho suelto con el mismo sistema y la misma versión del navegador para contar.
 MIN_COMBINACION = 2
+# El robot que va despacio (docstring): sesiones de ancho suelto de una misma combinación de
+# sistema y versión en una semana a partir de las que son automáticas. Personas: como mucho 7.
+UMBRAL_SEMANA = 20
+DIAS_VENTANA = 7
 # Lo que el resumen escribe en vez de la huella para las sesiones de ancho suelto.
 ANCHO_CAMBIANTE = "ancho distinto en cada visita"
 
@@ -373,12 +388,32 @@ def _nombre_navegador(navegador: str) -> str:
     return navegador.rsplit(" ", 1)[0] if navegador[-1:].isdigit() else navegador
 
 
-def anchos_sueltos(sesiones: list[Sesion]) -> dict[str, list[Sesion]]:
+def _de_ancho_suelto(sesiones: list[Sesion]) -> list[Sesion]:
+    """Las sesiones sueltas cuyo ancho no tiene ninguna sesión del día que no sea suelta."""
+    corrientes = {s.ancho for s in sesiones if not s.suelta}
+    return [s for s in sesiones if s.suelta and s.ancho and s.ancho not in corrientes]
+
+
+def de_la_semana(sesiones: list[Sesion], anteriores: Sequence[list[Sesion]]) -> list[Sesion]:
+    """Las sesiones de ancho suelto del día de las combinaciones de sistema y versión que juntan
+    `UMBRAL_SEMANA` o más con las de los días `anteriores` (el robot despacio, docstring)."""
+    hoy = _de_ancho_suelto(sesiones)
+    semana = Counter((s.sistema, s.navegador) for s in hoy)
+    for dia in anteriores:
+        semana.update((s.sistema, s.navegador) for s in _de_ancho_suelto(dia))
+    robot = {c for c, n in semana.items() if n >= UMBRAL_SEMANA}
+    de_otras = {s.ancho for s in sesiones if (s.sistema, s.navegador) not in robot}
+    return [s for s in hoy if (s.sistema, s.navegador) in robot and s.ancho not in de_otras]
+
+
+def anchos_sueltos(
+    sesiones: list[Sesion], anteriores: Sequence[list[Sesion]] = ()
+) -> dict[str, list[Sesion]]:
     """{navegador: sesiones} del tráfico automático de ancho cambiante (docstring del módulo): las
     sesiones sueltas cuyo ancho no tiene ninguna sesión del día que no sea suelta, por nombre del
-    navegador, de los que juntan `UMBRAL_ANCHOS_SUELTOS` o más."""
-    corrientes = {s.ancho for s in sesiones if not s.suelta}
-    sueltas = [s for s in sesiones if s.suelta and s.ancho and s.ancho not in corrientes]
+    navegador, de los que juntan `UMBRAL_ANCHOS_SUELTOS` o más; y, con los días `anteriores` de la
+    semana, las de las combinaciones que la juntan en la semana."""
+    sueltas = _de_ancho_suelto(sesiones)
     # Una persona sola con un ancho que nadie más tiene ese día no se aparta: solo las de un sistema
     # y una versión del navegador que se repiten (el robot va cambiando entre seis; una persona con
     # Chrome 155 en Windows a 2560 px, el 25 de noviembre de 2026, salía con ellas).
@@ -391,16 +426,22 @@ def anchos_sueltos(sesiones: list[Sesion]) -> dict[str, list[Sesion]]:
     for s in sueltas:
         if (s.sistema, s.navegador) in repetidas and s.ancho not in de_otras:
             grupos.setdefault(_nombre_navegador(s.navegador), []).append(s)
-    return {n: lista for n, lista in grupos.items() if len(lista) >= UMBRAL_ANCHOS_SUELTOS}
+    resultado = {n: lista for n, lista in grupos.items() if len(lista) >= UMBRAL_ANCHOS_SUELTOS}
+    ya = {id(s) for lista in resultado.values() for s in lista}
+    for s in de_la_semana(sesiones, anteriores):
+        if id(s) not in ya:
+            resultado.setdefault(_nombre_navegador(s.navegador), []).append(s)
+    return resultado
 
 
 def de_personas(
-    sesiones: list[Sesion],
+    sesiones: list[Sesion], anteriores: Sequence[list[Sesion]] = ()
 ) -> tuple[list[Sesion], dict[tuple[str, str, str, str], int]]:
     """Las sesiones sin las del tráfico automático, y lo apartado: por huella repetida y, con la
-    huella («», «», navegador, ANCHO_CAMBIANTE), las de ancho cambiante."""
+    huella («», «», navegador, ANCHO_CAMBIANTE), las de ancho cambiante (con los días
+    `anteriores` de la semana, también las del robot despacio)."""
     huellas = huellas_automaticas(sesiones)
-    cambiantes = anchos_sueltos(sesiones)
+    cambiantes = anchos_sueltos(sesiones, anteriores)
     fuera = {id(s) for lista in cambiantes.values() for s in lista}
     quedan = []
     for s in sesiones:
@@ -417,9 +458,14 @@ def de_personas(
     return quedan, apartadas
 
 
+def semana_anterior(conexion: sqlite3.Connection, dia: date) -> list[list[Sesion]]:
+    """Las sesiones de los `DIAS_VENTANA` - 1 días anteriores a `dia`, para el robot despacio."""
+    return [sesiones_del_dia(conexion, dia - timedelta(days=n)) for n in range(1, DIAS_VENTANA)]
+
+
 def totales(conexion: sqlite3.Connection, dia: date) -> tuple[int, int]:
     """Páginas vistas y visitantes del día, sin el tráfico automático."""
-    personas, _ = de_personas(sesiones_del_dia(conexion, dia))
+    personas, _ = de_personas(sesiones_del_dia(conexion, dia), semana_anterior(conexion, dia))
     return sum(s.paginas for s in personas), len(personas)
 
 
@@ -456,7 +502,7 @@ def visitas_del_dia(conexion: sqlite3.Connection, dia: date) -> Visitas:
     rango = (_sql_utc(inicio), _sql_utc(fin))
     resultado = Visitas()
     todas = sesiones_del_dia(conexion, dia)
-    personas, huellas = de_personas(todas)
+    personas, huellas = de_personas(todas, semana_anterior(conexion, dia))
     claves = {s.clave for s in personas}
     resultado.visitas = sum(s.paginas for s in personas)
     resultado.visitantes = len(personas)
