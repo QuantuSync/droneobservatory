@@ -1697,7 +1697,7 @@ def _guardar_version(
     modelos = modelos_validos(almacen, modelos_base)
     incidente = construir(
         id_, ubicacion, peticion.candidato, peticion.articulos, peticion.enviadas, validada,
-        ahora, ficha.VERSION, modelos,
+        ahora, ficha.VERSION, modelos, {f.url: f.texto for f in peticion.fuentes if f.url},
     )  # fmt: skip
     if documento.get("modelo"):
         # Qué modelo decidió cada dato de la ficha (docs/modelos.md); el control anota después

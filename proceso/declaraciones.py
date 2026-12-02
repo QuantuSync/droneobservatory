@@ -739,7 +739,40 @@ _CAUSA = re.compile(
 )
 _PALABRA_NOMBRE = re.compile(r"[^\W\d_]{4,}")
 _NO_NOMBRE = frozenset({"declaración", "oficial", "citada"})
+# Una nota general de una autoridad: trata los drones como tema (cooperación, una cumbre, un
+# ejercicio, una compra, un programa, el «muro de drones») y no cuenta ningún hecho. No confirma
+# el suceso ni el dron. Desde el 2 de diciembre de 2026: la nota de forsvaret.dk «Danmark var
+# vært, da Europa tog endnu et skridt i det fælles samarbejde om droner» confirmó la presencia en
+# EODI-2026-01057 (Roskilde). Medido ese día en las fuentes de autoridad de las fichas vigentes:
+# solo dos frases nombran uno de estos temas, y las dos cuentan un hecho («detected»,
+# «provocación»).
+_TEMA_GENERAL = re.compile(
+    r"samarbejd|samarbeid|samarbet|cooperation|co-operation|cooperación|cooperazione|"
+    r"coopération|cooperare|współprac|zusammenarbeit|samenwerking|yhteistyö|koostöö|"
+    r"bendradarbiav|sadarbīb|summit|cumbre|sommet|szczyt|gipfel|topmøde|toppmøte|"
+    r"øvelse|övning|exercise|ejercicio|ćwiczen|exercițiu|übung|oefening|"
+    r"indkøb|anskaff|upphandl|procurement|purchase|zakup|achiziți|beschaff|aanschaf|"
+    r"strategi|strategy|estrategia|programme|initiative|initiativ|"
+    r"drone wall|muro de drones|mur de drones|ściana dronów|zid de drone|drohnenwall|dronemur",
+    re.IGNORECASE,
+)
+_HECHO = re.compile(
+    r"detect|observ|sight|spott|s[ae]tt|set|clos|lukk|stäng|stängd|suljet|zamkni|închis|"
+    r"geschlossen|gesperrt|crash|abattu|shot down|derrib|zestrzel|doborât|abgeschossen|"
+    r"entered|pătruns|survol|overfl|violat|încălc|naruszen|incursion|intrus|provoca|incident|"
+    r"hændelse|händelse|hendelse|vorfall|incydent|suceso|avistad|fløj|flög|flew|lande[td]|"
+    r"faldt|fell|found|fundet|hittad|gefunden|znalezion|găsit",
+    re.IGNORECASE,
+)
+
+
+def general(frase: str) -> bool:
+    """La frase trata los drones como tema y no cuenta ningún hecho (una nota general)."""
+    return _TEMA_GENERAL.search(frase) is not None and _HECHO.search(frase) is None
+
+
 MOTIVOS_NO_RECONOCE = {
+    "general": "habla de drones como tema (cooperación, una cumbre, un ejercicio), no de un hecho",
     "investiga": "solo cuenta que la autoridad lo investiga, lo examina o lo comprueba",
     "receptor": "la autoridad es quien recibe el aviso",
     "no_oficial": "la fuente dice que no está confirmado oficialmente",
@@ -765,6 +798,8 @@ def no_reconoce(frase: str, autoridad: str = "") -> str | None:
     `MOTIVOS_NO_RECONOCE`), o None si lo reconoce. `autoridad`: quien declara."""
     if no_confirmado_oficialmente(frase):
         return "no_oficial"
+    if general(frase):
+        return "general"
     if habla_del_suceso(frase) or remite(frase):
         return None
     if _INVESTIGA.search(frase) and not _RESULTADO.search(frase):
@@ -938,8 +973,8 @@ def atribuye_dron(frase: str) -> bool:
     que no lo nombra («au fost suspendate temporar aterizările», EODI-2025-00049), una
     confirmación sin contenido («bestätigte den Vorfall») o una actuación ante avisos o una
     sospecha («responded to "suspected unauthorised drone activity"», EODI-2026-00821) no
-    basta."""
-    return bool(drones_afirmados(frase)) and not abierto(frase)
+    basta. Ni una nota general sobre drones (`general`, EODI-2026-01057)."""
+    return bool(drones_afirmados(frase)) and not abierto(frase) and not general(frase)
 
 
 # --- La frase en otra lengua: con su traducción ----------------------------------------------

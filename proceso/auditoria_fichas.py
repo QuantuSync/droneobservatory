@@ -178,6 +178,7 @@ from proceso import (
     nombres_lugar,
     noticias,
     rectificaciones,
+    relevancia,
     suceso,
     textos_dron,
     titulares,
@@ -196,7 +197,7 @@ from proceso.ubicacion import CATEGORIA_LUGAR
 COMPROBACIONES = (
     "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R",
     "S", "T", "U", "V", "W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH",
-    "AJ", "AK",
+    "AJ", "AK", "AL",
 )  # fmt: skip
 NOMBRES = {
     "A": "cabecera de una palabra",
@@ -235,6 +236,7 @@ NOMBRES = {
     "AH": "presencia confirmada por un resumen del medio que otra fuente pone en duda",
     "AJ": "titular que dice del dron más o menos que la presencia",
     "AK": "el sitio de una ficha reciente con solo la fecha de la noticia",
+    "AL": "fuente que no habla del suceso",
 }
 MIN_PALABRAS_CABECERA = 3
 # Lo que nombra una instalación en un titular (en español o en inglés, las dos versiones).
@@ -722,6 +724,15 @@ def declaracion_ajena(incidente: Documento) -> bool:
     return any(declaraciones.atribuida_a_quien_no_habla(f) for f in incidente.get("fuentes", []))
 
 
+def fuente_que_no_habla_del_suceso(incidente: Documento) -> bool:
+    """AL: una fuente de noticia que no respalda ningún dato, no está comprobada contra su página
+    y no nombra el sitio ni el país de la ficha (proceso/relevancia.ajena): no habla del suceso.
+    EODI-2026-00952 (golfo de Finlandia) tenía un artículo sobre una explosión en Bengasi, y
+    EODI-2026-00821 (Lakenheath), uno sobre empleados de Google DeepMind (2 de diciembre de
+    2026)."""
+    return any(relevancia.ajena(f, incidente) for f in incidente.get("fuentes", []))
+
+
 def fecha_de_una_nota_posterior(incidente: Documento) -> bool:
     """AG: el día de la ficha lo da una nota de ese día (o del siguiente) cuya frase dice que el
     suceso fue antes, sin decir cuándo («nesen notikušo», «la doar două săptămâni de când»): es
@@ -806,6 +817,7 @@ _REGLAS: dict[str, Callable[[Documento], bool]] = {
     "AG": fecha_de_una_nota_posterior,
     "AH": confirmada_por_estilo_indirecto,
     "AJ": titular_distinto_de_la_presencia,
+    "AL": fuente_que_no_habla_del_suceso,
 }  # fmt: skip
 
 

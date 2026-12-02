@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 
 from almacen.base import Almacen, DocumentoInvalido
 from esquema import Documento
-from proceso import buques, cita_titular, fechas, suceso
+from proceso import buques, cita_titular, fechas, relevancia, suceso
 from proceso.credibilidad import Declaracion, Fiabilidad, Postura, credibilidad
 from proceso.estados import Estado, nuevo_estado
 from proceso.fronteras import nombres_del_pais
@@ -116,12 +116,34 @@ def cita_con_lugar(frases: list[str], titular: str, nombres: list[str], medio: s
     return frases[0] if frases else titular
 
 
+def sitio_de_la_ficha(ficha: Validada) -> Documento:
+    """El sitio que da la ficha, como lo lee proceso/relevancia.py."""
+    del_suceso = ficha.valor("lugar_suceso")
+    lugar = {
+        "pais": ficha.pais or "",
+        "suceso": del_suceso.get("nombre") if isinstance(del_suceso, dict) else None,
+        "localidad": ficha.valor("localidad"),
+        "region": del_suceso.get("region") if isinstance(del_suceso, dict) else None,
+    }
+    return {"lugar": lugar, "objetivo": {"nombre": ficha.valor("objetivo_nombre")}}
+
+
 def fuentes_incidente(
-    articulos: list[Documento], enviadas: list[str], ficha: Validada
+    articulos: list[Documento],
+    enviadas: list[str],
+    ficha: Validada,
+    textos: dict[str, str] | None = None,
+    comprobadas: frozenset[str] = frozenset(),
 ) -> list[Documento]:
-    """Una fuente por artículo con idioma conocido; las enviadas llevan sus campos y frase. La
-    frase de cada fuente es la que nombra el lugar o el país del suceso (cita_con_lugar), con la
-    de es_incidente delante."""
+    """Una fuente por artículo con idioma conocido que habla del suceso; las enviadas llevan sus
+    campos y frase. La frase de cada fuente es la que nombra el lugar o el país del suceso
+    (cita_con_lugar), con la de es_incidente delante.
+
+    Habla del suceso (proceso/relevancia.py) la que respalda un dato (la leyó la extracción), la
+    que nombra el sitio o el país en su titular, en su cita o en el texto leído de su página
+    (`textos`, por dirección) y la comprobada contra su página (`comprobadas`, por identificador).
+    Hasta el 2 de diciembre de 2026 entraba cualquier artículo del candidato: el de theguardian.com
+    sobre una explosión en Bengasi entró en EODI-2026-00952 (golfo de Finlandia)."""
     por_fuente: dict[str, list[str]] = defaultdict(list)
     frases: dict[str, list[str]] = defaultdict(list)
     for nombre, campo in sorted(ficha.campos.items(), key=lambda c: c[0] != "es_incidente"):
@@ -130,7 +152,22 @@ def fuentes_incidente(
         if campo.get("frase"):
             frases[url].append(campo["frase"])
     nombres = nombres_del_suceso(ficha)
+    sitio = sitio_de_la_ficha(ficha)
+    textos = textos or {}
+
+    def del_suceso(articulo: Documento) -> bool:
+        url = articulo["url"]
+        if por_fuente.get(url) or id_fuente(url) in comprobadas:
+            return True
+        cita = cita_con_lugar(frases[url], str(articulo["titular"]), nombres, articulo["medio"])
+        leidos = [str(articulo["titular"]), cita, textos.get(url, "")]
+        return relevancia.habla_del_suceso(leidos, sitio)
+
     utiles = [a for a in articulos if a.get("idioma")]
+    del_caso = [a for a in utiles if del_suceso(a)]
+    # Nunca sin fuentes: si ninguna lo nombra (un sitio que solo escriben en otra lengua), las
+    # que respaldan algún dato, y si tampoco, todas, como antes.
+    utiles = del_caso or [a for a in utiles if por_fuente.get(a["url"])] or utiles
     nivel = credibilidad_noticias(len(utiles))
     resultado = []
     for articulo in sorted(utiles, key=lambda a: (a["fecha"], a["url"])):
@@ -392,9 +429,11 @@ def construir(
     ahora: datetime,
     version: str,
     modelos_validos: frozenset[str],
+    textos: dict[str, str] | None = None,
 ) -> Documento:
-    """Documento del incidente a partir del candidato y la ficha ya validada."""
-    fuentes = fuentes_incidente(articulos, enviadas, ficha)
+    """Documento del incidente a partir del candidato y la ficha ya validada. `textos`: el texto
+    leído de la página de cada enviada, por dirección (fuentes_incidente)."""
+    fuentes = fuentes_incidente(articulos, enviadas, ficha, textos, relevancia.comprobadas(id_))
     primera = fuentes[0]
     # El día del suceso, comprobado con la frase que lo dice (proceso/fechas.py): si la frase
     # no escribe el día, la fecha es la de publicación, aproximada, y así se declara.
@@ -501,10 +540,23 @@ def construir(
 def absorber(
     destino: Documento, absorbido: Documento, ahora: datetime
 ) -> tuple[Documento, list[str]]:
-    """El destino con las fuentes y afirmaciones del absorbido; y las fuentes aportadas."""
+    """El destino con las fuentes y afirmaciones del absorbido; y las fuentes aportadas.
+
+    Si las dos fichas no nombran el mismo sitio, del absorbido pasan solo las fuentes que hablan
+    del sitio del destino (proceso/relevancia.py) o que están comprobadas en él: hasta el 2 de
+    diciembre de 2026 pasaban todas, y al unir EODI-2026-01052 (Londres) en EODI-2026-00821
+    (Lakenheath) llegó un artículo de military.com sobre empleados de Google DeepMind."""
     resultado = copy.deepcopy(destino)
     ids = {f["id"] for f in resultado["fuentes"]}
-    aportadas = [f for f in absorbido["fuentes"] if f["id"] not in ids]
+    mismo = relevancia.mismo_sitio(destino, absorbido)
+    comprobadas = relevancia.comprobadas(str(destino.get("id", "")))
+    aportadas = [
+        f for f in absorbido["fuentes"]
+        if f["id"] not in ids and (
+            mismo or f["id"] in comprobadas
+            or relevancia.habla_del_sitio([str(f.get("frase_origen") or "")], destino)
+        )
+    ]  # fmt: skip
     resultado["fuentes"] = sorted(
         resultado["fuentes"] + copy.deepcopy(aportadas),
         key=lambda f: (f["fecha"]["valor"], f["id"]),
