@@ -6420,6 +6420,22 @@
         "es": "El aeropuerto no dice que fuera un dron. En la nota original de la dpa (dpa-AFX, 28/11/2026) la portavoz habla de «el objeto»: «Wie eine Flughafensprecherin mitteilte, wurde das Objekt am Freitagabend um kurz vor 22.00 Uhr am Himmel über dem Gelände entdeckt.», y el aeropuerto dijo después a aeroTELEGRAPH que la DFS le había avisado de «Verdacht einer Drohnensichtung» («sospecha de que se había visto un dron»). La frase que la confirmó, «помітили невідомий дрон» (dw.com en ucraniano), es el resumen del periódico, no lo que dijo el aeropuerto; la cita del portavoz en inglés dice lo mismo que la dpa: «The object was spotted» (bgnes.com). Revisado el 28 de noviembre de 2026.",
         "en": "The airport does not say it was a drone. In the original dpa report (dpa-AFX, 28/11/2026) the spokeswoman speaks of «the object»: «Wie eine Flughafensprecherin mitteilte, wurde das Objekt am Freitagabend um kurz vor 22.00 Uhr am Himmel über dem Gelände entdeckt.», and the airport later told aeroTELEGRAPH that DFS had informed it of «Verdacht einer Drohnensichtung» («suspicion that a drone had been sighted»). The sentence that confirmed it, «помітили невідомий дрон» (dw.com in Ukrainian), is the outlet's summary, not what the airport said; the spokesperson's quote in English says the same as dpa: «The object was spotted» (bgnes.com). Reviewed on 28 November 2026."
       }
+    },
+    {
+      "incidente": "EODI-2026-01057",
+      "titulo": {
+        "es": "Posible dron en la zona prohibida de Roskilde Lufthavn moviliza a la policía en Gadstrup",
+        "en": "Possible drone in restricted zone near Roskilde Lufthavn prompts police call-out at Gadstrup"
+      },
+      "presencia": {
+        "valor": "no_confirmada",
+        "cita": "en anmeldelse om en drone, der fløj inden for den forbudszone, som gælder omkring Roskilde Lufthavn. Det oplyser Midt- og Vestsjællands Politi i deres døgnrapport.",
+        "enlace": "https://dagbladet.sn.dk/article/6691432/roskilde-kommune/nyhed/drone-floej-i-forbudszone-ved-roskilde-lufthavn"
+      },
+      "motivo": {
+        "es": "La policía (Midt- og Vestsjællands Politi, en su parte diario citado por dagbladet.sn.dk) solo habla de «en anmeldelse om en drone» («un aviso de un dron») en la zona prohibida de Roskilde Lufthavn, al que acudió una patrulla en Salløvvej, Gadstrup: cuenta el aviso, no que hubiera un dron. La presencia la confirmó una noticia de Forsvaret que no habla de este suceso, ya quitada de la ficha (revisado el 2 de diciembre de 2026).",
+        "en": "The police (Midt- og Vestsjællands Politi, in its daily report quoted by dagbladet.sn.dk) only speak of «en anmeldelse om en drone» («a report of a drone») in the restricted zone around Roskilde Lufthavn, which a patrol attended on Salløvvej, Gadstrup: they tell of the report, not that there was a drone. The presence was confirmed by a Forsvaret news item that is not about this event, now removed from the record (reviewed on 2 December 2026)."
+      }
     }
   ],
   "titular_justificado": [],
@@ -8664,6 +8680,14 @@
       "motivo": {
         "es": "La nota de military.com del 30 de noviembre de 2026 sobre las dimisiones en Google DeepMind por el uso militar de sus sistemas habla de eso y de una entrevista con el director de Draganfly; no cuenta los drones de RAF Lakenheath. Entró porque el candidato agrupa las noticias por el punto en que GDELT las sitúa (Londres) y el tema militar (revisado el 30 de noviembre de 2026).",
         "en": "The military.com article of 30 November 2026 on the resignations at Google DeepMind over the military use of its systems is about that and an interview with the head of Draganfly; it does not report the drones at RAF Lakenheath. It came in because the candidate groups articles by the point where GDELT places them (London) and the military theme (reviewed on 30 November 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-01057",
+      "fuente": "forsvaret_dk-eder-2026-danmark-var-vart-da-europa-tog-endnu-et-skridt-i-det-falles-samarbejde-om-droner",
+      "motivo": {
+        "es": "La noticia de Forsvaret del 1 de diciembre de 2026 «Danmark var vært, da Europa tog endnu et skridt i det fælles samarbejde om droner» cuenta una reunión europea de cooperación en drones celebrada en Dinamarca; no habla del dron de Roskilde Lufthavn ni de Gadstrup, y con ella la ficha pasó a «dron confirmado» (revisado el 2 de diciembre de 2026).",
+        "en": "Forsvaret's news item of 1 December 2026 «Danmark var vært, da Europa tog endnu et skridt i det fælles samarbejde om droner» is about a European drone cooperation meeting hosted by Denmark; it does not mention the drone at Roskilde Lufthavn or Gadstrup, and it was what moved the record to «drone confirmed» (reviewed on 2 December 2026)."
       }
     }
   ],
