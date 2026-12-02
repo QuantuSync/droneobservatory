@@ -47,8 +47,8 @@ function atribuido() {
         { estado: "atribuido", fecha: oficial.fecha, fuente_id: oficial.id },
       ],
     },
-    atribucion: { actor: "Russland", autoridad: "Bundesregierung", fecha: oficial.fecha, tipo: "estado", pais: "RU" },
-    investigacion: [{ autoridad: "Bundesregierung", cita: ERMITTLUNGEN, fuente_id: investigacion.id, fecha: oficial.fecha }],
+    atribucion: { actor: "Russland", autoridad: "Bundesregierung (DE)", fecha: oficial.fecha, tipo: "estado", pais: "RU" },
+    investigacion: [{ autoridad: "Bundesregierung (DE)", cita: ERMITTLUNGEN, fuente_id: investigacion.id, fecha: oficial.fecha }],
   });
 }
 
@@ -76,7 +76,7 @@ describe("atribución por una declaración oficial", () => {
   });
 
   it("las autoridades de las atribuciones se escriben traducidas con el original", () => {
-    expect(autoridadEscrita("Försvarsmakten", "es")).toBe("las Fuerzas Armadas de Suecia (Försvarsmakten)");
+    expect(autoridadEscrita("Försvarsmakten (SE)", "es")).toBe("las Fuerzas Armadas de Suecia (Försvarsmakten)");
     expect(autoridadEscrita("Ministerstwo Obrony Narodowej", "es")).toBe(
       "el Ministerio de Defensa Nacional de Polonia (Ministerstwo Obrony Narodowej)",
     );

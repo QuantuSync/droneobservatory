@@ -400,8 +400,11 @@ def test_tildes_como_signo_aparte() -> None:
 def test_autoridades_en_cada_version() -> None:
     from proceso import autoridades
 
-    medio = "Bundesregierung (declaración oficial citada en come-on.de)"
+    # Con su país (proceso/autoridades.con_pais); sin él, el nombre suelto no dice país (2/12/2026).
+    medio = "Bundesregierung (DE) (declaración oficial citada en come-on.de)"
     assert autoridades.de_la_fuente(medio, "es") == "el Gobierno federal alemán (Bundesregierung)"
+    suelto = "Bundesregierung (declaración oficial citada en come-on.de)"
+    assert autoridades.de_la_fuente(suelto, "es") == "el Gobierno federal (Bundesregierung)"
     assert (
         autoridades.de_la_fuente(medio, "en") == "the German Federal Government (Bundesregierung)"
     )

@@ -743,7 +743,7 @@ describe("marcador de los atribuidos", () => {
         },
         atribucion: {
           actor: "Russland",
-          autoridad: "Bundesregierung",
+          autoridad: "Bundesregierung (DE)",
           fecha: { valor: "2025-10-04T10:00Z", precision: "minuto" },
           tipo: "estado",
           pais: "RU",

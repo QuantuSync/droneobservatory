@@ -30,5 +30,8 @@ describe("autoridades de varios países", () => {
   it("sin país, el nombre suelto no nombra ninguno", () => {
     expect(autoridadEscrita("Ministerul Apărării", "es")).toBe("el Ministerio de Defensa (Ministerul Apărării)");
     expect(autoridadEscrita("Forsvaret (DK)", "es")).toBe("las Fuerzas Armadas de Dinamarca (Forsvaret)");
+    // Nunca por el nombre solo: «Forsvaret» de forsvaret.dk salía como el noruego (EODI-2026-01057).
+    expect(autoridadEscrita("Forsvaret", "es")).toBe("las Fuerzas Armadas (Forsvaret)");
+    expect(autoridadEscrita("Bundespolizei", "en")).toBe("the Federal Police (Bundespolizei)");
   });
 });
