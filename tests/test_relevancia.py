@@ -171,3 +171,34 @@ def test_01057_la_nota_que_no_nombra_el_sitio_no_va_a_la_ficha_con_punto() -> No
     sitio = incidente["lugar"].get("localidad") or incidente["lugar"].get("suceso")
     nombrada = _nota("Droner observeret", f"Droner blev observeret ved {sitio} mandag aften.")
     assert [i["id"] for i in oficiales.posibles(almacen, nombrada)] == [id_]
+
+
+def test_el_sitio_se_reconoce_por_sus_nombres_del_catalogo_y_en_forma_descompuesta() -> None:
+    """De las 1.411 fuentes publicadas que la letra AL marcaba el 2 de diciembre de 2026, la regla
+    solo veía el sitio en el titular de 14: no usaba los nombres del catálogo («Mallorca» para el
+    aeropuerto de Palma) y «München» con la diéresis aparte se partía en «nchen»."""
+    objetivo = {"nombre": "Aeroport de Palma - Son Sant Joan", "oaci": "LEPA"}
+    palma = {"lugar": {"pais": "ES"}, "objetivo": objetivo}
+    assert relevancia.habla_del_suceso(
+        ["Flughafen auf Mallorca stellte Betrieb wegen möglicher Drohnensichtung ein"], palma
+    )
+    munich = {"lugar": {"pais": "DE"}, "objetivo": {"nombre": "Flughafen München"}}
+    assert "München" in relevancia.nombres_del_sitio(munich)
+    assert relevancia.habla_del_suceso(["Drohnen legen Münchner Flughafen lahm"], munich) or (
+        relevancia.habla_del_suceso(["Drones close Munich airport again"], munich)
+    )
+    # Lo que habla de otro sitio sigue fuera.
+    assert not relevancia.habla_del_suceso(["Drones over Copenhagen airport"], munich)
+
+
+def test_las_fuentes_quitadas_el_2_de_diciembre_no_estan_comprobadas() -> None:
+    from recogida import revisados
+
+    quitadas = {(e["incidente"], e["fuente"]) for e in revisados.cargar()["quitar_fuentes"]}
+    assert ("EODI-2026-00952", "gdelt-0b4bc835f7bf2ead") in quitadas
+    comprobadas = {
+        (ficha, fuente)
+        for ficha in relevancia._comprobadas()
+        for fuente in relevancia.comprobadas(ficha)
+    }
+    assert not quitadas & comprobadas

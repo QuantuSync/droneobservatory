@@ -8689,6 +8689,246 @@
         "es": "La noticia de Forsvaret del 1 de diciembre de 2026 «Danmark var vært, da Europa tog endnu et skridt i det fælles samarbejde om droner» cuenta una reunión europea de cooperación en drones celebrada en Dinamarca; no habla del dron de Roskilde Lufthavn ni de Gadstrup, y con ella la ficha pasó a «dron confirmado» (revisado el 2 de diciembre de 2026).",
         "en": "Forsvaret's news item of 1 December 2026 «Danmark var vært, da Europa tog endnu et skridt i det fælles samarbejde om droner» is about a European drone cooperation meeting hosted by Denmark; it does not mention the drone at Roskilde Lufthavn or Gadstrup, and it was what moved the record to «drone confirmed» (reviewed on 2 December 2026)."
       }
+    },
+    {
+      "incidente": "EODI-2025-00228",
+      "fuente": "gdelt-dbb22956fdf23a0f",
+      "motivo": {
+        "es": "La nota de milanofinanza.it del 25 de septiembre de 2025 cuenta el plan del ministro italiano Crosetto para proteger las infraestructuras y el sistema antidrones del aeropuerto de Roma; no habla de los drones del aeropuerto de Aalborg (revisado el 2 de diciembre de 2026).",
+        "en": "The milanofinanza.it report of 25 September 2025 is about Italian minister Crosetto's plan to protect infrastructure and the anti-drone system at Rome airport; it does not report the drones at Aalborg airport (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00295",
+      "fuente": "gdelt-537170db82d9e4c6",
+      "motivo": {
+        "es": "El directo de levif.be del 14 de septiembre de 2025 «Nouvelle incursion d'un drone dans le ciel d'un pays de l'Otan, en Roumanie» habla del dron de Rumanía del 13 de septiembre, no de la incursión en Polonia (revisado el 2 de diciembre de 2026).",
+        "en": "The levif.be live blog of 14 September 2025 «Nouvelle incursion d'un drone dans le ciel d'un pays de l'Otan, en Roumanie» is about the drone over Romania on 13 September, not the incursion into Poland (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00295",
+      "fuente": "gdelt-d137e4a33530fb95",
+      "motivo": {
+        "es": "«Frappes russes en Ukraine: un drone dans le ciel de la Roumanie, un pays de l'OTAN» habla del dron de Rumanía, no de la incursión en Polonia (revisado el 2 de diciembre de 2026).",
+        "en": "«Frappes russes en Ukraine: un drone dans le ciel de la Roumanie, un pays de l'OTAN» is about the drone over Romania, not the incursion into Poland (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00295",
+      "fuente": "gdelt-5acb0d4d8d6ba688",
+      "motivo": {
+        "es": "El titular sobre los drones ucranianos autónomos que deciden cuándo atacar al ejército ruso habla del frente, no de la incursión en Polonia (revisado el 2 de diciembre de 2026).",
+        "en": "The headline on autonomous Ukrainian drones that decide when to attack the Russian army is about the front, not the incursion into Poland (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00295",
+      "fuente": "gdelt-48ba65a54696273f",
+      "motivo": {
+        "es": "«Rusia asegura haber derribado más de 120 drones lanzados en las últimas horas por Ucrania» habla de drones ucranianos sobre Rusia, no de la incursión en Polonia (revisado el 2 de diciembre de 2026).",
+        "en": "«Rusia asegura haber derribado más de 120 drones lanzados en las últimas horas por Ucrania» is about Ukrainian drones over Russia, not the incursion into Poland (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00295",
+      "fuente": "gdelt-2a6f373941720cfa",
+      "motivo": {
+        "es": "«Die Ukraine gibt den NATO-Staaten Nachhilfe bei der Drohnenabwehr» trata del ofrecimiento ucraniano de ayuda contra drones en general; su titular y su cita no nombran Polonia ni la incursión (revisado el 2 de diciembre de 2026).",
+        "en": "«Die Ukraine gibt den NATO-Staaten Nachhilfe bei der Drohnenabwehr» is about Ukraine's general offer of help against drones; its headline and quote do not name Poland or the incursion (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00295",
+      "fuente": "gdelt-1ab52ee51b0f49ec",
+      "motivo": {
+        "es": "La entrada del directo de n-tv.de «Selenskyj bietet Nato-Partnern Beratung bei Drohnen-Abwehr an» trata del ofrecimiento ucraniano de ayuda contra drones en general; no nombra Polonia ni la incursión (revisado el 2 de diciembre de 2026).",
+        "en": "The n-tv.de live blog entry «Selenskyj bietet Nato-Partnern Beratung bei Drohnen-Abwehr an» is about Ukraine's general offer of help against drones; it does not name Poland or the incursion (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00295",
+      "fuente": "gdelt-8abf9589f10ec5d7",
+      "motivo": {
+        "es": "«Ukraine - Selenskyj bietet NATO Unterstützung bei der Abwehr russischer Drohnen an» trata del ofrecimiento ucraniano de ayuda contra drones en general; no nombra Polonia ni la incursión (revisado el 2 de diciembre de 2026).",
+        "en": "«Ukraine - Selenskyj bietet NATO Unterstützung bei der Abwehr russischer Drohnen an» is about Ukraine's general offer of help against drones; it does not name Poland or the incursion (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00084",
+      "fuente": "gdelt-a1aa266b92fa0f54",
+      "motivo": {
+        "es": "La nota de lindependant.fr del 17 de abril de 2026 cuenta el derribo de un Shahed por una empresa privada ucraniana en Járkov; no habla del dron que entró en Rumanía junto a Tulcea (revisado el 2 de diciembre de 2026).",
+        "en": "The lindependant.fr report of 17 April 2026 is about a Shahed shot down by a private Ukrainian company in Kharkiv; it does not report the drone that entered Romania near Tulcea (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00121",
+      "fuente": "gdelt-9f9befe43695b822",
+      "motivo": {
+        "es": "La nota de motorpasion.com sobre los impuestos a los drones terrestres en Ucrania no habla del dron que explotó en Galați (revisado el 2 de diciembre de 2026).",
+        "en": "The motorpasion.com report on taxes on ground drones in Ukraine does not report the drone that exploded in Galați (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00121",
+      "fuente": "gdelt-f402c50be31b8215",
+      "motivo": {
+        "es": "La nota de independent.co.uk del 3 de junio de 2026 «Baltic states on edge as Ukraine war drones cause airspace chaos» cuenta los drones de Letonia, Finlandia y Estonia; no nombra Galați ni Rumanía (revisado el 2 de diciembre de 2026).",
+        "en": "The independent.co.uk report of 3 June 2026 «Baltic states on edge as Ukraine war drones cause airspace chaos» covers the drones in Latvia, Finland and Estonia; it names neither Galați nor Romania (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00287",
+      "fuente": "gdelt-8d549d0b3ea33844",
+      "motivo": {
+        "es": "La nota de express.co.uk del 3 de octubre de 2025 cuenta el cierre del aeropuerto de Múnich; no habla de los drones sobre la base belga (revisado el 2 de diciembre de 2026).",
+        "en": "The express.co.uk report of 3 October 2025 is about the closure of Munich airport; it does not report the drones over the Belgian base (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00224",
+      "fuente": "gdelt-19aac8837d185892",
+      "motivo": {
+        "es": "La entrada del directo de n-tv.de «Shahed-Drohne über Rumänien lässt Nato-Kampfjets aufsteigen» habla de un dron sobre Rumanía, no del dron que violó el espacio aéreo de Moldavia (revisado el 2 de diciembre de 2026).",
+        "en": "The n-tv.de live blog entry «Shahed-Drohne über Rumänien lässt Nato-Kampfjets aufsteigen» is about a drone over Romania, not the drone that violated Moldova's airspace (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00532",
+      "fuente": "gdelt-4ee82077262738cd",
+      "motivo": {
+        "es": "La nota de mediafax.ro sobre la adhesión de Bulgaria a una iniciativa de la OTAN contra drones no habla de la alerta aérea del norte de Tulcea (revisado el 2 de diciembre de 2026).",
+        "en": "The mediafax.ro report on Bulgaria joining a NATO counter-drone initiative does not report the air alert in northern Tulcea (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00582",
+      "fuente": "gdelt-675ffa8782f9e25f",
+      "motivo": {
+        "es": "La nota de zazoom.it sobre Starlink en los drones rápidos del ejército ucraniano no habla de los drones derribados en el mar Negro (revisado el 2 de diciembre de 2026).",
+        "en": "The zazoom.it report on Starlink on the Ukrainian army's fast drones does not report the drones shot down over the Black Sea (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00649",
+      "fuente": "gdelt-188dd82f0f98e1de",
+      "motivo": {
+        "es": "La nota de t-online.de sobre las licencias chinas de exportación de piezas de drones no habla de los drones sobre la base naval de Tolón (revisado el 2 de diciembre de 2026).",
+        "en": "The t-online.de report on Chinese export licences for drone parts does not report the drones over Toulon naval base (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00792",
+      "fuente": "gdelt-0ae425ef6bfb5b88",
+      "motivo": {
+        "es": "La página de comentarios de b92.net sobre los drones ucranianos que paralizan los aeropuertos rusos no habla de los drones sobre Lituania (revisado el 2 de diciembre de 2026).",
+        "en": "The b92.net comments page on Ukrainian drones paralysing Russian airports does not report the drones over Lithuania (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00821",
+      "fuente": "gdelt-a1672e15f3a93c2d",
+      "motivo": {
+        "es": "La nota de zazoom.it del 13 de noviembre de 2026 sobre la tensión entre Rusia y la OTAN (Finlandia, drones en el Báltico) no habla de RAF Lakenheath (revisado el 2 de diciembre de 2026).",
+        "en": "The zazoom.it report of 13 November 2026 on tension between Russia and NATO (Finland, drones over the Baltic) does not report RAF Lakenheath (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00903",
+      "fuente": "gdelt-1d58801db1b7f1f0",
+      "motivo": {
+        "es": "La entrada del directo de n-tv.de «Bundeswehr testet erstmals Kamikaze-Drohnen in Litauen» habla de unas pruebas en Lituania, no del dron que entró en Polonia (revisado el 2 de diciembre de 2026).",
+        "en": "The n-tv.de live blog entry «Bundeswehr testet erstmals Kamikaze-Drohnen in Litauen» is about tests in Lithuania, not the drone that entered Poland (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00903",
+      "fuente": "gdelt-0feff3d4d93a64e2",
+      "motivo": {
+        "es": "La nota de rtbf.be sobre unas maniobras militares en 120 municipios belgas no habla del dron que entró en Polonia (revisado el 2 de diciembre de 2026).",
+        "en": "The rtbf.be report on military exercises in 120 Belgian municipalities does not report the drone that entered Poland (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00952",
+      "fuente": "gdelt-0b4bc835f7bf2ead",
+      "motivo": {
+        "es": "La nota de theguardian.com del 22 de noviembre de 2026 cuenta una explosión en un barco ruso en Bengasi (Libia); no habla del barco atacado en el golfo de Finlandia (revisado el 2 de diciembre de 2026).",
+        "en": "The theguardian.com report of 22 November 2026 is about a blast on a Russian ship in Benghazi (Libya); it does not report the ship attacked in the Gulf of Finland (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-01027",
+      "fuente": "gdelt-b977a482b3746b1b",
+      "motivo": {
+        "es": "La nota de notiziegeopolitiche.net sobre los drones ucranianos contra Moscú no habla del aeropuerto de Colonia/Bonn (revisado el 2 de diciembre de 2026).",
+        "en": "The notiziegeopolitiche.net report on Ukrainian drones against Moscow does not report Cologne/Bonn airport (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00309",
+      "fuente": "gdelt-65cda8bcd01f6266",
+      "motivo": {
+        "es": "«Copenaghen riceve supporto militare dall'Europa di fronte alle minacce dei droni» trata de la ayuda europea a Dinamarca en general; no habla de los drones sobre objetivos militares daneses de esas dos noches (revisado el 2 de diciembre de 2026).",
+        "en": "«Copenaghen riceve supporto militare dall'Europa di fronte alle minacce dei droni» is about European help for Denmark in general; it does not report the drones over Danish military sites on those two nights (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00981",
+      "fuente": "gdelt-e6195a4a68060de6",
+      "motivo": {
+        "es": "La nota de tribuna.md del 25 de noviembre de 2026 «(ACUM 1 AN) Spațiul aerian survolat de 6 drone» recuerda los drones de hace un año; no habla del dron del 23 de noviembre de 2026 (revisado el 2 de diciembre de 2026).",
+        "en": "The tribuna.md report of 25 November 2026 «(ACUM 1 AN) Spațiul aerian survolat de 6 drone» recalls the drones of a year earlier; it does not report the drone of 23 November 2026 (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00072",
+      "fuente": "gdelt-3111c02b7176e4d2",
+      "motivo": {
+        "es": "El directo de hln.be sobre el dron visto sobre el terreno militar de Heverlee habla de otro sitio, no del cierre del aeropuerto de Bruselas (revisado el 2 de diciembre de 2026).",
+        "en": "The live blog on the drone seen over the Heverlee military ground is about another site, not the closure of Brussels Airport (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2025-00072",
+      "fuente": "gdelt-6efe976b1ee18c6a",
+      "motivo": {
+        "es": "La nota sobre el dron visto sobre el cuartel de Heverlee habla de otro sitio, no del cierre del aeropuerto de Bruselas (revisado el 2 de diciembre de 2026).",
+        "en": "The report on the drone seen over the Heverlee barracks is about another site, not the closure of Brussels Airport (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00698",
+      "fuente": "gdelt-f8ec437e8d90507f",
+      "motivo": {
+        "es": "La nota de rte.ie del 15 de octubre de 2026 «Seven missing after suspected drone strike in Black Sea» cuenta el ataque a un barco (EODI-2026-00541), no el dron que entró en el espacio aéreo rumano junto a Sulina (revisado el 2 de diciembre de 2026).",
+        "en": "The rte.ie report of 15 October 2026 «Seven missing after suspected drone strike in Black Sea» is about the attack on a ship (EODI-2026-00541), not the drone that entered Romanian airspace near Sulina (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00566",
+      "fuente": "gdelt-81853f3d1c1b2216",
+      "motivo": {
+        "es": "«Guvernul dezminte că la Chișinău se vor produce drone militare» trata de la fabricación de drones en Moldavia, no del dron que cayó junto a Codrenii Noi (revisado el 2 de diciembre de 2026).",
+        "en": "«Guvernul dezminte că la Chișinău se vor produce drone militare» is about drone manufacturing in Moldova, not the drone that fell near Codrenii Noi (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00566",
+      "fuente": "gdelt-ed4c1e0b17ec6899",
+      "motivo": {
+        "es": "La nota sobre una carta anónima difundida por Ion Ceban trata de la fabricación de drones en Moldavia, no del dron que cayó junto a Codrenii Noi (revisado el 2 de diciembre de 2026).",
+        "en": "The report on an anonymous letter spread by Ion Ceban is about drone manufacturing in Moldova, not the drone that fell near Codrenii Noi (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00566",
+      "fuente": "gdelt-c27b3ca3add318b5",
+      "motivo": {
+        "es": "El resumen «Dodon l-a lansat pe Gagauz/ La Chișinău vor fi produse drone?» trata de la fabricación de drones en Moldavia, no del dron que cayó junto a Codrenii Noi (revisado el 2 de diciembre de 2026).",
+        "en": "The round-up «Dodon l-a lansat pe Gagauz/ La Chișinău vor fi produse drone?» is about drone manufacturing in Moldova, not the drone that fell near Codrenii Noi (reviewed on 2 December 2026)."
+      }
     }
   ],
   "separar": [

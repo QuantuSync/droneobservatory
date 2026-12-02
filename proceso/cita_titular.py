@@ -26,6 +26,7 @@ hace.
 
 import json
 import re
+import unicodedata
 from functools import cache
 from pathlib import Path
 
@@ -119,7 +120,10 @@ def titular_limpio(titular: str, medio: str = "") -> str:
 
 
 def _palabras(nombre: str) -> list[str]:
-    return [p for p in re.findall(r"[^\W\d_]+", nombre) if len(p) >= MIN_LETRAS]
+    # En forma compuesta: «München» con la diéresis aparte (u + U+0308) se partía en «nchen»
+    # (el nombre del objetivo de EODI-2025-00055 venía así).
+    compuesto = unicodedata.normalize("NFC", nombre)
+    return [p for p in re.findall(r"[^\W\d_]+", compuesto) if len(p) >= MIN_LETRAS]
 
 
 def nombres_del_lugar(incidente: Documento) -> list[str]:

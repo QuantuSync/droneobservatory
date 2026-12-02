@@ -1,1 +1,745 @@
-{"descripcion": "Fuentes publicadas antes del 2 de diciembre de 2026 que no nombran el sitio ni el país de su ficha en su titular ni en su cita y que, comprobadas contra su página, hablan del suceso (proceso/relevancia.py). Por ficha, los identificadores de sus fuentes.", "fichas": {}}
+{
+ "descripcion": "Fuentes publicadas antes del 2 de diciembre de 2026 que la letra AL marcaba (su cita no nombra el sitio ni el país de su ficha) y que, comprobadas una a una contra su página o, si la página no se pudo leer, contra su titular, hablan del suceso (proceso/relevancia.py). Las que no hablan de él se quitaron (configuracion/incidentes_revisados.json, «quitar_fuentes»). Por ficha, los identificadores de sus fuentes.",
+ "fichas": {
+  "EODI-2025-00001": [
+   "gdelt-187e9c8ba399964b",
+   "gdelt-1c1665bb88cbdb21",
+   "gdelt-23e149ad06976fb9",
+   "gdelt-5a26bfb012c17e4c",
+   "gdelt-ab7edc21b316b88a"
+  ],
+  "EODI-2025-00014": [
+   "gdelt-23681de0f9d76cdf",
+   "gdelt-2be33fe10d1a5afb",
+   "gdelt-3281b83ec8296bdd",
+   "gdelt-4ad0ee0a0bdbadec"
+  ],
+  "EODI-2025-00032": [
+   "gdelt-850de0cfb70f20fd"
+  ],
+  "EODI-2025-00051": [
+   "gdelt-f9276bfe02d3342e"
+  ],
+  "EODI-2025-00055": [
+   "gdelt-04e74609b5fc7487",
+   "gdelt-05c12342d549f63e",
+   "gdelt-066f472887254cc8",
+   "gdelt-081eb1b5e6f63bf3",
+   "gdelt-0c66f0332f3d2ebd",
+   "gdelt-0cf418c3c375d03e",
+   "gdelt-16f8f6e6f59cfb33",
+   "gdelt-17c3f7eedb28fa15",
+   "gdelt-1807950a3db45077",
+   "gdelt-19a7de28d3fce7be",
+   "gdelt-1b000c43c7851962",
+   "gdelt-1bf95f638827da41",
+   "gdelt-1cd59e289856716a",
+   "gdelt-20934428512712e0",
+   "gdelt-209c313889be2f82",
+   "gdelt-22d7be842590bde9",
+   "gdelt-24bd238e5b710663",
+   "gdelt-2b6b1f21413a40b2",
+   "gdelt-2e498f4ac000ea9f",
+   "gdelt-2f8b39b2bda636bf",
+   "gdelt-36f3145485c34c35",
+   "gdelt-3beee3235e7ba8fb",
+   "gdelt-40e7deb53580c758",
+   "gdelt-41417c6672783c8f",
+   "gdelt-471de7c5ca2d59cd",
+   "gdelt-49f76aa95ffe696c",
+   "gdelt-4bc911ee66c73c56",
+   "gdelt-500ad21ce8aaf52c",
+   "gdelt-57c73deb887de59f",
+   "gdelt-5e5427df8a72d47d",
+   "gdelt-5fc48ac862c46377",
+   "gdelt-6a35b0f9d7a5c51b",
+   "gdelt-7d3f9a02bf94b96c",
+   "gdelt-815c56f0d92316b3",
+   "gdelt-849c98754653fa0c",
+   "gdelt-8738e180d97c9912",
+   "gdelt-8e33ec9239b34c2e",
+   "gdelt-9148ce31b8e1527e",
+   "gdelt-915f6e2425a4e553",
+   "gdelt-95a3aa07e8bffd2e",
+   "gdelt-999d3c3c1a65697e",
+   "gdelt-9d5643f796be977e",
+   "gdelt-9e1ce5c625b6a047",
+   "gdelt-ad6ccfdb92b5fe2f",
+   "gdelt-ad7fa92f29bd08ea",
+   "gdelt-aedb197de0d74747",
+   "gdelt-b5170e7d6df5f4fa",
+   "gdelt-b64cbea1353c82eb",
+   "gdelt-b8714eb4b50996c9",
+   "gdelt-be0a589dedf56d0e",
+   "gdelt-c017128463ec65d1",
+   "gdelt-c1780415fe1fbc29",
+   "gdelt-c4a0ffb52834344d",
+   "gdelt-cbf18231e4b1ae22",
+   "gdelt-cc1bd06322c203b4",
+   "gdelt-ccdaa0a45025987d",
+   "gdelt-d3421485e1118517",
+   "gdelt-d8a5c7df46bec0dd",
+   "gdelt-d9cfd2d72cfa890a",
+   "gdelt-de136d54755150fb",
+   "gdelt-e466850abbf56b30",
+   "gdelt-e46790bb47a76b1d",
+   "gdelt-e5e1687054da2ba7",
+   "gdelt-e84e9cfc5b779fcf",
+   "gdelt-ebeee365813430d7"
+  ],
+  "EODI-2025-00072": [
+   "gdelt-02c843e78e88d53b",
+   "gdelt-08daaedce2be4faa",
+   "gdelt-0e03ab90310d2cfe",
+   "gdelt-0e2f17e91a4aed64",
+   "gdelt-155878ea3f3b522a",
+   "gdelt-2c4ad367663969fb",
+   "gdelt-2c73b8acd046df58",
+   "gdelt-336edddab6fd6cb3",
+   "gdelt-348ed1f90677912b",
+   "gdelt-428f71d0b10e16a3",
+   "gdelt-48bc62863288e2fa",
+   "gdelt-542e19cb8f4c9f73",
+   "gdelt-606ed775dc513813",
+   "gdelt-62eb735470b9abc0",
+   "gdelt-68035e8bb9d866e8",
+   "gdelt-7882b83ab986dbfa",
+   "gdelt-8477e0ef1bf39bd5",
+   "gdelt-8b8b42923e17663f",
+   "gdelt-8ce4ab1d2e775627",
+   "gdelt-9019827bedc5765e",
+   "gdelt-92bff760a73829ba",
+   "gdelt-9527374351452222",
+   "gdelt-9e144f2d30790d5f",
+   "gdelt-a1b29dcfc664c524",
+   "gdelt-a1b45de38ed1d7f3",
+   "gdelt-a1dc815253e9ef08",
+   "gdelt-a22e0b3c2bcaf44f",
+   "gdelt-a98ef71107397e97",
+   "gdelt-bf28c5e87ce863f3",
+   "gdelt-c2e8cff3f248a9ee",
+   "gdelt-c751994cf65e97f8",
+   "gdelt-ca96f0da5f76b2bc",
+   "gdelt-cabaa16a9bbda05f",
+   "gdelt-d09c6aa9410b4338",
+   "gdelt-d9b4431490a30839",
+   "gdelt-ddefb58958c4ed39",
+   "gdelt-e82e4ce288cee698",
+   "gdelt-e9b73398fb19819f",
+   "gdelt-f87fb3d2e0a1961d",
+   "gdelt-fe31c3c713daa162"
+  ],
+  "EODI-2025-00080": [
+   "gdelt-b177c1ba8a995728"
+  ],
+  "EODI-2025-00083": [
+   "gdelt-022d734a5d90396b",
+   "gdelt-04620f23b0bd3f0a",
+   "gdelt-06c1990756c7714e",
+   "gdelt-086e63cd078458b4",
+   "gdelt-09c204aeca62c93f",
+   "gdelt-0cdfd91de26e6a54",
+   "gdelt-10c62739eaee3eb8",
+   "gdelt-10dd7bbb976bb9b2",
+   "gdelt-135696dbaf9ca214",
+   "gdelt-14defc8b5d3cba6e",
+   "gdelt-1556daa272624512",
+   "gdelt-15b7d55743b42c64",
+   "gdelt-16263d4b6ab6451d",
+   "gdelt-1a59487d54c87069",
+   "gdelt-1b99194c8d4b6b02",
+   "gdelt-1d72990a0cca30cc",
+   "gdelt-1ea5cd6af6d6c394",
+   "gdelt-20ebb3c51d8d7128",
+   "gdelt-214397126202b276",
+   "gdelt-26629d278b532241",
+   "gdelt-299c9ddb29b142f6",
+   "gdelt-2e0649abc66d7d98",
+   "gdelt-306f4cf54d134a9b",
+   "gdelt-30e4c8116c423bdb",
+   "gdelt-342c3ac1fdd551fa",
+   "gdelt-37becd3dc4a71155",
+   "gdelt-3884a4368654048f",
+   "gdelt-3e2e4e225f8e907a",
+   "gdelt-43071ee82cfaf487",
+   "gdelt-448d08fd04a48e4b",
+   "gdelt-4593b2e4ae72db24",
+   "gdelt-4917bc8aa24fd88e",
+   "gdelt-4c08afc0c436c223",
+   "gdelt-4c6683d7adf7e0a2",
+   "gdelt-53e6b2d5055c699f",
+   "gdelt-561b16d87b70119f",
+   "gdelt-5a447716582dcc18",
+   "gdelt-5b98f391b657402e",
+   "gdelt-5dbe3075fcda86b9",
+   "gdelt-5e06e6f6fed8ad4f",
+   "gdelt-63107b74c5a90bac",
+   "gdelt-67f94b3cc5bb31ba",
+   "gdelt-6f0db072ac0566fa",
+   "gdelt-735bff9c212c8262",
+   "gdelt-7b076e50c6615641",
+   "gdelt-7c99440efcb671d9",
+   "gdelt-833273ff7d3f16a2",
+   "gdelt-84e25381566cc81b",
+   "gdelt-86950856e79c63b8",
+   "gdelt-8730da098a9cd4bd",
+   "gdelt-8829bb16971d66bf",
+   "gdelt-8b3b5bfb2ef4cb2a",
+   "gdelt-8e143eacfa4cf3a2",
+   "gdelt-8f4fd6cf187d285c",
+   "gdelt-91b819789a7dfa3c",
+   "gdelt-9269ef795fdbf52e",
+   "gdelt-979e30d646777208",
+   "gdelt-98ae97cea7c5b00b",
+   "gdelt-9e68093a84fe78d7",
+   "gdelt-a142af9f0b95a412",
+   "gdelt-a6c2a46e735c7f25",
+   "gdelt-a8402a1679f72a1b",
+   "gdelt-abf732d61737cff3",
+   "gdelt-ad9daf20c4d58125",
+   "gdelt-b21df86d2623b32e",
+   "gdelt-b2d1f553f3c222d7",
+   "gdelt-b31a4882be377734",
+   "gdelt-b31a5895be84882a",
+   "gdelt-c2302ffbc20ba779",
+   "gdelt-c7f677beda995d34",
+   "gdelt-c8403ce8c4441798",
+   "gdelt-c89c1387302901fc",
+   "gdelt-ca8c73da97e41a6a",
+   "gdelt-cc931f0acd758560",
+   "gdelt-cfa9af269af30918",
+   "gdelt-d0cf85dbc68cd752",
+   "gdelt-d1bff48a57190b97",
+   "gdelt-d217a3350eb8f96e",
+   "gdelt-d297b8f7fe84452c",
+   "gdelt-d5987364a4477d97",
+   "gdelt-d60e6b13c19da78e",
+   "gdelt-d64c8354890d4601",
+   "gdelt-d7fa799327d453f1",
+   "gdelt-d9a61fcc2f9e2eed",
+   "gdelt-d9ba543a838cbc98",
+   "gdelt-dd715680e5ff01d1",
+   "gdelt-de59e216b0221909",
+   "gdelt-df2160b41e7436f0",
+   "gdelt-e02d3e44a301fd20",
+   "gdelt-e059ff2d55ec86a7",
+   "gdelt-e443f96148a1632a",
+   "gdelt-e65799c8ff40b6cd",
+   "gdelt-e710dcebc3e85844",
+   "gdelt-e9afcbb911ba07f4",
+   "gdelt-f422b4541d6d8bc4",
+   "gdelt-f723db731f7c9857",
+   "gdelt-fa69fa43724500d5",
+   "gdelt-fd12129b297b32a3",
+   "gdelt-fd4c9ab571fcbe87",
+   "gdelt-ffe251c795a19725"
+  ],
+  "EODI-2025-00094": [
+   "gdelt-4519d19541954312",
+   "gdelt-946cffbcd8d51c77"
+  ],
+  "EODI-2025-00109": [
+   "gdelt-1ce27175fd156117"
+  ],
+  "EODI-2025-00154": [
+   "gdelt-16a092753c7d852f",
+   "gdelt-3d7ebc776ad67c2e",
+   "gdelt-5285dea1e1f8c404",
+   "gdelt-5db387bb1c257014",
+   "gdelt-934c45cfda4f283b",
+   "gdelt-af29c688784d418b",
+   "gdelt-c2666ce441967a8d"
+  ],
+  "EODI-2025-00163": [
+   "gdelt-cf579a08c4c7c20b",
+   "gdelt-e2788a64e4ff6012"
+  ],
+  "EODI-2025-00176": [
+   "gdelt-271bb51737eccf2d",
+   "gdelt-a042976d952bba00"
+  ],
+  "EODI-2025-00183": [
+   "gdelt-3f1baa41be9c4833"
+  ],
+  "EODI-2025-00206": [
+   "gdelt-bb7c4610dd48e3e2"
+  ],
+  "EODI-2025-00209": [
+   "gdelt-22312441cafe2386",
+   "gdelt-70d1ddaeda1b3464"
+  ],
+  "EODI-2025-00221": [
+   "gdelt-0ceaec8c3f7b7299",
+   "gdelt-2302531e35d6a3e8",
+   "gdelt-b10e7fc21af03354"
+  ],
+  "EODI-2025-00228": [
+   "gdelt-15783369ce5e71d0",
+   "gdelt-1ccca5bd6b9eaa59",
+   "gdelt-49677c94e04d1fa4",
+   "gdelt-57638391e0194736",
+   "gdelt-5ee86e2e1f87c517",
+   "gdelt-75faf22a3c4ee56c",
+   "gdelt-79ae5cbc2009b3cb",
+   "gdelt-7dacf23a6d03eeac",
+   "gdelt-85026f9d42b36fcb",
+   "gdelt-8e3fad94eb71cdf6",
+   "gdelt-c84a49bce9178f71",
+   "gdelt-dc9f1f8878dee341",
+   "gdelt-e44d9f761a87c9bf"
+  ],
+  "EODI-2025-00233": [
+   "gdelt-0ae82756f97fc49c"
+  ],
+  "EODI-2025-00235": [
+   "gdelt-00f724b9498e6a98",
+   "gdelt-04ef0c69e7fe247f",
+   "gdelt-09139a1e96eb01aa",
+   "gdelt-0b855fe7daa12f2c",
+   "gdelt-16b7134922c7d31e",
+   "gdelt-205bef3d526f5929",
+   "gdelt-20a5e505fcec8d3d",
+   "gdelt-28d5bd2edf3314b4",
+   "gdelt-342e4afc354da3ca",
+   "gdelt-3a0a5fae736c488a",
+   "gdelt-44c60a6c8282ba55",
+   "gdelt-51aa3ead182019ef",
+   "gdelt-53facbb674b2d91f",
+   "gdelt-5c9c10076af1453c",
+   "gdelt-5df15339f4965d2e",
+   "gdelt-609bf2017fd8d44f",
+   "gdelt-60c16ad3e4b1d5bc",
+   "gdelt-6f7fd2058c66fc33",
+   "gdelt-700e1e9a24b20d3e",
+   "gdelt-71a66e552f7ecfba",
+   "gdelt-77583a558bed12da",
+   "gdelt-7eef5558cb67dcdc",
+   "gdelt-9ded2eed8afaa31a",
+   "gdelt-ab357e01808a7bed",
+   "gdelt-adb473ee95b88346",
+   "gdelt-b21c9c4660b83b40",
+   "gdelt-cb0440f2e9271d0f",
+   "gdelt-d2eacab60b0ccf12",
+   "gdelt-e6c52318f24ad47d",
+   "gdelt-eb534738b71681c8",
+   "gdelt-eccac458ca592fc0",
+   "gdelt-f5b6075bb659148c",
+   "gdelt-fc478ab5a07ee5ac"
+  ],
+  "EODI-2025-00248": [
+   "gdelt-2177c381ddd3e5d6"
+  ],
+  "EODI-2025-00261": [
+   "gdelt-df000e489a188a5d"
+  ],
+  "EODI-2025-00263": [
+   "gdelt-80a1096e255e06ca"
+  ],
+  "EODI-2025-00268": [
+   "gdelt-1b870d22a0bb1533",
+   "gdelt-8779aed662346693",
+   "gdelt-b3da5e8485b5927b",
+   "gdelt-e3929a2a0f1e9597",
+   "gdelt-f9bda1940c756329"
+  ],
+  "EODI-2025-00269": [
+   "gdelt-e02e6cc3c862e29b"
+  ],
+  "EODI-2025-00295": [
+   "gdelt-03d86fb11bae1231",
+   "gdelt-09457f14bdf64b15",
+   "gdelt-10c96d82b8471228",
+   "gdelt-156a9c82475a6c61",
+   "gdelt-37e2321bb3c8fca1",
+   "gdelt-39f963ae4d432d32",
+   "gdelt-4127acaf3dbd9cbd",
+   "gdelt-4ba20b86c184a242",
+   "gdelt-53a6ea37de65899e",
+   "gdelt-5954992d364e1233",
+   "gdelt-5edc852b7897c2cb",
+   "gdelt-6829d6e0fe79b186",
+   "gdelt-759d09620fc48d8c",
+   "gdelt-784fd54d069a7f07",
+   "gdelt-876079d13655609b",
+   "gdelt-942f1fd5634849c6",
+   "gdelt-9df721f0c76b8458",
+   "gdelt-aa37a30c6825d1fa",
+   "gdelt-ae98dab91ff853ac",
+   "gdelt-b24160933f9e836e",
+   "gdelt-b339328acd50883d",
+   "gdelt-b5ec1443457d2742",
+   "gdelt-d0c1e6f1433ace93",
+   "gdelt-e02219dcd08df1b1"
+  ],
+  "EODI-2025-00306": [
+   "gdelt-7198bbee31cee9c5",
+   "gdelt-88d5329c63742335",
+   "gdelt-9e436712fff30ea1"
+  ],
+  "EODI-2025-00309": [
+   "gdelt-201ae877f0f8a16a"
+  ],
+  "EODI-2025-00314": [
+   "gdelt-4d06377e452106f2",
+   "gdelt-6dd9020113c5d130",
+   "gdelt-6fe58bc02a3f091b",
+   "gdelt-ab0aeec7ac110080",
+   "gdelt-dfa431b5c7969f32"
+  ],
+  "EODI-2025-00335": [
+   "gdelt-05f188b162c2a118",
+   "gdelt-06158433673e2484",
+   "gdelt-1c68af45cf327a1f",
+   "gdelt-38bfba12c2517403",
+   "gdelt-3c28eb00b7010e25",
+   "gdelt-4c2cf9c2ac897deb",
+   "gdelt-83a0391bc98665e2",
+   "gdelt-93d9f9158a8dbcbe",
+   "gdelt-bc078de43139b583"
+  ],
+  "EODI-2025-00379": [
+   "gdelt-edaa3ce2b43b9662"
+  ],
+  "EODI-2025-00440": [
+   "gdelt-2eb947932aebde60",
+   "gdelt-5b0e71ce9adc5992"
+  ],
+  "EODI-2025-00453": [
+   "gdelt-3f99a015694e725e",
+   "gdelt-4a920b6585bb1ee5",
+   "gdelt-97aae5ca88e97b6b",
+   "gdelt-df000e489a188a5d"
+  ],
+  "EODI-2026-00007": [
+   "gdelt-21d4aadeb191d831",
+   "gdelt-295b10bf6d7a7cd8",
+   "gdelt-d8867ae85d7eb161"
+  ],
+  "EODI-2026-00022": [
+   "gdelt-4d9b024811a28b7f",
+   "gdelt-7f72167e80df2a0c",
+   "gdelt-a29c7645061e7a4e"
+  ],
+  "EODI-2026-00041": [
+   "gdelt-133c6183e29e9d51",
+   "gdelt-177badf880f90e58",
+   "gdelt-36cef30b02263188",
+   "gdelt-49ca24cfdba1292f",
+   "gdelt-50af12face446494",
+   "gdelt-6ab0b2d1f98425d8",
+   "gdelt-8064acac55c11990",
+   "gdelt-93496d2907dbf785",
+   "gdelt-96ae1639796913f9",
+   "gdelt-98e9954426a59f09",
+   "gdelt-a5cb9d5535d5632e",
+   "gdelt-abe8be083bba7d02",
+   "gdelt-bde7382e87c6e089"
+  ],
+  "EODI-2026-00050": [
+   "gdelt-52d244d5a2e2a082"
+  ],
+  "EODI-2026-00057": [
+   "gdelt-5d8440db5faf6e5f"
+  ],
+  "EODI-2026-00058": [
+   "gdelt-55a66ea3995493c2"
+  ],
+  "EODI-2026-00065": [
+   "gdelt-078e3253d62c50c1",
+   "gdelt-18d9d368042f1b22",
+   "gdelt-222e2bb2e734c225",
+   "gdelt-23ce78b17b475507",
+   "gdelt-25a6ef6ed296b557",
+   "gdelt-32f3c9e69e665cba",
+   "gdelt-67308fab01416bd6",
+   "gdelt-ae3294ccafee34fc",
+   "gdelt-b4c54443e3363e4f",
+   "gdelt-f5526a71294fe7e5"
+  ],
+  "EODI-2026-00084": [
+   "gdelt-010e06ec197b6fe2",
+   "gdelt-96f1d4dbe7d8237e",
+   "gdelt-ac03615ac3365b50",
+   "gdelt-fb50f4dd091e4493"
+  ],
+  "EODI-2026-00085": [
+   "gdelt-0ddfd862c34fbd4c"
+  ],
+  "EODI-2026-00089": [
+   "gdelt-513c16e5bf7f150e",
+   "gdelt-fd087fab59f1e229"
+  ],
+  "EODI-2026-00091": [
+   "gdelt-0996fc276ff0aed3",
+   "gdelt-2bfc52fe30f56945",
+   "gdelt-8590b0b3294e2c3e",
+   "gdelt-b8c5ab8dc8e408fe"
+  ],
+  "EODI-2026-00094": [
+   "gdelt-46586582e4921be6",
+   "gdelt-69e50ea5bc1872f1",
+   "gdelt-be86008665375fc3"
+  ],
+  "EODI-2026-00106": [
+   "gdelt-19b22add22aa11a7",
+   "gdelt-20eb838687c27323",
+   "gdelt-9d497a08824859be"
+  ],
+  "EODI-2026-00108": [
+   "gdelt-86ef0e615e779d07",
+   "gdelt-aa89586aed5f6485",
+   "gdelt-d6ee02a98e353637",
+   "gdelt-ec6a22262f00a847",
+   "gdelt-fa578b3b1356f09f"
+  ],
+  "EODI-2026-00116": [
+   "gdelt-7b868231a1f262c6",
+   "gdelt-99e783ceb6f85fd5",
+   "gdelt-d918565f640d83d2",
+   "gdelt-f83ae06ec48f74b8"
+  ],
+  "EODI-2026-00121": [
+   "gdelt-fea0d64d6911e401"
+  ],
+  "EODI-2026-00130": [
+   "gdelt-24946755cd51bd55",
+   "gdelt-375c4996c0436503",
+   "gdelt-9f7fcafc7e360131"
+  ],
+  "EODI-2026-00134": [
+   "gdelt-03fe67b0279c7b73",
+   "gdelt-05b717ab973fd542",
+   "gdelt-0639ff50d5fb4a2b",
+   "gdelt-0a3a60ab7acee1b0",
+   "gdelt-0d5c217c715b7cc7",
+   "gdelt-0ed9cf2f701a0b89",
+   "gdelt-16ba5e26020b5157",
+   "gdelt-1b72ac8962529782",
+   "gdelt-25ad31943c514a56",
+   "gdelt-351b58fd91f174e8",
+   "gdelt-35d0fd34eb840ed2",
+   "gdelt-371baccd9f2f57a2",
+   "gdelt-37bf5aca0dbab2cd",
+   "gdelt-3b9068cf21e796f6",
+   "gdelt-3c1a7671dc5581c1",
+   "gdelt-3f85c1e01f67daf6",
+   "gdelt-40ac1d4cb4a8c962",
+   "gdelt-42149f40f6bb8caa",
+   "gdelt-42a6689313a4b7bc",
+   "gdelt-471d1e8174b51c9d",
+   "gdelt-47b810af8104c003",
+   "gdelt-481095f4099df0ee",
+   "gdelt-516f1c451430350c",
+   "gdelt-536e4e8a79be2673",
+   "gdelt-56e42f5f13c45f0c",
+   "gdelt-5c0824d4f1debbe3",
+   "gdelt-5cf2a277a51f6412",
+   "gdelt-614b6ee69cb92967",
+   "gdelt-621752d209916ab9",
+   "gdelt-65f913490cf077c7",
+   "gdelt-6a32a60b82232899",
+   "gdelt-6ea9430c7fd09e85",
+   "gdelt-6fe2ccf34c3a1784",
+   "gdelt-70070c8bef60c25d",
+   "gdelt-740f42550d7fa371",
+   "gdelt-7cefdc04756cd4e3",
+   "gdelt-7d4a328b1381bf91",
+   "gdelt-7e1ab9eced146437",
+   "gdelt-82535c4355f41d2f",
+   "gdelt-869767b22101eb3c",
+   "gdelt-8ae8bba6cdd0a4c8",
+   "gdelt-8b804ab100ef3fa4",
+   "gdelt-8cffb35ee9430828",
+   "gdelt-8d1dac518cc42a11",
+   "gdelt-9198f0896e870e4d",
+   "gdelt-92de77158d03b7a6",
+   "gdelt-945dd2dfbdef0056",
+   "gdelt-94d5d49a326dc2e2",
+   "gdelt-952f5d7a8fc6736c",
+   "gdelt-9b128576dd1c3e4f",
+   "gdelt-9dbf666513831940",
+   "gdelt-9dff23fa2831ca71",
+   "gdelt-9e0e8d320b6a39fd",
+   "gdelt-a0a17023f8fc6a50",
+   "gdelt-a4d9e63f82f632c9",
+   "gdelt-a50799917aeca1a8",
+   "gdelt-a56c1d25f14a09f9",
+   "gdelt-a5ac11bccafe2500",
+   "gdelt-a6386e315b0b8bc0",
+   "gdelt-aa6ce2f154a55599",
+   "gdelt-aed8418087ea1589",
+   "gdelt-b3df89a533b34d38",
+   "gdelt-b7b93f372df4e8b9",
+   "gdelt-ba6e68b5f3296986",
+   "gdelt-bfe8088befcba919",
+   "gdelt-c52c89af1de80404",
+   "gdelt-c9eb9b31958a4352",
+   "gdelt-cc5187992834720a",
+   "gdelt-d0c00a2469bfcb88",
+   "gdelt-d1aae08c3790bbc4",
+   "gdelt-d250ec407d242b8b",
+   "gdelt-d2847794605669f7",
+   "gdelt-d6cd0be988c302d2",
+   "gdelt-d8790c65952aab97",
+   "gdelt-d936b613b9cc77c4",
+   "gdelt-dafef653e63ec0a8",
+   "gdelt-de00f40c6312cc93",
+   "gdelt-dfd4d5a1a3542a49",
+   "gdelt-e043758b75343d5e",
+   "gdelt-e83e84d5c461e5ef",
+   "gdelt-eb93f2a772076b9f",
+   "gdelt-edd925d14138bc1f",
+   "gdelt-f688a653bc263bc3"
+  ],
+  "EODI-2026-00140": [
+   "gdelt-19ada7315afb70de",
+   "gdelt-773084776ba4b73c"
+  ],
+  "EODI-2026-00151": [
+   "gdelt-9ab30ebb6d33d8e0"
+  ],
+  "EODI-2026-00160": [
+   "gdelt-f1d20592732e242b",
+   "gdelt-f8db9c34d44feb43"
+  ],
+  "EODI-2026-00170": [
+   "gdelt-0c0fdf91d68b491a"
+  ],
+  "EODI-2026-00179": [
+   "gdelt-0478a06482f2d37d",
+   "gdelt-405988430c462105",
+   "gdelt-6d282a9ed85095e8",
+   "gdelt-74b46346e1dcf3cc",
+   "gdelt-87f3089dea6aec0e",
+   "gdelt-aa3a9adf1ac9125e",
+   "gdelt-dcfc1d9ee03e4901",
+   "gdelt-ecbb5db04ff78c03"
+  ],
+  "EODI-2026-00200": [
+   "gdelt-2961083d290b4e12"
+  ],
+  "EODI-2026-00209": [
+   "gdelt-3110dd25e5abac46"
+  ],
+  "EODI-2026-00236": [
+   "gdelt-0655a74ee2b40ea3"
+  ],
+  "EODI-2026-00288": [
+   "gdelt-90cfc9047ffd1458"
+  ],
+  "EODI-2026-00300": [
+   "gdelt-b6cb20519f333da4"
+  ],
+  "EODI-2026-00372": [
+   "gdelt-6fc5d399c9edaaef"
+  ],
+  "EODI-2026-00376": [
+   "gdelt-037d6e97ba38831a",
+   "gdelt-11cd21f48fb9548c",
+   "gdelt-1f08f17d9613269b",
+   "gdelt-499d23267a26b317",
+   "gdelt-4fdac86488055d95",
+   "gdelt-61571e2c1f38d1d9",
+   "gdelt-6f3bdee3aa5d4952",
+   "gdelt-cb9e78f4d85a488a",
+   "gdelt-dbb2f94321b7c0ab"
+  ],
+  "EODI-2026-00512": [
+   "gdelt-00fe77a7323125b7",
+   "gdelt-18404b060a205a3c",
+   "gdelt-1e8974b200a3263c",
+   "gdelt-518ece564415e588",
+   "gdelt-6b8e41dd8eac4fdc",
+   "gdelt-7a5af7268f45f787"
+  ],
+  "EODI-2026-00541": [
+   "gdelt-1aacf4575df43dd6",
+   "gdelt-67172fc80f46c7b1",
+   "gdelt-9583cc56472700b1",
+   "gdelt-bd1d4dc9bfb590f6",
+   "gdelt-ebe42c389a7cbace",
+   "gdelt-f8ec437e8d90507f"
+  ],
+  "EODI-2026-00566": [
+   "gdelt-034fba360f606188"
+  ],
+  "EODI-2026-00582": [
+   "gdelt-85f66cb169ad8ccf",
+   "gdelt-fe1ae689760fb7ba"
+  ],
+  "EODI-2026-00593": [
+   "gdelt-1f8c42d3ed9f7783",
+   "gdelt-671125a621eeb47f"
+  ],
+  "EODI-2026-00626": [
+   "gdelt-909fc80dc93c0faa"
+  ],
+  "EODI-2026-00636": [
+   "gdelt-f1d20592732e242b",
+   "gdelt-f8db9c34d44feb43"
+  ],
+  "EODI-2026-00661": [
+   "gdelt-1c36d48ae67d510b"
+  ],
+  "EODI-2026-00672": [
+   "gdelt-9d7a4efcc241c5fb"
+  ],
+  "EODI-2026-00694": [
+   "gdelt-4371014370c6d0b8",
+   "gdelt-581bae4b93d6f06e",
+   "gdelt-9df72928bd03c94b",
+   "gdelt-efdea3863e289ccc"
+  ],
+  "EODI-2026-00698": [
+   "gdelt-0684b60cfe146908",
+   "gdelt-0dff85b7b64c071b"
+  ],
+  "EODI-2026-00707": [
+   "gdelt-fb016271870f8837"
+  ],
+  "EODI-2026-00719": [
+   "gdelt-6b3df17e0e8dcf95"
+  ],
+  "EODI-2026-00792": [
+   "gdelt-0775f2758995e5f3",
+   "gdelt-b60549e7e27d7617",
+   "gdelt-fe2f63c813f9e52c"
+  ],
+  "EODI-2026-00814": [
+   "gdelt-934179ff51da2d24"
+  ],
+  "EODI-2026-00821": [
+   "gdelt-30b5c784f5d54101",
+   "gdelt-5ad102f007c6bfc5",
+   "gdelt-84dd3eee21304d44",
+   "gdelt-8b7965d4600b452f",
+   "gdelt-93346d19b4a30a02",
+   "gdelt-a5a4a1f3838f5353",
+   "gdelt-aa2ca204828f8759",
+   "gdelt-ccd863ff054b03f0",
+   "gdelt-da3f4b2ca22ed791",
+   "gdelt-e139049bc2988665",
+   "gdelt-ece7cd5559b752ef",
+   "gdelt-f135e636446c79c9",
+   "gdelt-fa75ddf62fc0e645"
+  ],
+  "EODI-2026-00839": [
+   "gdelt-5da086aa4ca9e034"
+  ],
+  "EODI-2026-00903": [
+   "gdelt-7b2e231e3e958db8"
+  ],
+  "EODI-2026-00962": [
+   "gdelt-a30971d0ebb2b8c2"
+  ],
+  "EODI-2026-00967": [
+   "gdelt-d38682380a440af1"
+  ],
+  "EODI-2026-00984": [
+   "gdelt-d16ab21fd6989975"
+  ],
+  "EODI-2026-01008": [
+   "gdelt-78ac9c05374cdfdd"
+  ]
+ }
+}
