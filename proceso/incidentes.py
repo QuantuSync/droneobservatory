@@ -543,18 +543,23 @@ def absorber(
     """El destino con las fuentes y afirmaciones del absorbido; y las fuentes aportadas.
 
     Si las dos fichas no nombran el mismo sitio, del absorbido pasan solo las fuentes que hablan
-    del sitio del destino (proceso/relevancia.py) o que están comprobadas en él: hasta el 2 de
-    diciembre de 2026 pasaban todas, y al unir EODI-2026-01052 (Londres) en EODI-2026-00821
-    (Lakenheath) llegó un artículo de military.com sobre empleados de Google DeepMind."""
+    del suceso: del sitio del destino o del suyo propio (su sitio o su país; proceso/relevancia.py),
+    o que están comprobadas. Hasta el 2 de diciembre de 2026 pasaban todas, y al unir
+    EODI-2026-01052 (Londres) en EODI-2026-00821 (Lakenheath) llegó un artículo de military.com
+    sobre empleados de Google DeepMind, que no hablaba de ninguna de las dos. Las del mismo dron
+    visto en otro sitio (Grindu y Tulcea, Kaunas y Vilna) sí pasan."""
     resultado = copy.deepcopy(destino)
     ids = {f["id"] for f in resultado["fuentes"]}
     mismo = relevancia.mismo_sitio(destino, absorbido)
-    comprobadas = relevancia.comprobadas(str(destino.get("id", "")))
+    comprobadas = relevancia.comprobadas(str(destino.get("id", ""))) | relevancia.comprobadas(
+        str(absorbido.get("id", ""))
+    )
     aportadas = [
         f for f in absorbido["fuentes"]
         if f["id"] not in ids and (
             mismo or f["id"] in comprobadas
             or relevancia.habla_del_sitio([str(f.get("frase_origen") or "")], destino)
+            or relevancia.habla_del_suceso([str(f.get("frase_origen") or "")], absorbido)
         )
     ]  # fmt: skip
     resultado["fuentes"] = sorted(

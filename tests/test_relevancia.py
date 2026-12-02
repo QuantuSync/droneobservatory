@@ -105,6 +105,16 @@ def test_00821_al_unir_la_ficha_de_londres_no_pasa_el_articulo_de_deepmind() -> 
     unida, aportadas = incidentes.absorber(destino, absorbido, ejemplos.AHORA)
     assert aportadas == ["gdelt-lakenheath"]
     assert "gdelt-deepmind" not in {f["id"] for f in unida["fuentes"]}
+    # La fuente que habla del suceso del absorbido en su propio sitio sí pasa: el mismo dron
+    # visto en dos sitios (EODI-2026-00311 en Grindu y EODI-2026-00111 en Tulcea).
+    grindu = _ficha_sitio("EODI-2026-09311", "Grindu", "Grindu")
+    grindu["lugar"]["pais"] = "RO"
+    tulcea = _ficha_sitio("EODI-2026-09111", "Tulcea", "Tulcea")
+    tulcea["lugar"]["pais"] = "RO"
+    grindu["fuentes"] = [
+        {**ejemplos.fuente("gdelt-grindu", "C"), "frase_origen": "O dronă a căzut lângă Grindu"}
+    ]
+    assert incidentes.absorber(tulcea, grindu, ejemplos.AHORA)[1] == ["gdelt-grindu"]
     # Dos fichas del mismo sitio se llevan todas sus fuentes, como antes.
     otra = _ficha_sitio("EODI-2026-01053", "RAF Lakenheath", "Lakenheath")
     otra["fuentes"] = [deepmind]
