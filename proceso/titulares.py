@@ -94,11 +94,21 @@ _DUDA_LEJOS = {
 # Lo que dice que no era un dron: con la presencia descartada, el titular que lo dice no duda del
 # dron, lo niega («Falsa alarma de dron…», «…que la policía descarta», EODI-2025-00225 y
 # EODI-2026-00064).
+# También el dron propio o autorizado (proceso/declaraciones.drones_propios): «Los drones vistos
+# sobre Lillehammer eran de la policía, en un entrenamiento» (EODI-2026-01062), «Un dron de
+# pruebas del ejército polaco cae al mar Báltico» (EODI-2026-00690).
 _DESCARTE = {
-    "es": re.compile(r"\b(?:falsa alarma|descart\w*|no era un dron|resultó ser|era un globo)\b",
-                     re.IGNORECASE),
+    "es": re.compile(r"\b(?:falsa alarma|descart\w*|no era un dron|resultó ser|era un globo|"
+                     r"(?:drones?|dron)(?: civil(?:es)?| militar(?:es)?)? (?:de|para) (?:pruebas|"
+                     r"entrenamiento|ensayo|prácticas|maniobras)|eran? de la policía|"
+                     r"drones? propios?|"
+                     r"(?:drones?|dron) usados? en (?:unas |unos )?(?:maniobras|ejercicios|"
+                     r"pruebas))\b", re.IGNORECASE),
     "en": re.compile(r"\b(?:false (?:drone )?alarm|ruled out|not a drone|turned out|"
-                     r"was a balloon)\b", re.IGNORECASE),
+                     r"was a balloon|(?:test|training|trial) drones?|"
+                     r"(?:were|was) (?:police|its own|their own|our own) drones?|"
+                     r"drones? (?:used|being tested) (?:in|during|for) (?:\w+ ){0,2}"
+                     r"(?:exercises|drills|training|tests))\b", re.IGNORECASE),
 }  # fmt: skip
 AFIRMA, DUDA, NIEGA, NO_LO_NOMBRA = "afirma", "duda", "niega", "no_lo_nombra"
 

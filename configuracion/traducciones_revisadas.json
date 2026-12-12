@@ -1,0 +1,17 @@
+{
+  "descripcion": "Traducciones corregidas a mano de citas publicadas: mandan sobre la de la tabla traducciones (almacen/base.traducciones_revisadas). Cada una, con el original literal, su lengua, las dos traducciones y el motivo con la fuente que lo comprueba.",
+  "traducciones": [
+    {
+      "incidente": "EODI-2026-01062",
+      "enlace": "https://gd.no/flere-undret-seg-over-hva-de-sa-over-lillehammer/s/80-18-81313",
+      "idioma": "no",
+      "original": "GD har fått flere forespørsler om aktivitet i luftrommet over Lillehammer og opp mot Nordseter torsdag kveld.",
+      "es": "GD ha recibido varias consultas sobre actividad en el espacio aéreo sobre Lillehammer y hacia Nordseter el jueves por la noche.",
+      "en": "GD has received several enquiries about activity in the airspace over Lillehammer and towards Nordseter on Thursday evening.",
+      "motivo": {
+        "es": "GD es el periódico que lo publica (gd.no, «Utgitt av Gudbrandsdølen Dagningen AS»), no un organismo: la traducción del 4 de diciembre de 2026 decía «La Dirección General de Aviación Civil (GD)» y «The Civil Aviation Authority (GD)». Comprobado el 12 de diciembre de 2026 en la página.",
+        "en": "GD is the newspaper that publishes it (gd.no, «Utgitt av Gudbrandsdølen Dagningen AS»), not an agency: the translation of 4 December 2026 read «La Dirección General de Aviación Civil (GD)» and «The Civil Aviation Authority (GD)». Checked on 12 December 2026 on the page."
+      }
+    }
+  ]
+}

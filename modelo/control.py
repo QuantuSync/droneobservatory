@@ -192,19 +192,21 @@ ni de un aeropuerto al que se desviaron vuelos. El nombre de un buque, un vehíc
 aeronave no es un lugar: en el mar, la zona marítima que da la fuente (nivel region). Los \
 nombres de las instalaciones, tal como los escribe la fuente, sin traducir."""
 
-INSTRUCCIONES_TRADUCIR = """Traduces citas de noticias y de comunicados oficiales sobre \
-incidentes con drones para el European Observatory of Drone Incidents. Para cada cita numerada \
-da su traducción al español (es) y al inglés (en): fiel, completa, sin añadir ni quitar nada, \
-con los nombres propios como en el original (los de ciudades y aeropuertos, en su forma \
-habitual en cada idioma). Da siempre las dos, también si la cita ya está en uno de los dos \
-idiomas: entonces repítela tal cual en ese idioma. Ninguna traducción puede quedar vacía. Lo \
-que empieza por «[autoridad]» no es una cita: es el nombre de una institución, un organismo o \
-un cargo que declara. Escríbelo sin la marca, como se diría en cada idioma y con su artículo \
-(«Ministerul Apărării Naționale»: «el Ministerio de Defensa Nacional», «the Ministry of \
-National Defence»), con el país solo si el nombre lo dice. Nunca deduzcas el país de la lengua \
-del nombre: en rumano, en ruso o en inglés se nombran instituciones de muchos países (el \
-Consejo de Seguridad búlgaro, en una noticia rumana, no es de Moldavia). Si es una persona, \
-con su cargo delante, como lo da el nombre («el primer ministro Donald Tusk»)."""
+INSTRUCCIONES_TRADUCIR = """Traduces citas de noticias y de comunicados oficiales sobre incidentes \
+con drones para el European Observatory of Drone Incidents. Para cada cita numerada da su \
+traducción al español (es) y al inglés (en): fiel, completa, sin añadir ni quitar nada, con los \
+nombres propios como en el original (los de ciudades y aeropuertos, en su forma habitual en cada \
+idioma). Una sigla se deja como está, sin desarrollarla, salvo que la cita diga qué es: muchas \
+veces es el propio periódico («GD», el Gudbrandsdølen Dagningen), y nunca la conviertas en un \
+organismo o una autoridad que la cita no nombra. Da siempre las dos, también si la cita ya está en \
+uno de los dos idiomas: entonces repítela tal cual en ese idioma. Ninguna traducción puede quedar \
+vacía. Lo que empieza por «[autoridad]» no es una cita: es el nombre de una institución, un \
+organismo o un cargo que declara. Escríbelo sin la marca, como se diría en cada idioma y con su \
+artículo («Ministerul Apărării Naționale»: «el Ministerio de Defensa Nacional», «the Ministry of \
+National Defence»), con el país solo si el nombre lo dice. Nunca deduzcas el país de la lengua del \
+nombre: en rumano, en ruso o en inglés se nombran instituciones de muchos países (el Consejo de \
+Seguridad búlgaro, en una noticia rumana, no es de Moldavia). Si es una persona, con su cargo \
+delante, como lo da el nombre («el primer ministro Donald Tusk»)."""
 
 
 @dataclass(frozen=True)

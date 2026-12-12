@@ -257,7 +257,8 @@ def autoridad_que_atribuye(
     con su frase, en cualquier lengua (`declaraciones.afirma_el_dron`: la frase en otra lengua, con
     su traducción inglesa) y sin dejarlo abierto, ni ella ni la noticia que la cita. None si no la
     hay o si algo que la regla respeta manda sobre ella: la presencia revisada a mano, una
-    rectificación, el documento oficial que dice la presencia y lo que la deja abierta
+    rectificación, el documento oficial que dice la presencia, la autoridad que dice que los
+    drones eran suyos o estaban autorizados (`DRONES_PROPIOS`) y lo que la deja abierta
     (`_abierta`: un desmentido, una fuente que cuenta que no se encontró el dron, las `negadas`).
 
     La usan los tres que juzgan la presencia, para que nunca juzguen distinto: la validación
@@ -284,6 +285,11 @@ def autoridad_que_atribuye(
         f.get("documento_oficial") and "presencia_dron" in f.get("campos_respaldados", [])
         for f in fuentes
     ):
+        return None
+    # La autoridad que dice que los drones eran suyos o estaban autorizados manda sobre la que lo
+    # atribuye (`decidir_presencia`, regla 4): EODI-2026-01080 tiene la frase del hallazgo y la
+    # del dron polaco «wykorzystywany podczas ćwiczeń».
+    if any(declaraciones.de_autoridad(f) and declaraciones.propios_de(f) for f in fuentes):
         return None
     # Las fuentes oficiales que llevaron el suceso a confirmado o atribuido.
     confirmantes = {
@@ -321,7 +327,8 @@ def decidir_presencia(
        una fuente más con su afirmación;
     3. documento oficial: la autoridad lo dice en su propio documento;
     4. descartada: una fuente afirma que era otra cosa (la autoridad, o la noticia que cuenta lo
-       que concluyó);
+       que concluyó), o una autoridad dice que los drones eran suyos o estaban autorizados
+       (`DRONES_PROPIOS`, declaraciones.drones_propios);
     5. una autoridad lo atribuye a un dron (salvo lo que la deja abierta, `_abierta`; `negadas`
        son las fuentes en que el control de las fichas lee que no se encontró el dron), o
        pruebas físicas con el suceso confirmado: confirmada;
@@ -344,6 +351,8 @@ def decidir_presencia(
 SIN_SUCESO_CONFIRMADO = "sin_suceso_confirmado"
 # La de la frase de autoridad en otra lengua que aún no tiene traducción inglesa.
 ESPERA_TRADUCCION = "espera_traduccion"
+# La de la autoridad que dice que los drones eran suyos o estaban autorizados.
+DRONES_PROPIOS = "drones_propios"
 
 
 def _presencia_por_sus_pruebas(
@@ -376,6 +385,12 @@ def _presencia_por_sus_pruebas(
             rectificaciones.DESCARTADA
         ):
             return Decision(rectificaciones.DESCARTADA, str(afirmacion["fuente_id"]), "descartada")
+    for fuente in fuentes:
+        # La autoridad dice que los drones eran suyos o estaban autorizados (un entrenamiento,
+        # unas pruebas, un permiso): no hubo suceso de dron. EODI-2026-01062 (Lillehammer) salió
+        # confirmada por «politiet holder på med dronetrening».
+        if declaraciones.de_autoridad(fuente) and declaraciones.propios_de(fuente):
+            return Decision(rectificaciones.DESCARTADA, str(fuente["id"]), DRONES_PROPIOS)
     # Lo que la deja abierta impide confirmarla de nuevo, pero no baja la que ya estaba confirmada
     # (`confirmada`, lo guardado): eso lo hacen las rectificaciones y el criterio de presencia.
     for fuente in fuentes if confirmada or not _abierta(incidente, negadas) else []:

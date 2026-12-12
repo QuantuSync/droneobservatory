@@ -398,7 +398,8 @@ export const es: Textos = {
       "rojo, confirmado. Morado, no acreditado: una autoridad oficial cerró su investigación " +
       "sin pruebas del dron o retiró su declaración sin decir que fuera otra cosa; el incidente " +
       "y su efecto siguen en el mapa, con su historial. Gris relleno, descartado: una autoridad " +
-      "oficial dice que no fue un dron; el incidente también sigue. El desmentido es un círculo " +
+      "oficial dice que no fue un dron, o que los drones eran suyos o estaban autorizados; el " +
+      "incidente también sigue. El desmentido es un círculo " +
       "gris de borde discontinuo, sin relleno. " +
       "Un atribuido (un confirmado que una autoridad atribuye a un Estado o a una persona) es " +
       "un círculo algo mayor, con un aro rojo grueso y, dentro, la bandera del país al que se " +
@@ -579,7 +580,8 @@ export const es: Textos = {
     etiqueta: "Descartado",
     leyenda:
       "El incidente ocurrió, pero la presencia del dron se descartó: una autoridad oficial dice " +
-      "que fue otra cosa (un avión, un helicóptero). El incidente y su efecto siguen.",
+      "que fue otra cosa (un avión, un helicóptero) o que los drones eran suyos o estaban " +
+      "autorizados (un entrenamiento, unas pruebas, un permiso). El incidente y su efecto siguen.",
   },
   presenciaHistorial: {
     rotulo: "Cambios de la presencia de dron",
@@ -1047,7 +1049,11 @@ export const es: Textos = {
                 marca: { estado: "descartado" },
                 texto: [
                   "Una autoridad dice que fue otra cosa (un avión, un helicóptero): es el " +
-                    "desmentido de la presencia de dron, no del incidente. En un círculo gris " +
+                    "desmentido de la presencia de dron, no del incidente. También cuando la " +
+                    "autoridad dice que los drones eran suyos o estaban autorizados (un " +
+                    "entrenamiento, unas maniobras, unas pruebas, su propia vigilancia, un " +
+                    "permiso), en cualquier lengua: unos drones propios nunca confirman un " +
+                    "incidente. En un círculo gris " +
                     "relleno, del gris de «Desmentido»; el desmentido es un aro discontinuo sin relleno.",
                 ],
               },

@@ -197,7 +197,7 @@ from proceso.ubicacion import CATEGORIA_LUGAR
 COMPROBACIONES = (
     "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R",
     "S", "T", "U", "V", "W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH",
-    "AJ", "AK", "AL",
+    "AJ", "AK", "AL", "AM",
 )  # fmt: skip
 NOMBRES = {
     "A": "cabecera de una palabra",
@@ -237,6 +237,7 @@ NOMBRES = {
     "AJ": "titular que dice del dron más o menos que la presencia",
     "AK": "el sitio de una ficha reciente con solo la fecha de la noticia",
     "AL": "fuente que no habla del suceso",
+    "AM": "drones propios o autorizados sin la presencia descartada",
 }
 MIN_PALABRAS_CABECERA = 3
 # Lo que nombra una instalación en un titular (en español o en inglés, las dos versiones).
@@ -694,6 +695,22 @@ def confirmada_sin_frase_que_afirme(incidente: Documento) -> bool:
     )
 
 
+def propios_sin_descartar(incidente: Documento) -> bool:
+    """AM: una autoridad de la ficha dice que los drones eran suyos o estaban autorizados
+    (declaraciones.drones_propios) y la presencia no está descartada. Lo vio la revisión del
+    12/12/2026 en EODI-2026-01062 (Lillehammer, un entrenamiento de la policía) y en
+    EODI-2026-01080 (Hel, un dron polaco de maniobras), que AB no veía: la frase afirma el dron y
+    la otra tenía restos del dron. La presencia revisada a mano no cuenta."""
+    return (
+        incidente.get("presencia_dron") != "descartada"
+        and incidente["id"] not in presencias_revisadas()
+        and any(
+            declaraciones.de_autoridad(f) and declaraciones.propios_de(f)
+            for f in incidente.get("fuentes", [])
+        )
+    )
+
+
 def estado_sin_frase_que_reconozca(incidente: Documento) -> bool:
     """AC: estado confirmado o atribuido sin ninguna frase de autoridad que reconozca el suceso."""
     estado = incidente["estado"]
@@ -818,6 +835,7 @@ _REGLAS: dict[str, Callable[[Documento], bool]] = {
     "AH": confirmada_por_estilo_indirecto,
     "AJ": titular_distinto_de_la_presencia,
     "AL": fuente_que_no_habla_del_suceso,
+    "AM": propios_sin_descartar,
 }  # fmt: skip
 
 
