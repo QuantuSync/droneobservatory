@@ -233,3 +233,12 @@ def test_el_motivo_de_un_error_de_red_dice_su_razon() -> None:
     assert motivo_de_red(ConnectionResetError(104, "Connection reset by peer"), 12) == (
         "error de red: ConnectionResetError ([Errno 104] Connection reset by peer)"
     )
+
+
+def test_lo_que_llego_en_vez_de_lo_esperado() -> None:
+    """El RSS de Defensie (11/12/2026) respondió 13 horas con otra cosa: el motivo dice qué."""
+    from recogida import descarga as d
+
+    pagina = b"<html><head><title>Just a   moment...</title></head><body>x</body></html>"
+    assert d.lo_que_llego(pagina) == f" ({len(pagina)} bytes, título «Just a moment...»)"
+    assert d.lo_que_llego(b"{}") == " (2 bytes)"
