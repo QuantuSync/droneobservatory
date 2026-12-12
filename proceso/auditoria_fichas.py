@@ -161,6 +161,7 @@ import re
 from collections import Counter
 from collections.abc import Callable, Iterable
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -1214,7 +1215,30 @@ def auditar(
         resultado["R"] = referencia.fallos(vistos)
     except (KeyError, TypeError, ValueError, OSError) as error:
         resultado["R"] = [f"sin comparar: {str(error)[:80]}"]
+    anotadas = fichas_anotadas()
+    for letra, ids in anotadas.items():
+        if letra in resultado and letra not in PROTEGIDAS:
+            resultado[letra] = [i for i in resultado[letra] if i.split(" ")[0] not in ids]
     return {c: sorted(ids) for c, ids in resultado.items()}
+
+
+ANOTADAS = Path(__file__).resolve().parent.parent / "configuracion" / "auditoria_anotada.json"
+# Las letras que protegen la publicación (exportacion/puerta.py): ninguna anotación las calla.
+PROTEGIDAS = frozenset({"P", "R", "V", "W", "X"})
+
+
+def fichas_anotadas(ruta: Path = ANOTADAS) -> dict[str, frozenset[str]]:
+    """Por letra, las fichas que una revisión comprobó contra sus fuentes y dio por buenas, con su
+    motivo (configuracion/auditoria_anotada.json). EODI-2026-00937 (L, 12/12/2026): la
+    «declaración» de la policía militar italiana de su unida era una línea del periodista."""
+    if not ruta.exists():
+        return {}
+    datos = json.loads(ruta.read_text(encoding="utf-8"))
+    return {
+        letra: frozenset(fichas)
+        for letra, fichas in (datos.get("letras") or {}).items()
+        if all((f.get("motivo") or {}).get("es") for f in fichas.values())
+    }
 
 
 def recuentos(resultado: dict[str, list[str]]) -> dict[str, int]:

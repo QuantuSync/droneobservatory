@@ -1,5 +1,5 @@
 {
- "descripcion": "Fuentes publicadas antes del 2 de diciembre de 2026 que la letra AL marcaba (su cita no nombra el sitio ni el país de su ficha) y que, comprobadas una a una contra su página o, si la página no se pudo leer, contra su titular, hablan del suceso (proceso/relevancia.py). Las que no hablan de él se quitaron (configuracion/incidentes_revisados.json, «quitar_fuentes»). Por ficha, los identificadores de sus fuentes.",
+ "descripcion": "Fuentes publicadas antes del 2 de diciembre de 2026 que la letra AL marcaba (su cita no nombra el sitio ni el país de su ficha) y que, comprobadas una a una contra su página o, si la página no se pudo leer, contra su titular, hablan del suceso (proceso/relevancia.py). Las que no hablan de él se quitaron (configuracion/incidentes_revisados.json, «quitar_fuentes»). Por ficha, los identificadores de sus fuentes. El 12 de diciembre de 2026 se añadieron dos: la de EODI-2026-00085 que siguió a EODI-2026-00089 al unirse (adevarul.ro, los F-16 enviados tras los drones) y el comunicado del Ministerio de Defensa rumano de EODI-2026-01067 con su enlace escrito de otra forma (mapn.ro, 19512).",
  "fichas": {
   "EODI-2025-00001": [
    "gdelt-187e9c8ba399964b",
@@ -466,6 +466,7 @@
    "gdelt-0ddfd862c34fbd4c"
   ],
   "EODI-2026-00089": [
+   "gdelt-0ddfd862c34fbd4c",
    "gdelt-513c16e5bf7f150e",
    "gdelt-fd087fab59f1e229"
   ],
@@ -740,6 +741,9 @@
   ],
   "EODI-2026-01008": [
    "gdelt-78ac9c05374cdfdd"
+  ],
+  "EODI-2026-01067": [
+   "gdelt-295874ad51867b67"
   ]
  }
 }
