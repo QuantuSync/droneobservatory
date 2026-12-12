@@ -1702,6 +1702,17 @@ def redecidir_con_traducciones(ctx: Contexto, huellas: set[str]) -> list[str]:
     la traducción llegó después de las reglas de esa pasada. Devuelve las fichas que cambian."""
     if not huellas:
         return []
+    afectadas = []
+    for incidente in _activos(ctx.almacen):
+        frases = {
+            huella_texto(str(f.get("frase_origen") or ""))
+            for f in incidente.get("fuentes", [])
+            if declaraciones.de_autoridad(f) and str(f.get("frase_origen") or "").strip()
+        }
+        if frases & huellas:
+            afectadas.append(incidente)
+    if not afectadas:
+        return []
     if not ctx.modelos:
         # La pasada de las traducciones pendientes no trae el vocabulario de modelos: sin él, una
         # ficha con modelo no validaría al guardarse.
@@ -1710,15 +1721,8 @@ def redecidir_con_traducciones(ctx: Contexto, huellas: set[str]) -> list[str]:
         vocabulario = modelos_base() | frozenset(ctx.almacen.vocabulario("modelo_dron"))
         ctx = dataclasses.replace(ctx, modelos=vocabulario)
     cambiadas = []
-    for incidente in _activos(ctx.almacen):
+    for incidente in afectadas:
         try:
-            frases = {
-                huella_texto(str(f.get("frase_origen") or ""))
-                for f in incidente.get("fuentes", [])
-                if declaraciones.de_autoridad(f) and str(f.get("frase_origen") or "").strip()
-            }
-            if not frases & huellas:
-                continue
             nuevo, motivos = con_titulo_y_presencia_decididos(incidente)
             if motivos:
                 nuevo = incidentes.aplicar_reglas(nuevo)
