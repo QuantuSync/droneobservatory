@@ -1118,7 +1118,20 @@ def conservar(nuevo: Documento, guardado: Documento, cambios: Iterable[Cambio]) 
                 *(copy.deepcopy(a) for a in guardado.get("afirmaciones", [])
                   if a.get("campo") == "modelo_dron" and a.get("fuente_id") in fuentes),
             ]  # fmt: skip
-    return _con_fuentes_citadas(resultado, guardado)
+    return _con_su_zona(_con_fuentes_citadas(resultado, guardado))
+
+
+def _con_su_zona(resultado: Documento) -> Documento:
+    """La zona sigue a lo que queda: se decidió con la versión nueva (proceso/decidir.aplicar) y,
+    con el lugar retenido, quedaba la de un lugar que no se guardó. Del 2 al 12 de diciembre de
+    2026 EODI-2026-00792 guardaba cada hora «Lituania» con la zona de Biržai (a 129 km de la
+    frontera), la clasificación horaria la deshacía y el control lo contaba como corregido."""
+    if "fusionado_en" in resultado or "retirado" in resultado or "zona" not in resultado:
+        return resultado
+    from proceso import zona
+
+    resultado["zona"] = zona.clasificar(resultado)
+    return resultado
 
 
 def _citadas(nodo: Any) -> set[str]:

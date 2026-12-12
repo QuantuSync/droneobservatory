@@ -1388,10 +1388,32 @@ def _contradicen(a: Documento, b: Documento) -> bool:
         and (int(na["max"]) < int(nb["min"]) or int(nb["max"]) < int(na["min"]))
     ):
         return True
+    if _objetivos_distintos(a, b):
+        return True
     niveles = {a["lugar"].get("nivel"), b["lugar"].get("nivel")}
     if niveles <= PRECISOS and con_punto(a) and con_punto(b):
         return _distancia_km(a, b) > DISTANCIA_MAX_KM
     return False
+
+
+# Categorías de objetivo que pueden ser el mismo sitio: un aeródromo militar sale como aeropuerto o
+# como base (Sigonella, Kleine Brogel). «otra» no dice qué sitio es.
+_CATEGORIAS_DEL_MISMO_SITIO = frozenset({"aeropuerto", "base_militar"})
+
+
+def _objetivos_distintos(a: Documento, b: Documento) -> bool:
+    """Las dos nombran un objetivo de categoría distinta y ningún nombre contiene al otro: el 2 de
+    diciembre de 2026 los dos rusos detenidos con un dron sobre los Inválidos (EODI-2026-01058,
+    «gubernamental») se unieron al dron del aeropuerto Charles de Gaulle del 19 de noviembre
+    (EODI-2026-00898) porque las dos fichas dicen «París». Comparar solo los nombres separaría
+    «Munich» de «Flughafen München»; de las 347 uniones con objetivo en las dos fichas (12/12),
+    esta regla solo separa esa."""
+    objetivos = [d.get("objetivo") or {} for d in (a, b)]
+    categorias = {str(o.get("categoria") or "otra") for o in objetivos}
+    if len(categorias) < 2 or "otra" in categorias or categorias <= _CATEGORIAS_DEL_MISMO_SITIO:
+        return False
+    uno, otro = (_plano(str(o.get("nombre") or "")) for o in objetivos)
+    return bool(uno and otro) and uno not in otro and otro not in uno
 
 
 def relato_de(ficha: Documento, otras: Iterable[Documento]) -> list[tuple[Documento, Veredicto]]:

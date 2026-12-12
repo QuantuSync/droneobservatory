@@ -20,6 +20,7 @@ extractor horario durmió 300 s de su tope de 420 s cada hora, sin dejar rastro 
 modelo.
 """
 
+import re
 import time
 import urllib.error
 import urllib.request
@@ -105,6 +106,21 @@ def transporte_con_tope_total(url: str, cabeceras: dict[str, str], limite_s: flo
             return respuesta.status, dict(respuesta.headers), b"".join(trozos)
     except urllib.error.HTTPError as error:
         return error.code, dict(error.headers or {}), b""
+
+
+MAX_LO_QUE_LLEGO = 80
+_TITULO = re.compile(rb"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+
+
+def lo_que_llego(cuerpo: bytes) -> str:
+    """Lo que devolvió la página que no era lo esperado, para el registro: su título y su tamaño
+    («Just a moment...», una página de mantenimiento). El 11/12/2026 el RSS de Defensie
+    (mil.be) respondió 13 horas con «contenido inesperado con código 200» y no se pudo saber
+    qué era."""
+    titulo = _TITULO.search(cuerpo[:65536])
+    texto = titulo.group(1).decode("utf-8", "replace") if titulo else ""
+    texto = " ".join(texto.split())[:MAX_LO_QUE_LLEGO]
+    return f" ({len(cuerpo)} bytes" + (f", título «{texto}»" if texto else "") + ")"
 
 
 def motivo_de_red(error: BaseException, limite_s: float) -> str:
@@ -270,7 +286,7 @@ class Descargador:
                     if valido(cuerpo):
                         return cuerpo
                     self.recuentos["bloqueos"] += 1
-                    motivo = "contenido inesperado con código 200"
+                    motivo = "contenido inesperado con código 200" + lo_que_llego(cuerpo)
                     transitoria = False
                 elif codigo in CODIGOS_REINTENTABLES:
                     motivo = f"código {codigo}"

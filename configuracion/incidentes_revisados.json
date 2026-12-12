@@ -8996,6 +8996,16 @@
         "es": "Dos drones distintos junto a Sulina: el que entró hasta 20 km al este de Sulina la tarde del lunes 9 de noviembre de 2026 («în această seară», Ministerio de Defensa) y el dron que entró al sureste de Sulina a las 01:34 del jueves 15 de octubre de 2026. Revisado el 2 de diciembre de 2026.",
         "en": "Two different drones near Sulina: the one that entered up to 20 km east of Sulina on the evening of Monday 9 November 2026 («în această seară», Ministry of Defence) and the drone that entered south-east of Sulina at 01:34 on Thursday 15 October 2026. Reviewed on 2 December 2026."
       }
+    },
+    {
+      "revisado_el": "2026-12-12",
+      "incidentes": ["EODI-2026-00898", "EODI-2026-01058"],
+      "separado_de": "EODI-2026-00898",
+      "origen": "revisado",
+      "motivo": {
+        "es": "Dos sucesos distintos en París: el posible dron que detuvo un momento las llegadas al aeropuerto Charles de Gaulle la tarde del jueves 19 de noviembre de 2026 («Paris Charles de Gaulle briefly held incoming flights Thursday evening after a suspected drone sighting», investmentwatchblog.com) y los dos rusos detenidos y expulsados tras volar un dron sobre los Inválidos, contado el 2 de diciembre («Deux Russes ont été interpellés et expulsés après avoir fait voler un drone au-dessus des Invalides à Paris», nicematin.com). El filtro de entrada los unió porque las dos fichas dicen «París», y la declaración de la Prefectura de Policía sobre los Inválidos confirmaba el dron de Charles de Gaulle. Revisión del 12 de diciembre de 2026.",
+        "en": "Two different events in Paris: the suspected drone that briefly held arrivals at Charles de Gaulle airport on the evening of Thursday 19 November 2026 («Paris Charles de Gaulle briefly held incoming flights Thursday evening after a suspected drone sighting», investmentwatchblog.com) and the two Russians arrested and expelled after flying a drone over Les Invalides, reported on 2 December («Deux Russes ont été interpellés et expulsés après avoir fait voler un drone au-dessus des Invalides à Paris», nicematin.com). The entry filter merged them because both records say «Paris», and the Paris Police Prefecture statement about Les Invalides confirmed the Charles de Gaulle drone. Review of 12 December 2026."
+      }
     }
   ],
   "reponer": [

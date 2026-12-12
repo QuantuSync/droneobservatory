@@ -1347,3 +1347,24 @@ def test_la_relectura_de_00622_si_el_cerrojo_falla_no_pasa(
     almacen = _relectura_00622()
     assert almacen.incidente("EODI-2026-00622") == RELECTURA_00622["guardado"]
     assert len(almacen.controles(protegido.PREFIJO_FALLO)) == 1
+
+
+def test_el_lugar_retenido_se_queda_con_su_zona() -> None:
+    """EODI-2026-00792 (2-12/12/2026): el control proponía Biržai cada hora, el cerrojo dejaba
+    «Lituania» con la zona de Biržai (129 km de la frontera) y la clasificación horaria la
+    deshacía: tres versiones por hora y un «corregido» que no corregía nada."""
+    from proceso import zona
+
+    guardado = ficha()
+    guardado["lugar"] = {"pais": "LT", "nivel": "pais"}
+    guardado["tipo"] = "incursion"
+    guardado["zona"] = zona.clasificar(guardado)
+    nuevo = copy.deepcopy(guardado)
+    nuevo["lugar"] = {"pais": "LT", "nivel": "localidad", "localidad": "Birzai",
+                      "punto": {"lat": 56.2, "lon": 24.75}}  # fmt: skip
+    nuevo["zona"] = zona.clasificar(nuevo)
+    assert nuevo["zona"] != guardado["zona"]
+    cambio = protegido.Cambio("lugar", protegido.MANUAL, guardado["lugar"], nuevo["lugar"])
+    resultado = protegido.conservar(nuevo, guardado, [cambio])
+    assert resultado["lugar"] == guardado["lugar"]
+    assert resultado["zona"] == guardado["zona"]

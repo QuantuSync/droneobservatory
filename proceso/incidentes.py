@@ -79,6 +79,18 @@ def huella(urls: list[str]) -> str:
     return hashlib.sha256("\n".join(sorted(urls)).encode("utf-8")).hexdigest()
 
 
+def con_credibilidad_de_noticias(fuentes: list[Documento]) -> None:
+    """La credibilidad de las noticias (fiabilidad C) según cuántas fuentes tiene la ficha. Las
+    demás (un documento oficial, una autoridad) guardan la suya: al unir y deshacer uniones se
+    ponía a todas, y del 2 al 12 de diciembre de 2026 el documento oficial de EODI-2026-00821
+    pasaba cada hora de 1 a 3 al reaplicar la unión de EODI-2026-01052 y de 3 a 1 con las fuentes
+    de detalle (dos versiones por hora)."""
+    nivel = credibilidad_noticias(len(fuentes))
+    for fuente in fuentes:
+        if fuente.get("fiabilidad") == FIABILIDAD_NOTICIAS:
+            fuente["credibilidad"] = nivel
+
+
 def credibilidad_noticias(n: int) -> int:
     """Varias noticias de fiabilidad C sin contradicción: 3 por la regla."""
     declaraciones = [
@@ -566,9 +578,7 @@ def absorber(
         resultado["fuentes"] + copy.deepcopy(aportadas),
         key=lambda f: (f["fecha"]["valor"], f["id"]),
     )
-    nivel = credibilidad_noticias(len(resultado["fuentes"]))
-    for fuente in resultado["fuentes"]:
-        fuente["credibilidad"] = nivel
+    con_credibilidad_de_noticias(resultado["fuentes"])
     aportadas_ids = {f["id"] for f in aportadas}
     # Las afirmaciones del absorbido de todas las fuentes que quedan en el destino, no solo
     # de las nuevas: un valor que el destino hereda (sus medidas, su fin) tiene que llevar la
@@ -957,9 +967,7 @@ def revertir(almacen: Almacen, absorbido_id: str, ahora: datetime, modelos: froz
             "%s: al deshacer la unión de %s vuelve a su valor de antes: %s",
             destino["id"], absorbido_id, ", ".join(devueltos),
         )  # fmt: skip
-    nivel = credibilidad_noticias(len(destino["fuentes"]))
-    for fuente in destino["fuentes"]:
-        fuente["credibilidad"] = nivel
+    con_credibilidad_de_noticias(destino["fuentes"])
     destino["control"]["huella_fuentes"] = huella([f["enlace"] for f in destino["fuentes"]])
     destino["control"]["ultima_actualizacion"] = _instante(ahora, "minuto")
     absorbido.pop("fusionado_en")
