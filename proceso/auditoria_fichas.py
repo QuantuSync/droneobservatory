@@ -76,7 +76,9 @@ el resumen diario y, si alguno sube respecto al día anterior, el aviso de silen
   cierre de la investigación de la policía de Jutlandia del Norte (25 de junio de 2026), y cinco
   descartadas por la extracción con la declaración de la autoridad solo dentro de una noticia
   (Vilna, Geilenkirchen, Múnich, Sofía). Se completa con su rectificación oficial
-  (configuracion/rectificaciones_oficiales.json, docs/rectificaciones.md).
+  (configuracion/rectificaciones_oficiales.json, docs/rectificaciones.md). No marca la descartada
+  porque la autoridad dice que los drones eran suyos o estaban autorizados (decidir.DRONES_PROPIOS,
+  desde el 12 de diciembre de 2026): su declaración, con su fecha y su nombre, es el cierre.
 - **Q, ninguna fuente legible**: todas las fuentes de la ficha tienen el original caído y ninguna
   copia archivada (tabla copias_archivadas, recogida/archivo_web.py): nadie puede leer ya lo que
   la sostiene. EODI-2025-00278 (Taraclia, febrero de 2025): su única fuente, news.yam.md, daba
@@ -536,6 +538,8 @@ def _p(incidente: Documento) -> bool:
     if valor not in rectificaciones.RECTIFICADOS:
         return False
     pasos = rectificaciones.pasos_de_valor(incidente)
+    if not pasos and _cerrada_por_sus_drones(incidente):
+        return False
     ultimo = pasos[-1] if pasos else {}
     quien = ultimo.get("quien") or {}
     return not (
@@ -543,6 +547,28 @@ def _p(incidente: Documento) -> bool:
         and (ultimo.get("fecha") or {}).get("valor")
         and quien.get("es")
         and quien.get("en")
+    )
+
+
+def _cerrada_por_sus_drones(incidente: Documento) -> bool:
+    """La descartada porque la autoridad dice que los drones eran suyos o estaban autorizados
+    (decidir.DRONES_PROPIOS): su declaración ya dice quién la rebaja y cuándo (la fuente, con su
+    fecha y el nombre de la autoridad). Sin esto, la puerta publicaba la versión anterior,
+    confirmada, de EODI-2026-01062 (Lillehammer) y de otras cinco (ensayo del 12/12/2026)."""
+    if incidente.get("presencia_dron") != rectificaciones.DESCARTADA:
+        return False
+    decision = decidir.decidir_presencia(incidente)
+    if decision.regla != decidir.DRONES_PROPIOS:
+        return False
+    vacia: Documento = {}
+    fuente = next(
+        (f for f in incidente.get("fuentes", []) if f.get("id") == decision.fuente_id), vacia
+    )
+    medio = str(fuente.get("medio") or "")
+    return bool(
+        (fuente.get("fecha") or {}).get("valor")
+        and autoridades.de_la_fuente(medio, "es").strip()
+        and autoridades.de_la_fuente(medio, "en").strip()
     )
 
 

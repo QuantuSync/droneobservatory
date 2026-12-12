@@ -152,6 +152,10 @@ def test_lillehammer_la_presencia_queda_descartada(traducciones_reales: None) ->
     nuevo, motivos = control_fichas.con_titulo_y_presencia_decididos(documento)
     assert nuevo["presencia_dron"] == "descartada"
     assert decidir.DRONES_PROPIOS in motivos[0]
+    # La puerta la publica: la declaración de la policía dice quién la rebaja y cuándo (P).
+    assert not auditoria_fichas.presencia_rebajada_sin_cierre(nuevo)
+    sin_declaracion = {**nuevo, "fuentes": nuevo["fuentes"][:1]}
+    assert auditoria_fichas.presencia_rebajada_sin_cierre(sin_declaracion)
     # Eran drones (los de la policía): su número no se pierde, a diferencia de un «no era un dron».
     documento["drones"] = {"numero": {"min": 2, "max": 2}}
     documento["presencia_dron"] = "descartada"

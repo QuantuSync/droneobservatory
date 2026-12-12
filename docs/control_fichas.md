@@ -364,7 +364,8 @@ hora UTC de la ficha es la hora local que escribe una de sus fuentes y ninguna e
 toca en la zona del suceso; desde el 27/10/2026 también con el desfase del otro horario del año y
 con 10 minutos de margen); P, presencia rebajada sin cierre (desde el 27/10/2026: «no acreditada»
 o «descartada» sin un paso del historial que diga qué autoridad la rebajó y cuándo; se completa con
-su rectificación oficial, docs/rectificaciones.md); Y, autoridad o dato de otro país sin frase
+su rectificación oficial, docs/rectificaciones.md; desde el 12/12/2026 no marca la descartada porque
+la autoridad dice que los drones eran suyos o estaban autorizados: su declaración es el cierre); Y, autoridad o dato de otro país sin frase
 (desde el 2/11/2026: una autoridad de un país distinto al de la ficha sin frase que lo nombre, o un
 dato de la última verificación cuya frase habla de otro país: docs/nombres_lugar.md); AB, presencia
 confirmada sin frase que afirme el dron (desde el 22/11/2026: ninguna fuente de autoridad afirma el
