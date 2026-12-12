@@ -136,3 +136,31 @@ def test_sin_commit_valido_parte_de_donde_la_rama_sale_de_main(
     assert herramienta.principal(["--carpeta", str(carpeta), "--base", "0" * 40]) == 0
     assert herramienta.principal(["--carpeta", str(carpeta), "--base", "c" * 40]) == 0
     assert usados == ["b" * 40, "c" * 40]
+
+
+def test_el_motivo_revisado_de_unos_distintos_llega_a_la_nota_publicada(tmp_path: Path) -> None:
+    """EODI-2026-00263/00509 (12/12/2026): el motivo corregido de «distintos» («distrito de
+    Anenii Noi» en vez de «raionul») no llegaba a la nota que la comprobación validaba."""
+    herramienta = _herramienta()
+    carpeta = tmp_path / "pub"
+    _publicados(carpeta)
+    mapa = json.loads((carpeta / "incidentes.geojson").read_text(encoding="utf-8"))
+    vieja = {"es": "en el raionul Anenii Noi", "en": "in Anenii Noi district"}
+    a, b = (f["properties"] for f in mapa["features"])
+    a["relacionados"] = [{"id": b["id"], "separado_de": a["id"], "nota": vieja}]
+    b["relacionados"] = [{"id": a["id"], "separado_de": a["id"], "nota": vieja}]
+    (carpeta / "incidentes.geojson").write_text(json.dumps(mapa), encoding="utf-8")
+    nueva = {"es": "en el distrito de Anenii Noi", "en": "in Anenii Noi district"}
+    revisiones = {"distintos": [{
+        "incidentes": [a["id"], b["id"]], "separado_de": a["id"], "motivo": nueva,
+    }]}  # fmt: skip
+    hecho = herramienta.aplicar(carpeta, revisiones, "2026-12-12T10:00:00Z")
+    assert len(hecho) == 2
+    mapa = json.loads((carpeta / "incidentes.geojson").read_text(encoding="utf-8"))
+    for ficha in mapa["features"]:
+        assert ficha["properties"]["relacionados"][0]["nota"] == nueva
+    # Otra pareja no se toca.
+    assert herramienta.aplicar(carpeta, {"distintos": [{
+        "incidentes": ["EODI-2026-00001", "EODI-2026-00002"], "separado_de": "EODI-2026-00001",
+        "motivo": {"es": "otro", "en": "other"},
+    }]}, "2026-12-12T10:00:00Z") == []  # fmt: skip
