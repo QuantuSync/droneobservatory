@@ -194,6 +194,15 @@ jobs:
       IMAGEN: mcr.microsoft.com/playwright:v1.63.0-noble
     strategy:
       fail-fast: false
+      # Como mucho 4 trabajos a la vez contra la web. Del 8 de noviembre al 10 de diciembre de 2026,
+      # 12 incidencias «Los recorridos fallan en producción» fueron conexiones cortadas por Vercel
+      # (ECONNRESET, «Connection reset by peer» en el TLS, ERR_FAILED en europa-z14.pmtiles), todas
+      # en pasadas de 11 trabajos a la vez y ninguna en las de 2: lo que las provoca es el pico de
+      # peticiones simultáneas desde los ejecutores, no cuántas pasadas hay al día (la web no tiene
+      # reglas propias en el cortafuegos; corta la protección por defecto). Con 4 a la vez la pasada
+      # tarda más (unos 45 minutos) y el pico baja a menos de la mitad; los datos se sirven de la
+      # memoria dentro de cada trabajo y lo cortado se repite (e2e/teselas.ts).
+      max-parallel: 4
       # La calcula «destino»: los recorridos de una persona (e2e/*recorridos.spec.ts), cada uno en
       # su dispositivo (android, iphone, tableta, escritorio-chromium, escritorio-webkit), y el resto
       # de las comprobaciones en trozos para que ninguno pase de media hora (escritorio y movil,

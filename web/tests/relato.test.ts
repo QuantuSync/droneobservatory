@@ -87,6 +87,18 @@ describe("el párrafo de la ficha", () => {
     expect(texto("2026-00108", "en")).toContain("closed the investigation on 23 October 2026");
   });
 
+  it("Suceso confirmado con el dron sin confirmar: el título no dice «confirmado» a secas (EODI-2026-00002, Pafos)", () => {
+    const posible = { ...ficha("2026-00108"), presencia_dron: "no_confirmada" as const };
+    expect(estadoCorto(posible, "es", HOY)).toBe("suceso confirmado por una autoridad a 27/10/2026");
+    expect(estadoCorto(posible, "en", HOY)).toBe("event confirmed by an authority as of 27/10/2026");
+    expect(estadoActual(posible, "es", HOY)).toContain(
+      "consta como suceso confirmado por una autoridad (sin confirmar que fuera un dron)",
+    );
+    expect(estadoActual(posible, "en", HOY)).toContain(
+      "recorded as event confirmed by an authority (not confirmed to be a drone)",
+    );
+  });
+
   it("Solca: la noche de la jornada del ataque, sin repetir el país, y la cita del ministerio", () => {
     const es = texto("2026-00184", "es");
     expect(es).toMatch(/^La noche del 23 al 24 de septiembre de 2026, se notificó la entrada de un dron en el espacio aéreo de Rumanía, en Solca\./u);

@@ -209,6 +209,14 @@ class Registro:
             ).rowcount
         return bool(cambiadas)
 
+    def ultimo_envio(self) -> datetime | None:
+        """El momento del último mensaje que salió o pudo salir (enviado, dudoso o fallido tras
+        intentarlo), de esta pasada o de una anterior."""
+        fila = self._conexion.execute("SELECT MAX(momento) FROM correcciones").fetchone()
+        if fila is None or fila[0] is None:
+            return None
+        return datetime.strptime(str(fila[0]), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+
     def filas(self) -> list[tuple[Any, ...]]:
         return list(
             self._conexion.execute(
@@ -249,7 +257,15 @@ def pasar(
         raise CorreccionInvalida("una ficha y un tema aparecen dos veces en la lista")
     resultado = Resultado()
     general = config["general"]["tema"]
-    ultimo: float | None = None
+    # La pausa vale entre dos mensajes cualesquiera, también entre los de dos órdenes seguidas:
+    # el 12 de diciembre de 2026 la prueba («--solo 1») y la tanda salieron con 11 s entre una y
+    # otra, porque cada orden empezaba a contar de cero. Cuenta desde el último anotado en la base.
+    anterior = registro_bd.ultimo_envio()
+    ultimo: float | None = (
+        None
+        if anterior is None
+        else time.monotonic() - max(0.0, (reloj() - anterior).total_seconds())
+    )
     for correccion in lista:
         if not servida(correccion.ficha):
             registro.error("%s: la web no sirve la ficha (200): no sale", correccion.ficha)

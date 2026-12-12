@@ -42,11 +42,16 @@ import { expect, test as base } from "@playwright/test";
 import type { Browser, BrowserContext, Request, Route } from "@playwright/test";
 
 import {
+  ESPERAS_REINTENTO_MS,
   OBJETIVO_FIJOS_BYTES,
   TOPE_FIJOS_BYTES,
+  VIGENCIA_DATOS_MS,
   cabecerasAGuardar,
+  cabecerasDeDato,
   claveDePublico,
   codigoGuardable,
+  datoDe,
+  esCorte,
   fijoDe,
   sobrantes,
   trozoDe,
@@ -75,6 +80,27 @@ const instalados = new WeakSet<BrowserContext>();
 const contados = new WeakSet<BrowserContext>();
 const deLaCache = new WeakSet<Request>();
 const deLosFijos = new WeakSet<Request>();
+const deLaMemoria = new WeakSet<Request>();
+// Los datos de la web guardados en memoria en este trabajo (e2e/teselas.ts, «Los datos de la web»).
+const datos = new Map<string, { hasta: number; estado: number; cabeceras: Record<string, string>; cuerpo: Buffer }>();
+const cuentaDatos = { red: 0, memoria: 0, reintentos: 0 };
+
+/**
+ * route.fetch() con nuevos intentos si la conexión se corta (e2e/teselas.ts, «Conexiones
+ * cortadas»): tras ESPERAS_REINTENTO_MS se da por perdida y el error sale como antes.
+ */
+async function traer(ruta: Route): ReturnType<Route["fetch"]> {
+  for (let intento = 0; ; intento += 1) {
+    try {
+      return await ruta.fetch();
+    } catch (error) {
+      const espera = ESPERAS_REINTENTO_MS[intento];
+      if (espera === undefined || !esCorte(error)) throw error;
+      cuentaDatos.reintentos += 1;
+      await new Promise((listo) => setTimeout(listo, espera));
+    }
+  }
+}
 
 // Cuántas peticiones llegan a la web que se recorre, por quién las hace (la página o el service
 // worker de la app), por cómo se sirven y por tipo de ruta: se escribe una línea «peticiones:» por
@@ -116,6 +142,7 @@ function contar(contexto: BrowserContext): void {
     const pedido = respuesta.request();
     if (deLaCache.has(pedido)) anotar(pedido, "cache-teselas");
     else if (deLosFijos.has(pedido)) anotar(pedido, "cache-fijos");
+    else if (deLaMemoria.has(pedido)) anotar(pedido, "cache-datos");
     else if (respuesta.fromServiceWorker()) anotar(pedido, "cache-sw");
     else anotar(pedido, "red");
   });
@@ -195,7 +222,7 @@ async function servir(ruta: Route): Promise<void> {
     return;
   }
   try {
-    const respuesta = await ruta.fetch();
+    const respuesta = await traer(ruta);
     cuenta.red += 1;
     if (respuesta.status() === trozo.estado) {
       guardar(trozo.clave, await respuesta.body(), cabecerasAGuardar(respuesta.headers()));
@@ -253,7 +280,7 @@ async function servirFijo(ruta: Route, fijo: Fijo): Promise<void> {
     return;
   }
   try {
-    const respuesta = await ruta.fetch();
+    const respuesta = await traer(ruta);
     cuentaFijos.red += 1;
     const cuerpo = await respuesta.body();
     if (guardable(fijo, respuesta.status(), respuesta.headers(), cuerpo)) {
@@ -267,10 +294,44 @@ async function servirFijo(ruta: Route, fijo: Fijo): Promise<void> {
   }
 }
 
-/** Los trozos del mapa de fondo y los ficheros fijos, cada uno con su caché. */
+/** Un dato de la web: de la memoria si se pidió hace menos de VIGENCIA_DATOS_MS, si no de la web. */
+async function servirDato(ruta: Route, clave: string): Promise<void> {
+  const pedido = ruta.request();
+  if (fijosReales || pedido.method() !== "GET" || (await pedido.headerValue("range")) !== null) {
+    await ruta.fallback();
+    return;
+  }
+  const guardado = datos.get(clave);
+  if (guardado !== undefined && guardado.hasta > Date.now()) {
+    cuentaDatos.memoria += 1;
+    deLaMemoria.add(pedido);
+    await ruta.fulfill({ status: guardado.estado, headers: guardado.cabeceras, body: guardado.cuerpo });
+    return;
+  }
+  try {
+    const respuesta = await traer(ruta);
+    cuentaDatos.red += 1;
+    if (respuesta.status() === 200) {
+      const cuerpo = await respuesta.body();
+      datos.set(clave, { hasta: Date.now() + VIGENCIA_DATOS_MS, estado: 200, cabeceras: cabecerasDeDato(respuesta.headers()), cuerpo });
+    }
+    await ruta.fulfill({ response: respuesta });
+  } catch {
+    // La prueba ya ha terminado (o la red ha fallado tras los reintentos).
+    await ruta.abort().catch(() => undefined);
+  }
+}
+
+/** Los trozos del mapa de fondo, los ficheros fijos y los datos, cada uno con su caché. */
 async function enrutar(ruta: Route): Promise<void> {
-  const fijo = fijoDe(ruta.request().url(), SITIO);
-  if (fijo !== null) await servirFijo(ruta, fijo);
+  const url = ruta.request().url();
+  const fijo = fijoDe(url, SITIO);
+  if (fijo !== null) {
+    await servirFijo(ruta, fijo);
+    return;
+  }
+  const dato = datoDe(url, SITIO);
+  if (dato !== null) await servirDato(ruta, dato);
   else await servir(ruta);
 }
 
@@ -299,7 +360,10 @@ async function instalar(contexto: BrowserContext): Promise<void> {
   contar(contexto);
   if (sinRuta || instalados.has(contexto)) return;
   instalados.add(contexto);
-  await contexto.route((url) => trozoDe(url.href, "bytes=0-0") !== null || fijoDe(url.href, SITIO) !== null, enrutar);
+  await contexto.route(
+    (url) => trozoDe(url.href, "bytes=0-0") !== null || fijoDe(url.href, SITIO) !== null || datoDe(url.href, SITIO) !== null,
+    enrutar,
+  );
 }
 
 export const test = base.extend<{ teselasReales: boolean; anuncios: boolean; _teselas: undefined }, { _cacheTeselas: undefined }>({
@@ -326,6 +390,7 @@ export const test = base.extend<{ teselasReales: boolean; anuncios: boolean; _te
       console.log(
         `fijos: ${cuentaFijos.red} de la red (${cuentaFijos.guardados} guardados), ${cuentaFijos.cache} de la caché (${CARPETA_FIJOS})`,
       );
+      console.log(`datos: ${cuentaDatos.red} de la red, ${cuentaDatos.memoria} de la memoria; ${cuentaDatos.reintentos} reintentos tras un corte`);
       console.log(resumenPeticiones());
     },
     { scope: "worker", auto: true },

@@ -16,9 +16,14 @@ import {
   PUBLICOS_SUELTOS,
   TOPE_BYTES,
   TOPE_FIJOS_BYTES,
+  ESPERAS_REINTENTO_MS,
+  VIGENCIA_DATOS_MS,
   cabecerasAGuardar,
+  cabecerasDeDato,
   claveDePublico,
   codigoGuardable,
+  datoDe,
+  esCorte,
   fijoDe,
   sobrantes,
   trozoDe,
@@ -28,6 +33,43 @@ import { dispositivoDe } from "../src/avisos.ts";
 
 const E2E = join(import.meta.dirname, "..", "e2e");
 const MB = 1024 * 1024;
+
+describe("datos de la web en memoria y conexiones cortadas", () => {
+  it("los datos y el almacén salvo el mapa de fondo, solo del sitio que se recorre", () => {
+    const sitio = "droneobservatory.eu";
+    expect(datoDe("https://droneobservatory.eu/datos/incidentes.json", sitio)).toBe("/datos/incidentes.json");
+    expect(datoDe("https://droneobservatory.eu/almacen/directo.json?v=3", sitio)).toBe("/almacen/directo.json?v=3");
+    expect(datoDe("https://droneobservatory.eu/almacen/europa-z14.pmtiles?o=0&l=127", sitio)).toBeNull();
+    expect(datoDe("https://droneobservatory.eu/EODI-2026-00001", sitio)).toBeNull();
+    expect(datoDe("https://droneobservatory.eu/assets/index-abcd1234.js", sitio)).toBeNull();
+    expect(datoDe("https://otro.example/datos/incidentes.json", sitio)).toBeNull();
+    expect(VIGENCIA_DATOS_MS).toBeLessThanOrEqual(5 * 60_000);
+  });
+
+  it("no repite las cabeceras de transporte", () => {
+    expect(cabecerasDeDato({ "Content-Encoding": "br", "content-length": "9", "content-type": "application/json", etag: "x" })).toEqual({
+      "content-type": "application/json",
+      etag: "x",
+    });
+  });
+
+  it("repite las conexiones cortadas por Vercel y no lo que cierra la propia prueba", () => {
+    for (const corte of [
+      "apiRequestContext.fetch: read ECONNRESET",
+      "route.fetch: Peer failed to perform TLS handshake: Error sending data: Connection reset by peer",
+      "net::ERR_CONNECTION_RESET",
+      "socket hang up",
+    ]) {
+      expect(esCorte(new Error(corte)), corte).toBe(true);
+    }
+    for (const otro of ["route.fetch: Target page, context or browser has been closed", "Request context disposed.", "HTTP 404"]) {
+      expect(esCorte(new Error(otro)), otro).toBe(false);
+    }
+    // Tres intentos más, y menos de lo que tarda en agotarse una prueba.
+    expect(ESPERAS_REINTENTO_MS.length).toBe(3);
+    expect(ESPERAS_REINTENTO_MS.reduce((a, b) => a + b, 0)).toBeLessThan(15_000);
+  });
+});
 
 describe("trozo del mapa de fondo", () => {
   it("por la web: la clave son o y l, y se responde con 200", () => {

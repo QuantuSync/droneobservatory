@@ -209,6 +209,43 @@ def _con_navegador(
     conexion.close()
 
 
+def _segundos(dia: date, h: int, m: int, s: int) -> str:
+    return _sql(datetime(dia.year, dia.month, dia.day, h, m, s, tzinfo=UTC))
+
+
+def test_las_rafagas_de_paginas_se_apartan_y_quien_lee_sigue_contando(tmp_path: Path) -> None:
+    """11 de diciembre de 2026, 16:11 UTC: un navegador desde EE. UU. (Windows, Chrome 155,
+    2560 px) abrió 70 fichas en un minuto en tres sesiones (32, 28 y 10), con 0 a 1 s entre una y
+    otra. Contaban como personas porque cada sesión tenía varias páginas. La persona de España
+    (Windows, Chrome 156, 1280 px) que el 9/12 leyó 91 páginas con pausas de un minuto sigue
+    contando, y también quien abre unas cuantas seguidas (14 en un minuto con 4 s, el 28/11)."""
+    rafagas = [
+        (_segundos(DIA, 14, 11, 9 + n // 2), f"r{sesion}", 2560, "US", "Windows", "10", 155,
+         f"/en/EODI-2026-{sesion}{n:04d}", True, "")
+        for sesion, paginas in ((1, 32), (2, 28), (3, 10))
+        for n in range(paginas)
+    ]  # fmt: skip
+    lectora = [
+        (_segundos(DIA, 7 + n // 60, n % 60, 30), "lectora", 1280, "ES", "Windows", "10", 156,
+         f"/EODI-2025-{n:05d}", n == 0, "")
+        for n in range(91)
+    ]  # fmt: skip
+    deprisa = [
+        (_segundos(DIA, 9, 52, 4 * n), "deprisa", 390, "ES", "Windows", "10", 158,
+         f"/EODI-2026-{n:05d}", True, "")
+        for n in range(14)
+    ]  # fmt: skip
+    base = base_goatcounter(tmp_path / "goatcounter.sqlite3", [])
+    _con_navegador(base, rafagas + lectora + deprisa)
+    conexion = visitas.abrir_goatcounter(base)
+    v = visitas.visitas_del_dia(conexion, DIA)
+    assert (v.visitas, v.visitantes) == (91 + 14, 2)
+    assert v.automaticas == 3
+    assert v.huellas == [(f"Chrome, {visitas.RAFAGA}", 3)]
+    assert dict(v.paises) == {"España": 2}
+    conexion.close()
+
+
 def test_el_robot_de_ancho_cambiante_se_aparta_sin_mirar_el_pais(tmp_path: Path) -> None:
     """24 de noviembre de 2026, desde las 16:00 UTC: un robot visita una ficha distinta cada pocos
     minutos con Chrome 148, 149 o 150 en macOS 10.15 o Windows 10 y un ancho de pantalla distinto

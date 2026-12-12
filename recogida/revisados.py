@@ -1094,7 +1094,8 @@ def presencia_revisada(id_: str) -> bool:
 # Un incidente que juntó sucesos distintos (EODI-2026-00072: el cierre del aeropuerto de Vilna
 # del 13 de septiembre de 2026 y el derribo de la noche del 14 al 15) se separa una sola vez:
 # - cada fuente va a la parte del suceso del que habla (revisado a mano, `separar`);
-# - el identificador se queda con el suceso más temprano: pierde las fuentes de los demás y lo
+# - el identificador se queda con el suceso más temprano, o con la parte que diga la revisión
+#   (`conserva_parte`, desde el 12 de diciembre de 2026): pierde las fuentes de los demás y lo
 #   que solo ellas sostenían, y su candidato, sin esos artículos, se vuelve a extraer;
 # - cada otro suceso abre un candidato propio («separado_de») con sus artículos y recibe un
 #   identificador por el camino normal de altas (su ficha la hace el extractor); lo que no es un
@@ -1132,8 +1133,19 @@ def _clave_parte(parte: Documento) -> tuple[bool, str]:
 
 
 def conservada(revision: Documento) -> int:
-    """La parte que se queda con el identificador: el suceso más temprano."""
+    """La parte que se queda con el identificador: la que dice la revisión (`conserva_parte`, su
+    número desde 0) o, si no lo dice, el suceso más temprano.
+
+    El más temprano no siempre es el de la ficha: EODI-2026-01002 se publicó el 25 de noviembre
+    de 2026 con el dron ruso de la noche del 23 al 24 en Polonia (su día, su titular y su aviso);
+    al separarla el 27, la parte más temprana era una nota del 20 vuelta a publicar
+    (odnako.org), que es el suceso de EODI-2026-00903, y la dirección de 01002 pasó a llevar a
+    00903 en vez de a 00984. Una separación nueva cuya parte más temprana es el suceso de otra
+    ficha (`coincide_con`) dice con qué parte se queda la dirección
+    (tests/test_separar_conserva.py)."""
     partes = revision["partes"]
+    if revision.get("conserva_parte") is not None:
+        return int(revision["conserva_parte"])
     return min(range(len(partes)), key=lambda n: _clave_parte(partes[n]))
 
 
@@ -1647,10 +1659,65 @@ def _incidentes_de(almacen: Almacen, entrada: Documento) -> list[str]:
 def _ids_de_parte(
     almacen: Almacen, revision: Documento, entrada: Documento, conservada_: bool
 ) -> list[str]:
+    """Los registros de una parte. El identificador separado es solo de la parte que lo conserva:
+    el candidato de otra parte puede ser aún el suyo (EODI-2026-01002: la parte del 20 de
+    noviembre se quedó con el candidato de la ficha)."""
     ids = _incidentes_de(almacen, entrada)
     if conservada_ and revision["incidente"] not in ids:
         ids.insert(0, revision["incidente"])
+    if not conservada_:
+        ids = [i for i in ids if i != revision["incidente"]]
     return ids
+
+
+def _destinos_de_otras_partes(almacen: Almacen, revision: Documento, parte: Documento) -> set[str]:
+    """Las fichas vivas de las otras partes que son el suceso de una ficha (`coincide_con`)."""
+    destinos = set()
+    for otra in revision["partes"]:
+        if otra is parte or not otra.get("coincide_con"):
+            continue
+        viva = _vivo(almacen, str(otra["coincide_con"]))
+        if viva is not None:
+            destinos.add(str(viva["id"]))
+    return destinos
+
+
+def trasladar_identificador(
+    almacen: Almacen, revision: Documento, ahora: datetime, modelos: frozenset[str]
+) -> bool:
+    """La ficha separada que quedó fundida en la ficha de otra parte (con la regla de antes, la
+    del suceso más temprano) pasa a la ficha de la parte que conserva su identificador
+    (`conserva_parte`): su dirección redirige al suceso con que se publicó. La ficha en que
+    estaba se queda como está (las fuentes que recibió son de su suceso). Devuelve False si el
+    identificador sigue en la ficha de otra parte y no se puede llevar a la suya: entonces la
+    separación no une nada en esta pasada (unir sus partes juntaría dos sucesos)."""
+    id_ = str(revision["incidente"])
+    documento = almacen.incidente(id_)
+    if documento is None or "fusionado_en" not in documento or "retirado" in documento:
+        return True
+    parte = revision["partes"][conservada(revision)]
+    actual = _vivo(almacen, id_)
+    if actual is None or str(actual["id"]) not in _destinos_de_otras_partes(
+        almacen, revision, parte
+    ):
+        return True
+    destino = _vivo(almacen, str(parte["coincide_con"])) if parte.get("coincide_con") else None
+    if destino is None:
+        registro.warning(
+            "%s sigue fundida en %s, la ficha de otra parte, y su parte no tiene ficha a la que "
+            "ir; la separación no une nada", id_, actual["id"],
+        )  # fmt: skip
+        return False
+    almacen.revertir_fusion(id_)
+    almacen.guardar_incidente({**documento, "fusionado_en": destino["id"]}, ahora, modelos)
+    almacen.registrar_fusion(
+        ahora.strftime("%Y-%m-%dT%H:%MZ"), id_, str(destino["id"]),
+        suceso.PREFIJO_REVISADA + revision["motivo"]["es"], [],
+        incidentes.instantanea(almacen, destino, documento),
+    )  # fmt: skip
+    registro.info("%s pasa de %s a %s, la ficha de la parte que conserva su identificador",
+                  id_, actual["id"], destino["id"])  # fmt: skip
+    return True
 
 
 def _unir_coincidente(
@@ -1662,6 +1729,15 @@ def _unir_coincidente(
     suceso y su dirección. La parte que conserva el identificador separado ya se publicaba: entre
     las dos, la regla de siempre."""
     if not parte.get("coincide_con") or not ids:
+        return 0
+    # Nunca une la ficha de una parte con la de otra: son sucesos distintos.
+    otras = _destinos_de_otras_partes(almacen, revision, parte)
+    vivas = {str(v["id"]) for v in _vivos_del_grupo(almacen, ids).values()}
+    if vivas & otras:
+        registro.warning(
+            "%s: la parte de %s llevaría a %s, ficha de otra parte; no se une",
+            revision["incidente"], parte["coincide_con"], sorted(vivas & otras),
+        )  # fmt: skip
         return 0
     return unir_grupo(
         almacen, [*ids, parte["coincide_con"]], revision["motivo"]["es"], ahora, modelos,
@@ -1681,6 +1757,8 @@ def unir_coincidentes(almacen: Almacen, ahora: datetime, modelos: frozenset[str]
             if hecho is None:
                 continue
             queda = conservada(revision)
+            if not trasladar_identificador(almacen, revision, ahora, modelos):
+                continue
             for n, (parte, entrada) in enumerate(
                 zip(revision["partes"], hecho["partes"], strict=True)
             ):

@@ -4,7 +4,7 @@ con prioridad baja, en orden, con pausa, con el enlace comprobado y una vez por 
 import json
 import sqlite3
 import urllib.error
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -124,6 +124,32 @@ def test_solo_envia_las_primeras(tmp_path: Path) -> None:
     otra = Canal()
     pasar(ruta, [correccion()], otra)
     assert [m["topic"] for m in otra.mensajes] == ["drones-romania"]
+
+
+def test_la_pausa_cuenta_desde_el_mensaje_de_la_orden_anterior(tmp_path: Path) -> None:
+    """El 12 de diciembre de 2026 la prueba («--solo 1») y la tanda salieron con 11 s entre una
+    y otra: cada orden empezaba a contar de cero. La pausa vale entre dos mensajes cualesquiera."""
+    ruta = base_avisos(tmp_path)
+    pasar(ruta, [correccion()], Canal(), solo=1)
+    registro = correcciones.Registro(ruta)
+    pausas: list[float] = []
+    canal = Canal()
+    try:
+        correcciones.pasar(
+            [correccion()], registro, CONFIG, canal, lambda id_: True,
+            reloj=lambda: AHORA + timedelta(seconds=11), dormir=pausas.append,
+        )  # fmt: skip
+    finally:
+        registro.cerrar()
+    assert [m["topic"] for m in canal.mensajes] == ["drones-romania"]
+    # Espera lo que falta del minuto desde la prueba: unos 49 s, no 0.
+    assert len(pausas) == 1 and 48 <= pausas[0] <= 49.5
+
+
+def test_sin_mensajes_anteriores_no_espera(tmp_path: Path) -> None:
+    ruta = base_avisos(tmp_path)
+    _, pausas = pasar(ruta, [correccion()], Canal(), solo=1)
+    assert pausas == []
 
 
 def test_en_orden_del_aviso_original(tmp_path: Path) -> None:
