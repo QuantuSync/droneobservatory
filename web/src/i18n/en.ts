@@ -395,7 +395,8 @@ export const en: Textos = {
       "confirmed. Purple, not substantiated: an official authority closed its investigation " +
       "without evidence of the drone or withdrew its statement without saying it was something " +
       "else; the incident and its effect stay on the map, with their history. Filled grey, " +
-      "ruled out: an official authority says it was not a drone; the incident stays too. A " +
+      "ruled out: an official authority says it was not a drone, or that the drones were its " +
+      "own or authorised; the incident stays too. A " +
       "denied incident is a grey circle with a dashed outline and no fill. An " +
       "attributed incident (a confirmed one that an authority attributes to a State or to a " +
       "person) is a slightly larger circle with a thick red ring and, inside, the flag of the " +
@@ -572,7 +573,8 @@ export const en: Textos = {
     etiqueta: "Ruled out",
     leyenda:
       "The incident happened, but the drone's presence was ruled out: an official authority " +
-      "says it was something else (an aircraft, a helicopter). The incident and its effect remain.",
+      "says it was something else (an aircraft, a helicopter) or that the drones were its own or " +
+      "authorised (training, tests, a permit). The incident and its effect remain.",
   },
   presenciaHistorial: {
     rotulo: "Changes in drone presence",
@@ -1041,7 +1043,10 @@ export const en: Textos = {
                 marca: { estado: "descartado" },
                 texto: [
                   "An authority says it was something else (a plane, a helicopter): it is the " +
-                    "denial of the drone presence, not of the incident. In a filled grey circle, " +
+                    "denial of the drone presence, not of the incident. Also when the authority " +
+                    "says the drones were its own or authorised (training, manoeuvres, tests, " +
+                    "its own surveillance, a permit), in any language: own drones never confirm " +
+                    "an incident. In a filled grey circle, " +
                     "the grey of “Denied”; a denied incident is a dashed ring with no fill.",
                 ],
               },

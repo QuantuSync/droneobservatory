@@ -57,6 +57,10 @@ MOTIVOS: dict[str, tuple[str, str]] = {
         "revisión a mano contra la fuente citada",
         "manual review against the cited source",
     ),
+    "drones_propios": (
+        "una autoridad dice que los drones eran suyos o estaban autorizados",
+        "an authority says the drones were its own or authorised",
+    ),
     "descartada": (
         "una fuente dice que era otra cosa",
         "a source says it was something else",

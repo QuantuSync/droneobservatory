@@ -786,6 +786,19 @@ def sin_publicar(pasos: Iterable[str]) -> bool:
     return any(paso.startswith(DECISIONES_SIN_PUBLICAR) for paso in pasos)
 
 
+def drones_propios(nuevo: Documento) -> bool:
+    """La presencia pasa a descartada porque una autoridad de la ficha dice que los drones eran
+    suyos o estaban autorizados (decidir.DRONES_PROPIOS): lo dice la autoridad con su frase, como
+    la que atribuye el dron (`atribuye_la_autoridad`). EODI-2026-00648 (Józefów) tenía la
+    presencia confirmada por la frase de la policía sobre la «maszyna ćwiczebna»."""
+    decision = decidir.decidir_presencia(nuevo)
+    return (
+        nuevo.get("presencia_dron") == rectificaciones.DESCARTADA
+        and decision.valor == rectificaciones.DESCARTADA
+        and decision.regla == decidir.DRONES_PROPIOS
+    )
+
+
 def sin_suceso_confirmado(guardado: Documento, nuevo: Documento) -> bool:
     """La presencia confirmada baja porque el suceso no está confirmado, ni antes ni ahora
     (decidir.SIN_SUCESO_CONFIRMADO): la regla no tiene excepción y una frase que dice «dron» no la
@@ -845,6 +858,8 @@ def juzgar(
             return AUTORIDAD_ATRIBUYE
         if cambio.dato == "presencia_dron" and sin_suceso_confirmado(guardado, nuevo):
             return decidir.SIN_SUCESO_CONFIRMADO
+        if cambio.dato == "presencia_dron" and drones_propios(nuevo):
+            return decidir.DRONES_PROPIOS
         if cambio.nivel == PUBLICADA and por_decision(pasos):
             return "decision"
         if cambio.dato == "retirado" and sin_publicar(pasos):

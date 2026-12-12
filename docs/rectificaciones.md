@@ -24,7 +24,7 @@ modelo). Pruebas: `tests/test_rectificaciones.py`.
 | `confirmada` | una autoridad dice que lo que se vio, detectó, derribó o causó el efecto era un dron (una medida suya sin atribuirlo no basta) |
 | `no_confirmada` | la autoridad lo deja abierto o solo lo cuentan la prensa o los testigos |
 | `no_acreditada` | una autoridad oficial cierra su investigación sin pruebas del dron, o retira su afirmación sin decir que fuera otra cosa |
-| `descartada` | una autoridad lo niega o dice que era otra cosa (un avión, un helicóptero) |
+| `descartada` | una autoridad lo niega o dice que era otra cosa (un avión, un helicóptero), o que los drones eran suyos o estaban autorizados (un entrenamiento, unas maniobras, unas pruebas, su propia vigilancia, un permiso: `proceso/declaraciones.drones_propios`, en la frase original y en su traducción inglesa; desde el 12 de diciembre de 2026, tras EODI-2026-01062) |
 
 Una **corrección parcial** (la autoridad rectifica un episodio o una prueba concreta y mantiene
 los demás) se anota en el historial con `parcial: true` y no cambia el valor.

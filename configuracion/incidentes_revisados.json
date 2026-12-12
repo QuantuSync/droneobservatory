@@ -6183,12 +6183,12 @@
     {
       "incidente": "EODI-2026-00648",
       "titulo": {
-        "es": "Cae un dron militar polaco en una propiedad de Józefów, cerca de Varsovia",
-        "en": "Polish military drone crashes onto property in Józefów near Warsaw"
+        "es": "Cae en una propiedad de Józefów, cerca de Varsovia, un dron de entrenamiento de un instituto militar polaco",
+        "en": "Polish military institute's training drone crashes onto a property in Józefów near Warsaw"
       },
       "motivo": {
-        "es": "La nota de gazeta.pl: «Dron spadł na posesję w Józefowie pod Warszawą. To maszyna polskiego wojskowego instytutu»; una extracción nueva del mismo artículo (31 de octubre de 2026) cambió el titular sin ninguna fuente nueva.",
-        "en": "The gazeta.pl report: «Dron spadł na posesję w Józefowie pod Warszawą. To maszyna polskiego wojskowego instytutu»; a new extraction of the same article (31 October 2026) changed the headline without any new source."
+        "es": "Revisión del 12 de diciembre de 2026: la policía de Varsovia dice que era una máquina de entrenamiento del Instituto Técnico Militar de Armamento de Zielonka con la que sus operadores perdieron el contacto: «pracownicy Wojskowego Instytutu Technicznego Uzbrojenia z Zielonki utracili łączność z maszyną ćwiczebną» (gazeta.pl, 20 de octubre de 2026). Un dron propio no es un suceso: la presencia queda descartada.",
+        "en": "Review of 12 December 2026: Warsaw police say it was a training machine of the Military Institute of Armament Technology in Zielonka whose operators lost contact with it: «pracownicy Wojskowego Instytutu Technicznego Uzbrojenia z Zielonki utracili łączność z maszyną ćwiczebną» (gazeta.pl, 20 October 2026). An own drone is not an incident: presence is ruled out."
       }
     },
     {
@@ -6488,6 +6488,61 @@
       "motivo": {
         "es": "La ficha es la detención del martes 20 de octubre de 2026: la policía tomó el control del dron y lo incautó («De politie kon de besturing van de drone overnemen en de drone in beslag nemen», nos.nl). Los drones desconocidos de Eemshaven son EODI-2026-00557 (revisado el 2 de diciembre de 2026).",
         "en": "The record is the arrest of Tuesday 20 October 2026: the police took control of the drone and seized it («De politie kon de besturing van de drone overnemen en de drone in beslag nemen», nos.nl). The unknown drones at Eemshaven are EODI-2026-00557 (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-01062",
+      "titulo": {
+        "es": "Los drones vistos sobre Lillehammer eran de la policía, en un entrenamiento",
+        "en": "Drones seen over Lillehammer were police drones on a training exercise"
+      },
+      "motivo": {
+        "es": "Revisión del 12 de diciembre de 2026: la policía de Innlandet explica los drones que vieron los vecinos con su propio entrenamiento: «Ja, politiet holder på med dronetrening på Lillehammer, med utgangspunkt i området ved Håkons Hall.» («Sí, la policía está haciendo un entrenamiento con drones en Lillehammer, desde la zona de Håkons Hall», gd.no, 3 de diciembre de 2026). Unos drones propios no son un suceso: la presencia queda descartada.",
+        "en": "Review of 12 December 2026: Innlandet police explain the drones residents saw with their own training: «Ja, politiet holder på med dronetrening på Lillehammer, med utgangspunkt i området ved Håkons Hall.» («Yes, the police are conducting drone training in Lillehammer, from the Håkons Hall area», gd.no, 3 December 2026). Own drones are not an incident: presence is ruled out."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00690",
+      "titulo": {
+        "es": "Un dron de pruebas de una empresa civil cae al mar Báltico cerca del polígono de Ustka",
+        "en": "A civilian company's test drone falls into the Baltic Sea near the Ustka range"
+      },
+      "motivo": {
+        "es": "Revisión del 12 de diciembre de 2026: la Żandarmeria Wojskowa cuenta la pérdida de un dron durante unos vuelos de prueba: «Loty testowe na poligonie prowadziła jedna z firm cywilnych» y la máquina «uczestniczyła w cywilnych lotach testowych na poligonie w Ustce» (wp.pl, 27 de octubre de 2026). Un dron de pruebas autorizado no es un suceso: la presencia queda descartada.",
+        "en": "Review of 12 December 2026: the Military Gendarmerie reports the loss of a drone during test flights: «Loty testowe na poligonie prowadziła jedna z firm cywilnych» and the machine «uczestniczyła w cywilnych lotach testowych na poligonie w Ustce» (wp.pl, 27 October 2026). An authorised test drone is not an incident: presence is ruled out."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00556",
+      "titulo": {
+        "es": "Un dron de pruebas de una empresa se estrella e incendia en el aeropuerto de Norrköping",
+        "en": "A company's test drone crashes and catches fire at Norrköping airport"
+      },
+      "motivo": {
+        "es": "Revisión del 12 de diciembre de 2026: el servicio de rescate dice que era una empresa haciendo un vuelo de prueba: «Enligt räddningstjänsten var det ett företag som genomförde en provflygning när den kraschade.» (Aftonbladet). Un dron de pruebas no es un suceso: la presencia queda descartada.",
+        "en": "Review of 12 December 2026: the rescue service says it was a company conducting a test flight: «Enligt räddningstjänsten var det ett företag som genomförde en provflygning när den kraschade.» (Aftonbladet). A test drone is not an incident: presence is ruled out."
+      }
+    },
+    {
+      "incidente": "EODI-2026-01080",
+      "titulo": {
+        "es": "Hallan en una playa de Hel restos de un dron usado en maniobras militares polacas",
+        "en": "Remains of a drone used in Polish military exercises found on a beach in Hel"
+      },
+      "motivo": {
+        "es": "Revisión del 12 de diciembre de 2026: la Żandarmeria Wojskowa dice que el fragmento es de un dron polaco usado en maniobras: «To fragment skrzydła bezzałogowego statku powietrznego pochodzenia polskiego, który był używany do ćwiczeń wojskowych.» (wp.pl, 10 de diciembre de 2026). Un dron propio no es un suceso: la presencia queda descartada.",
+        "en": "Review of 12 December 2026: the Military Gendarmerie says the fragment comes from a Polish drone used in exercises: «To fragment skrzydła bezzałogowego statku powietrznego pochodzenia polskiego, który był używany do ćwiczeń wojskowych.» (wp.pl, 10 December 2026). An own drone is not an incident: presence is ruled out."
+      }
+    },
+    {
+      "incidente": "EODI-2026-01084",
+      "titulo": {
+        "es": "Hallan en una playa de Lędowo un fragmento de un dron civil de pruebas",
+        "en": "Fragment of a civilian test drone found on a beach in Lędowo"
+      },
+      "motivo": {
+        "es": "Revisión del 12 de diciembre de 2026: la Żandarmeria Wojskowa dice que es de un dron civil que se probaba en el polígono de Ustka: «Potwierdziliśmy, że znalezione elementy metalowe to fragment skrzydła cywilnego drona, który był testowany na początku grudnia w rejonie poligonu w Ustce.» (wp.pl). Un dron de pruebas no es un suceso: la presencia queda descartada.",
+        "en": "Review of 12 December 2026: the Military Gendarmerie says it comes from a civilian drone being tested at the Ustka range: «Potwierdziliśmy, że znalezione elementy metalowe to fragment skrzydła cywilnego drona, który był testowany na początku grudnia w rejonie poligonu w Ustce.» (wp.pl). A test drone is not an incident: presence is ruled out."
       }
     }
   ],

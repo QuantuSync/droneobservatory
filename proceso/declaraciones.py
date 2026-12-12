@@ -973,8 +973,117 @@ def atribuye_dron(frase: str) -> bool:
     que no lo nombra («au fost suspendate temporar aterizările», EODI-2025-00049), una
     confirmación sin contenido («bestätigte den Vorfall») o una actuación ante avisos o una
     sospecha («responded to "suspected unauthorised drone activity"», EODI-2026-00821) no
-    basta. Ni una nota general sobre drones (`general`, EODI-2026-01057)."""
-    return bool(drones_afirmados(frase)) and not abierto(frase) and not general(frase)
+    basta. Ni una nota general sobre drones (`general`, EODI-2026-01057), ni la que dice que los
+    drones eran suyos o estaban autorizados (`drones_propios`, EODI-2026-01062)."""
+    return (
+        bool(drones_afirmados(frase))
+        and not abierto(frase)
+        and not general(frase)
+        and not drones_propios(frase)
+    )
+
+
+# --- Drones propios o autorizados ------------------------------------------------------------
+#
+# Una autoridad que dice que los drones eran suyos o estaban autorizados (un entrenamiento, unas
+# maniobras, unas pruebas, su propia vigilancia, un permiso) no confirma un suceso: lo descarta,
+# con ese motivo, en todas las lenguas. EODI-2026-01062 (Lillehammer, 3/12/2026) salió con el dron
+# confirmado por «Ja, politiet holder på med dronetrening på Lillehammer, med utgangspunkt i
+# området ved Håkons Hall.» («Sí, la policía está haciendo un entrenamiento con drones en
+# Lillehammer»): los drones que vieron los vecinos eran los de la policía. Lo mismo un dron de
+# pruebas de una empresa (EODI-2026-00556, Norrköping), el de un instituto militar que hacía
+# prácticas (EODI-2026-00648, Józefów) o el de unas pruebas del ejército (EODI-2026-00690,
+# Ustka). No el dron extranjero que entra durante unas maniobras («unauthorised drones during the
+# exercise», EODI-2026-00649) ni el que vuela sin permiso («neautorizat», «unauthorised»,
+# «ohne Genehmigung»): ese es justo el suceso. Se mira en la frase original y en su traducción
+# inglesa (`propios_de`).
+_PROPIOS = re.compile(
+    r"(?<!\w)(?:"
+    # El entrenamiento, las prácticas o las pruebas con drones, en una palabra o pegados al dron.
+    r"(?:dron\w*|drohne\w*|droon\w*|drönar\w*|drooni\w*)[- ]?(?:trening\w*|træning\w*|"
+    r"träning\w*|training\w*|øvelse\w*|övning\w*|übung\w*|oefen\w*|"
+    r"(?:test|prov)(?:s|et|en|er|ing|flyg\w*|flyv\w*|flug\w*|vlucht\w*)?(?!\w))|"
+    r"(?:trening\w*|træning\w*|träning\w*|øvelses\w*|övnings\w*|übungs\w*|test|prov|"
+    r"oefen)[- ]?(?:dron\w*|drohne\w*|flyg\w*|flyv\w*|flug\w*|flight\w*|vlucht\w*)|"
+    r"(?:training|test|trial|practice|exercise)\s+(?:flights?|drones?|machines?|aircraft|uavs?|"
+    r"(?:\w+\s+)?with\s+(?:\w+\s+)?drones?)|"
+    r"drones?\s+(?:training|tests?|testing|trials?|exercise)(?!\w)|"
+    r"(?:test|trial|training)\s+(?:of|with)\s+(?:a|an|the|its|their)?\s*(?:\w+\s+)?drones?|"
+    r"dron\w*\s+(?:de|para)\s+(?:pruebas|entrenamiento|ensayo|prácticas)|"
+    r"(?:pruebas|entrenamiento|ensayos?|prácticas)\s+(?:\w+\s+)?con\s+(?:\w+\s+)?drones?|"
+    r"(?:vuelos?|vols?|voli|volo)\s+(?:de|d['’]|di)\s*(?:prueba|essai|prova|entrenamiento|"
+    r"entraînement|addestramento)|"
+    r"(?:dron\w*|drone\w*)\s+(?:d['’]|di\s+)(?:essai|entraînement|addestramento|prova)|"
+    r"(?:zbor\w*|drone?\w*)\s+de\s+(?:testare|test|antrenament|instruire)|"
+    r"(?:maszyn\w*|dron\w*|lot\w*|bezzałogow\w*)\s+(?:ćwiczebn\w*|szkoleni\w*|szkoleniow\w*|"
+    r"testow\w*|doświadczaln\w*)|"
+    r"(?:ćwiczebn\w*|szkoleniow\w*|testow\w*)\s+(?:dron\w*|maszyn\w*|lot\w*|bezzałogow\w*)|"
+    r"(?:lot\w*|loty)\s+(?:próbn\w*|testow\w*)|"
+    # El dron que se usaba en unas maniobras o se estaba probando: «był to polski dron
+    # wykorzystywany podczas ćwiczeń» (Żandarmeria Wojskowa, EODI-2026-01080), «fragment skrzydła
+    # cywilnego drona, który był testowany na początku grudnia» (EODI-2026-01084).
+    r"(?:używan\w*|wykorzystywan\w*|stosowan\w*)\s+(?:podczas|do|w\s+trakcie|w\s+czasie|na)\s+"
+    r"(?:\w+\s+)?(?:ćwicze\w*|szkoleni\w*|test\w*|prób\w*)|"
+    r"(?:który|która|które|którego)\s+(?:był\w*|była|było|były)\s+(?:\w+\s+)?testowan\w*|"
+    r"(?:that|which)\s+(?:was|were|had\s+been)\s+(?:being\s+)?(?:tested|used\s+(?:in|during|for)"
+    r"\s+(?:\w+\s+)?(?:exercises?|drills?|training|tests?|manoeuvres|maneuvers))|"
+    r"(?:used|operated|flown)\s+(?:in|during|for)\s+(?:\w+\s+)?(?:exercises|drills|training|"
+    r"tests|manoeuvres|maneuvers)|"
+    r"(?:folosit\w*|utilizat\w*)\s+(?:în|la|pentru)\s+(?:\w+\s+)?(?:exerci[țţ]i\w*|"
+    r"antrenament\w*|test\w*)|"
+    r"(?:utilisé\w*|employé\w*)\s+(?:lors\s+d['’]|pendant\s+(?:les?\s+|des\s+)?|pour\s+(?:les?\s+|des\s+)?)"
+    r"(?:\w+\s+)?(?:exercices?|essais?|entraînements?|manœuvres)|"
+    r"(?:bei|während|für)\s+(?:einer|einem|der|den|des)?\s*(?:\w+\s+)?(?:Übung\w*|Manöver\w*|"
+    r"Test\w*)\s+(?:eingesetzt|genutzt|verwendet)|"
+    # Los drones eran suyos: los propios, los de la policía o los del ejército que los vuela.
+    r"(?:own|egne|egna|eigene\w*|propios|propias|własn\w*|proprii|propres|propri)\s+drone?\w*|"
+    r"drone?s?\s+(?:propios|propias|własn\w*|proprii|propres|propri)|"
+    r"(?:were|was)\s+(?:our|the\s+police['’]?s?|police)\s+(?:own\s+)?drones?|"
+    r"(?:belonged|belonging|belongs)\s+to\s+(?:the\s+)?(?:police|politi\w*|polizei)|"
+    # Un permiso: autorizado, con permiso. La negación se mira aparte (`_PERMISO_NEGADO`).
+    r"(?:had|has|with|held|obtained|holding)\s+(?:a\s+|the\s+|all\s+)?(?:\w+\s+)?"
+    r"(?:permit|permission|authori[sz]ation|approval|clearance)|"
+    r"(?:was|were|been|is|are)\s+(?:\w+\s+)?(?:authori[sz]ed|approved|permitted)\s+"
+    r"(?:to\s+fly|flights?|drones?|operations?)|"
+    r"(?:hadde|havde|hade|har|hatte|mit|med)\s+(?:\w+\s+)?(?:tillatelse|tilladelse|tillstånd|"
+    r"genehmigung|erlaubnis)|"
+    r"(?:contaba|tenía|con)\s+(?:\w+\s+)?(?:permiso|autorización)|"
+    r"(?:avea|cu)\s+(?:\w+\s+)?(?:autoriza[țţ]ie|aviz|permis)|"
+    r"(?:miał\w*|posiadał\w*|z)\s+(?:\w+\s+)?(?:zgod\w*|zezwoleni\w*|pozwoleni\w*))",
+    re.IGNORECASE,
+)
+# Lo negado no es propio ni autorizado: «no es un dron de pruebas», «without permission», «nie
+# miał zgody», «not our drones», «fără autorizație», «uten tillatelse».
+_PROPIO_NEGADO = re.compile(
+    r"(?<!\w)(?:no|not|n['’]t|never|without|sin|sans|senza|ohne|kein\w*|nicht|niet|geen|"
+    r"ikke|inte|ingen|uten|utan|uden|nie|bez|fără|fara|nu|nici|nem|ei)\W+(?:\w+\W+){0,3}$",
+    re.IGNORECASE,
+)
+
+
+_NEGACION_DENTRO = re.compile(
+    r"(?<!\w)(?:no|not|any|without|sin|kein\w*|ingen|ikke|inte|nie|fără|fara|nici)(?!\w)",
+    re.IGNORECASE,
+)
+
+
+def drones_propios(frase: str) -> bool:
+    """La frase dice que los drones eran propios o estaban autorizados: un entrenamiento, unas
+    pruebas, los de la policía o del ejército que los vuela, un permiso. Lo negado no cuenta."""
+    for propio in _PROPIOS.finditer(frase or ""):
+        antes = frase[max(0, propio.start() - 40) : propio.start()]
+        if not _PROPIO_NEGADO.search(antes) and not _NEGACION_DENTRO.search(propio.group(0)):
+            return True
+    return False
+
+
+def propios_de(fuente: Documento) -> bool:
+    """La frase de la fuente, o su traducción inglesa, dice que los drones eran propios o
+    estaban autorizados (`drones_propios`)."""
+    if drones_propios(str(fuente.get("frase_origen") or "")):
+        return True
+    traducida = traduccion_inglesa(fuente) if en_otra_lengua(fuente) else None
+    return traducida is not None and drones_propios(traducida)
 
 
 # --- La frase en otra lengua: con su traducción ----------------------------------------------

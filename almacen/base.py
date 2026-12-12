@@ -452,6 +452,31 @@ ESQUEMA_SQL = _TABLAS + "".join(_TRIGGERS_POR_TABLA.format(t=t) for t in TABLAS_
 
 # Una traducción que sustituye a otra que no valía: «<huella>#<n>».
 SEPARADOR_TRADUCCION = "#"
+# Las traducciones corregidas a mano, con su motivo: mandan sobre la de la tabla (que no cambia
+# filas). EODI-2026-01062: «GD har fått flere forespørsler…» salió como «La Dirección General de
+# Aviación Civil (GD) ha recibido…»; GD es el periódico (Gudbrandsdølen Dagningen).
+TRADUCCIONES_REVISADAS = (
+    Path(__file__).resolve().parent.parent / "configuracion" / "traducciones_revisadas.json"
+)
+
+
+def traducciones_revisadas(ruta: Path = TRADUCCIONES_REVISADAS) -> dict[str, Documento]:
+    """{huella: traducción} de configuracion/traducciones_revisadas.json, por la huella del texto
+    original (la de la tabla traducciones)."""
+    from proceso.declaraciones import huella_texto
+
+    if not ruta.exists():
+        return {}
+    datos = json.loads(ruta.read_text(encoding="utf-8"))
+    return {
+        huella_texto(str(t["original"])): {
+            "idioma": str(t["idioma"]), "es": str(t["es"]), "en": str(t["en"]),
+            "version": "revisada",
+        }
+        for t in datos.get("traducciones", [])
+    }  # fmt: skip
+
+
 # El cursor del control de las fichas (recogida/control_fichas.CURSOR): las que lo han pasado.
 CURSOR_CONTROL = "control_fichas"
 
@@ -1458,6 +1483,7 @@ class Almacen:
             traduccion = json.loads(documento)
             if huella not in resultado and traduccion_valida(traduccion):
                 resultado[huella] = traduccion
+        resultado.update(traducciones_revisadas())
         return resultado
 
     def _traducciones_vigentes(self) -> dict[str, Documento]:
