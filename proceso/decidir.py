@@ -627,13 +627,18 @@ def decidir_objetivo(incidente: Documento) -> Documento | None:
 
 def decidir_drones(incidente: Documento) -> Any:
     """El número de drones: la revisión a mano con su cita; si no, «desconocido» cuando la
-    autoridad concluye que no era un dron (presencia descartada); si no, el de la ficha. «Al menos
-    N» (mínimo sin máximo) espera al esquema que lo admita: el 1.20.0 exige el máximo."""
+    autoridad concluye que no era un dron (presencia descartada); si no, el de la ficha. Los drones
+    propios o autorizados (DRONES_PROPIOS) sí eran drones: guardan su número (EODI-2026-00648, la
+    máquina de prácticas del instituto militar que cayó en Józefów). «Al menos N» (mínimo sin
+    máximo) espera al esquema que lo admita: el 1.20.0 exige el máximo."""
     revision = _revisiones(incidente).get("drones")
     if revision is not None:
         return copy.deepcopy(revision["valor"])
     numero = (incidente.get("drones") or {}).get("numero", "desconocido")
-    if incidente.get("presencia_dron") == rectificaciones.DESCARTADA:
+    if (
+        incidente.get("presencia_dron") == rectificaciones.DESCARTADA
+        and decidir_presencia(incidente).regla != DRONES_PROPIOS
+    ):
         return "desconocido"
     return copy.deepcopy(numero)
 

@@ -152,6 +152,10 @@ def test_lillehammer_la_presencia_queda_descartada(traducciones_reales: None) ->
     nuevo, motivos = control_fichas.con_titulo_y_presencia_decididos(documento)
     assert nuevo["presencia_dron"] == "descartada"
     assert decidir.DRONES_PROPIOS in motivos[0]
+    # Eran drones (los de la policía): su número no se pierde, a diferencia de un «no era un dron».
+    documento["drones"] = {"numero": {"min": 2, "max": 2}}
+    documento["presencia_dron"] = "descartada"
+    assert decidir.decidir_drones(documento) == {"min": 2, "max": 2}
     # Y el titular ya no afirma unos drones que no fueron un suceso.
     assert titulares.coherente(nuevo["titulo"]["es"], "descartada", "es")
     assert titulares.coherente(nuevo["titulo"]["en"], "descartada", "en")

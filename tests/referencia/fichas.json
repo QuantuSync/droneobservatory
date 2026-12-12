@@ -382,7 +382,8 @@
      "enlace": "https://wiadomosci.gazeta.pl/polska/7,198073,33089535,dron-spadl-na-posesje-w-jozefowie-pod-warszawa-to-maszyna-polskiego.html"
     },
     "presencia_dron": {
-     "valor": "confirmada",
+     "valor": "descartada",
+     "nota": "Desde el 12 de diciembre de 2026, un dron propio o autorizado (aqu\u00ed, la m\u00e1quina de pr\u00e1cticas de un instituto militar polaco, seg\u00fan la polic\u00eda) nunca confirma un suceso: lo descarta con ese motivo (proceso/decidir.DRONES_PROPIOS). Antes era \u00abconfirmada\u00bb.",
      "cita": "Sto\u0142eczna policja uspokaja, \u017ce to nie rosyjski dron, tylko maszyna \u0107wiczebna Wojskowego Instytutu Technicznego Uzbrojenia z Zielonki, z kt\u00f3r\u0105 operatorzy stracili \u0142\u0105czno\u015b\u0107.",
      "enlace": "https://wiadomosci.gazeta.pl/polska/7,198073,33089535,dron-spadl-na-posesje-w-jozefowie-pod-warszawa-to-maszyna-polskiego.html"
     },
@@ -424,7 +425,7 @@
      "enlace": "https://wiadomosci.gazeta.pl/polska/7,198073,33089535,dron-spadl-na-posesje-w-jozefowie-pod-warszawa-to-maszyna-polskiego.html"
     },
     "cabecera": {
-     "valor": "Cae un dron militar polaco en una propiedad de J\u00f3zef\u00f3w, cerca de Varsovia",
+     "valor": "Cae en una propiedad de J\u00f3zef\u00f3w, cerca de Varsovia, un dron de entrenamiento de un instituto militar polaco",
      "cita": "Dron spad\u0142 na posesj\u0119 w J\u00f3zefowie pod Warszaw\u0105. To maszyna polskiego wojskowego instytutu",
      "enlace": "https://wiadomosci.gazeta.pl/polska/7,198073,33089535,dron-spadl-na-posesje-w-jozefowie-pod-warszawa-to-maszyna-polskiego.html"
     }
