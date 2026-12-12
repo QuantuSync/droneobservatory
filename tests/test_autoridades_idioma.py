@@ -110,6 +110,10 @@ def test_el_control_las_traduce_con_la_marca_y_las_guarda_sin_ella() -> None:
             guardadas.update(nuevas)
             return len(nuevas)
 
+        def incidentes(self) -> list[dict[str, Any]]:
+            # Ninguna ficha que redecidir con la traducción nueva.
+            return []
+
     class Ctx:
         almacen = Almacen()
         ahora = datetime(2026, 10, 14, tzinfo=UTC)
