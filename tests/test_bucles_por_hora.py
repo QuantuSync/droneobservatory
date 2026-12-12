@@ -1,6 +1,7 @@
 """Fichas que se reescribían cada hora sin cambiar nada (revisión del 12 de diciembre de 2026)."""
 
 import copy
+from pathlib import Path
 
 from proceso import incidentes
 from tests.test_calidad_datos_3 import AHORA, inc
@@ -58,3 +59,24 @@ def test_un_relato_con_otro_objetivo_no_es_el_mismo_suceso() -> None:
     sigonella["objetivo"] = {"categoria": "base_militar", "nombre": "Naval Air Station Sigonella"}
     flughafen["objetivo"]["nombre"] = "Base aerea di Sigonella"
     assert not suceso._objetivos_distintos(sigonella, flughafen)
+
+
+def test_una_ficha_anotada_deja_de_salir_en_su_letra(tmp_path: Path) -> None:
+    """EODI-2026-00937 (L): comprobada contra sus fuentes y anotada con su motivo. Las letras que
+    protegen la publicación no se callan."""
+    import json
+
+    from proceso import auditoria_fichas
+
+    ruta = tmp_path / "anotada.json"
+    ruta.write_text(json.dumps({"letras": {
+        "L": {"EODI-2026-00937": {"motivo": {"es": "bien", "en": "fine"}}},
+        "X": {"EODI-2026-00001": {"motivo": {"es": "bien", "en": "fine"}}},
+        "K": {"EODI-2026-00002": {"motivo": {}}},
+    }}), encoding="utf-8")  # fmt: skip
+    anotadas = auditoria_fichas.fichas_anotadas(ruta)
+    assert anotadas["L"] == {"EODI-2026-00937"}
+    assert "K" not in anotadas
+    assert "X" in auditoria_fichas.PROTEGIDAS
+    reales = auditoria_fichas.fichas_anotadas()
+    assert "EODI-2026-00937" in reales["L"]

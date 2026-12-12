@@ -1,0 +1,14 @@
+{
+  "descripcion": "Fichas que una letra de la auditoría (proceso/auditoria_fichas.py) marca y que, comprobadas contra sus fuentes, están bien: la letra deja de marcarlas mientras la ficha no cambie en lo que la letra mira. Nunca las letras que protegen la publicación (P, R, V, W, X). Por letra, cada ficha con la fecha de la revisión y el motivo.",
+  "letras": {
+    "L": {
+      "EODI-2026-00937": {
+        "revisado_el": "2026-12-12",
+        "motivo": {
+          "es": "La «declaración» de la unida EODI-2026-00958 era una línea del periodista de wiadomosci.wp.pl, no algo que dijera la autoridad: «Zdarzenie bada włoska żandarmeria wojskowa» («El suceso lo investiga la policía militar italiana»). La ficha no tiene declaración de ninguna autoridad y sale como posible dron, como dicen sus fuentes.",
+          "en": "The «statement» of the merged record EODI-2026-00958 was a line by the wiadomosci.wp.pl reporter, not something the authority said: «Zdarzenie bada włoska żandarmeria wojskowa» («The Italian military police is investigating the event»). The record has no statement by any authority and is published as a possible drone, as its sources say."
+        }
+      }
+    }
+  }
+}
