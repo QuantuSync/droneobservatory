@@ -107,6 +107,25 @@ letón; la web solo enseñaba el historial del estado.
   públicos con la del esquema 1.20.0, `tests/fixtures/campos_publicos_1_20_0.json`). El CSV no
   cambia.
 
+## Correcciones de avisos ya enviados
+
+Un aviso de ntfy no se puede retirar del teléfono de quien lo recibió. Cuando un aviso dijo del
+dron algo que su ficha publicada no sostiene (lo daba por confirmado y ninguna autoridad lo ha
+confirmado, o era un dron propio o autorizado), se envía una corrección aparte
+(`recogida/correcciones.py`):
+
+- La decide una persona tras comprobar el caso contra la ficha publicada y sus fuentes; el
+  programa solo la envía. Si la ficha se confirmó después con una declaración oficial, el aviso
+  ya no es falso y no se corrige.
+- Va a los mismos temas que el aviso original (drones-europe y el del país), una por ficha y
+  tema, con prioridad baja (sin sonido), en el orden de los avisos y con al menos un minuto
+  entre mensajes.
+- Título «Corrección · PAÍS · lugar, día del suceso», el texto en español y en inglés y, al
+  final, el enlace a la ficha publicada (la que queda, si se unió). Antes de enviarla se
+  comprueba que esa dirección da 200.
+- Cada envío queda en la tabla `correcciones` de avisos.sqlite con su tema, hora, título y
+  texto: la misma corrección no sale dos veces.
+
 ## De dónde salen y quién decide
 
 Todo pasa por el **experto** antes de cambiar nada (`docs/modelos.md`: nada publicado se rebaja
