@@ -80,3 +80,21 @@ def test_una_ficha_anotada_deja_de_salir_en_su_letra(tmp_path: Path) -> None:
     assert "X" in auditoria_fichas.PROTEGIDAS
     reales = auditoria_fichas.fichas_anotadas()
     assert "EODI-2026-00937" in reales["L"]
+
+
+def test_los_motivos_de_separar_y_distintos_caben_en_la_nota() -> None:
+    """La nota de «relacionados» admite 600 caracteres (esquema 1.21.0): el motivo de
+    EODI-2026-00898/01058 tenía 735 y la revisión no se guardaba (ensayo del 12/12/2026)."""
+    import json
+
+    from recogida import revisados
+
+    datos = json.loads(revisados.RUTA.read_text(encoding="utf-8"))
+    largos = [
+        (entrada.get("incidente") or entrada.get("incidentes"), idioma, len(texto))
+        for seccion in ("separar", "distintos")
+        for entrada in datos[seccion]
+        for idioma, texto in (entrada.get("motivo") or {}).items()
+        if len(texto) > 600
+    ]
+    assert largos == []
