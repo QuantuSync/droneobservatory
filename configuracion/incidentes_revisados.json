@@ -6361,12 +6361,12 @@
     {
       "incidente": "EODI-2025-00304",
       "titulo": {
-        "es": "Cierre del aeropuerto de Bergen por el vuelo ilegal de un posible dron",
-        "en": "Bergen airport closed due to the illegal flight of a possible drone"
+        "es": "Cierre del aeropuerto de Bergen por el vuelo ilegal de un dron",
+        "en": "Bergen airport closed due to the illegal flight of a drone"
       },
       "motivo": {
-        "es": "El titular decía «posibles drones», en plural, y la ficha tiene un dron: «etter at en drone ble observert i over 400 meters høyde» (tu.no) (revisado el 4 de noviembre de 2026).",
-        "en": "The headline said «possible drones», in the plural, and the record has one drone: «etter at en drone ble observert i over 400 meters høyde» (tu.no) (reviewed on 4 November 2026)."
+        "es": "El titular decía «posibles drones», en plural, y la ficha tiene un dron: «etter at en drone ble observert i over 400 meters høyde» (tu.no) (revisado el 4 de noviembre de 2026). Sin «posible» desde el 12 de diciembre de 2026: la policía de Vest lo afirma («Dronen fløy høyt over Bjorøy … opplyser operasjonsleder Tore-André Brakstad i Vest politidistrikt», tu.no).",
+        "en": "The headline said «possible drones», in the plural, and the record has one drone: «etter at en drone ble observert i over 400 meters høyde» (tu.no) (reviewed on 4 November 2026). Without «possible» since 12 December 2026: the Vest police district states it («Dronen fløy høyt over Bjorøy … opplyser operasjonsleder Tore-André Brakstad i Vest politidistrikt», tu.no)."
       }
     },
     {
