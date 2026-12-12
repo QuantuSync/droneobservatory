@@ -184,8 +184,13 @@ def test_el_encuentro_aporta_sus_datos_y_su_fecha() -> None:
     )  # fmt: skip
     assert "tiempo.inicio" in fuente["campos_respaldados"]
     # Lo demás que es público no cambia: lugar y número siguen siendo los de la prensa.
-    for campo in ("lugar", "objetivo", "presencia_dron"):
+    for campo in ("lugar", "objetivo"):
         assert incidente[campo] == antes[campo]
+    # La frase de la UKAB («a grey quadcopter type UAS was observed…») afirma el dron igual que si
+    # dijera «drone» (desde el 12 de diciembre de 2026, la regla de presencia reconoce UAS/RPAS y
+    # las aeronaves sin piloto: tests/test_presencia_sin_piloto.py).
+    assert antes["presencia_dron"] == "no_confirmada"
+    assert incidente["presencia_dron"] == "confirmada"
     assert incidente["drones"]["numero"] == antes["drones"]["numero"]
 
 
