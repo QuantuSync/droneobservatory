@@ -18,7 +18,10 @@ ficheros publicados sin la base de datos:
 - «datos» del titular (`campo` «titulo»);
 - «quitar_fuentes»: la fuente y las afirmaciones públicas que la citan;
 - «unir»: las fichas que no se conservan pasan a redirigir a la que queda (`unidos`);
-- «retirar»: la ficha sale de lo publicado (`retirados`, con su motivo).
+- «retirar»: la ficha sale de lo publicado (`retirados`, con su motivo);
+- «distintos» y «separar»: el motivo nuevo, en la nota de los sucesos relacionados que ya están
+  publicados (desde el 12 de diciembre de 2026: los motivos de EODI-2026-00261 y 00263/00509 se
+  corrigieron y la comprobación seguía viendo los de producción).
 
 Lo demás (citas, lugares, separaciones…) depende de la recogida y no se simula: si la ficha que
 corrige seguía mal, la comprobación sigue en rojo, y el cambio se prueba con el ensayo en el
@@ -40,7 +43,7 @@ REVISADOS = "configuracion/incidentes_revisados.json"
 MAPA = "incidentes.geojson"
 SIN_UBICACION = "incidentes_sin_ubicacion.json"
 MANIFIESTO = "manifiesto.json"
-SECCIONES = ("titulares", "datos", "quitar_fuentes", "unir", "retirar")
+SECCIONES = ("titulares", "datos", "quitar_fuentes", "unir", "retirar", "distintos", "separar")
 
 Documento = dict[str, Any]
 
@@ -93,6 +96,22 @@ def aplicar(carpeta: Path, revisiones: dict[str, list[Documento]], generado: str
         ]
         if len(ficha["fuentes"]) != antes:
             hecho.append(f"{ficha['id']}: sin la fuente {fuente}")
+    for seccion in ("distintos", "separar"):
+        for revision in revisiones.get(seccion, []):
+            motivo = revision.get("motivo") or {}
+            if not (motivo.get("es") and motivo.get("en")):
+                continue
+            pareja = set(revision.get("incidentes") or [])
+            for ficha in fichas.values():
+                for relacionado in ficha.get("relacionados") or []:
+                    if seccion == "distintos":
+                        suyo = ficha["id"] in pareja and relacionado.get("id") in pareja
+                    else:
+                        suyo = relacionado.get("separado_de") == revision.get("incidente")
+                    nota = {"es": motivo["es"], "en": motivo["en"]}
+                    if suyo and relacionado.get("nota") != nota:
+                        relacionado["nota"] = nota
+                        hecho.append(f"{ficha['id']}: nota de {relacionado['id']} revisada")
     fuera: dict[str, str] = {}
     for revision in revisiones.get("unir", []):
         conserva = str(revision.get("conserva") or "")
