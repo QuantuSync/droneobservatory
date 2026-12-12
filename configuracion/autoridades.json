@@ -1653,6 +1653,12 @@
    "en": "the Finnish Ministry of Defence",
    "pais": "FI"
   },
+  "Susisiekimo ministerija": {
+   "es": "el Ministerio de Transportes de Lituania",
+   "en": "the Lithuanian Ministry of Transport",
+   "original": true,
+   "pais": "LT"
+  },
   "Vest politidistrikt": {
    "es": "la Polic\u00eda del distrito Oeste de Noruega",
    "en": "the West Police District (Norway)",
@@ -2018,6 +2024,103 @@
    "es": "el Gobierno de Moldavia",
    "en": "the Moldovan Government",
    "pais": "MD"
+  },
+  "Autoridades de Chipre": {
+   "es": "las autoridades de Chipre",
+   "en": "the Cypriot authorities",
+   "pais": "CY"
+  },
+  "Centro nacional de gesti\u00f3n de crisis de Lituania": {
+   "es": "el Centro Nacional de Gesti\u00f3n de Crisis de Lituania",
+   "en": "the Lithuanian National Crisis Management Centre",
+   "pais": "LT"
+  },
+  "Centrul Na\u021bional Militar de Comand\u0103": {
+   "es": "el Centro Nacional de Mando Militar de Ruman\u00eda",
+   "en": "the Romanian National Military Command Centre",
+   "original": true,
+   "pais": "RO"
+  },
+  "Donald Tusk, Gobierno de Polonia": {
+   "es": "el primer ministro de Polonia, Donald Tusk",
+   "en": "Polish Prime Minister Donald Tusk",
+   "pais": "PL"
+  },
+  "Gobierno de Polonia": {
+   "es": "el Gobierno de Polonia",
+   "en": "the Polish Government",
+   "pais": "PL"
+  },
+  "IGSU": {
+   "es": "la Inspecci\u00f3n General para Situaciones de Emergencia de Ruman\u00eda",
+   "en": "the Romanian General Inspectorate for Emergency Situations",
+   "original": true,
+   "pais": "RO"
+  },
+  "Ministerio de Asuntos Exteriores de Moldavia": {
+   "es": "el Ministerio de Asuntos Exteriores de Moldavia",
+   "en": "the Moldovan Ministry of Foreign Affairs",
+   "pais": "MD"
+  },
+  "Ministerio de Defensa de Bulgaria": {
+   "es": "el Ministerio de Defensa de Bulgaria",
+   "en": "the Bulgarian Ministry of Defence",
+   "pais": "BG"
+  },
+  "Ministerio de Defensa de Finlandia": {
+   "es": "el Ministerio de Defensa de Finlandia",
+   "en": "the Finnish Ministry of Defence",
+   "pais": "FI"
+  },
+  "Ministerio de Defensa de Lituania": {
+   "es": "el Ministerio de Defensa de Lituania",
+   "en": "the Lithuanian Ministry of Defence",
+   "pais": "LT"
+  },
+  "Ministerio de Defensa de Moldavia": {
+   "es": "el Ministerio de Defensa de Moldavia",
+   "en": "the Moldovan Ministry of Defence",
+   "pais": "MD"
+  },
+  "Ministerio de Defensa de Polonia (Wladyslaw Kosiniak-Kamysz)": {
+   "es": "el ministro de Defensa de Polonia, W\u0142adys\u0142aw Kosiniak-Kamysz",
+   "en": "Polish Defence Minister W\u0142adys\u0142aw Kosiniak-Kamysz",
+   "pais": "PL"
+  },
+  "Ministerio de Infraestructuras de Polonia": {
+   "es": "el Ministerio de Infraestructuras de Polonia",
+   "en": "the Polish Ministry of Infrastructure",
+   "pais": "PL"
+  },
+  "Ministerio de Transporte de Bulgaria": {
+   "es": "el Ministerio de Transporte de Bulgaria",
+   "en": "the Bulgarian Ministry of Transport",
+   "pais": "BG"
+  },
+  "Ministro de Defensa de Polonia": {
+   "es": "el ministro de Defensa de Polonia",
+   "en": "the Polish Defence Minister",
+   "pais": "PL"
+  },
+  "Ministry of Defence": {
+   "es": "el Ministerio de Defensa",
+   "en": "the Ministry of Defence"
+  },
+  "An Garda S\u00edoch\u00e1na": {
+   "es": "la Polic\u00eda de Irlanda",
+   "en": "the Irish police",
+   "original": true,
+   "pais": "IE"
+  },
+  "AirNav Ireland": {
+   "es": "AirNav Ireland (control a\u00e9reo de Irlanda)",
+   "en": "AirNav Ireland (Irish air navigation service)",
+   "pais": "IE"
+  },
+  "ENAV": {
+   "es": "ENAV (control a\u00e9reo de Italia)",
+   "en": "ENAV (Italian air navigation service)",
+   "pais": "IT"
   }
  },
  "por_pais": {

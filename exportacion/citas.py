@@ -17,6 +17,7 @@ Se añade al publicar, sobre lo ya proyectado: la base no cambia.
 """
 
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -224,14 +225,61 @@ def con_sus_lugares(publico: Documento) -> None:
         }
 
 
+# Las palabras que delatan el nombre de una autoridad escrito en la otra lengua de la web. El
+# extractor escribe en español los nombres que no da la noticia («Autoridades de Chipre»,
+# «Gobierno de Polonia») y se mandaban a traducir con la lengua de la noticia: el traductor, que
+# copia el original en su lengua, dejaba «Autoridades de Chipre» como inglés (EODI-2026-00002,
+# Pafos: «According to Autoridades de Chipre», 12 de diciembre de 2026), y al revés «Ministry of
+# Defence» como español.
+_NOMBRE_EN_ESPANOL = re.compile(
+    r"(?<!\w)(?:Autoridades|autoridades|Gobierno|Ministerio|Ministro|ministro|Policía|Fuerzas"
+    r"|Ejército|Asuntos|Exteriores|Defensa|Infraestructuras|Transportes?|Presidencia|Agencia"
+    r"|Servicio|Departamento|gestión|nacional|de|d[e]l|y)(?!\w)"
+)
+_NOMBRE_EN_INGLES = re.compile(
+    r"(?<!\w)(?:Authorities|authorities|Government|Ministry|Minister|Police|Forces|Army|Agency"
+    r"|Service|Department|Defence|Defense|Foreign|Affairs|Office|the|of|and)(?!\w)"
+)
+
+
 def autoridad_bien_escrita(hecha: Documento) -> bool:
     """Si la traducción de una autoridad está escrita en español y en inglés: letras latinas y
-    ninguna palabra de otra lengua (la regla de la web, web/tests/fichas.test.tsx)."""
-    return all(
-        nombres_lugar.latino_puro(str(hecha.get(idioma) or ""))
-        and not nombres_lugar.palabras_ajenas(str(hecha.get(idioma) or ""), idioma)
-        for idioma in ("es", "en")
+    ninguna palabra de otra lengua (la regla de la web, web/tests/fichas.test.tsx), tampoco las
+    del nombre de una institución en la otra lengua («Autoridades de Chipre» como inglés)."""
+    es, en = str(hecha.get("es") or ""), str(hecha.get("en") or "")
+    return (
+        all(
+            nombres_lugar.latino_puro(texto) and not nombres_lugar.palabras_ajenas(texto, idioma)
+            for idioma, texto in (("es", es), ("en", en))
+        )
+        and not _NOMBRE_EN_ESPANOL.search(en)
+        and not _NOMBRE_EN_INGLES.search(es)
     )
+
+
+def idioma_del_nombre(nombre: str, idioma: str) -> str:
+    """La lengua en que está escrito el nombre de una autoridad: el español o el inglés si sus
+    palabras lo dicen (el extractor escribe en español los que no da la noticia), si no la de la
+    noticia. Es la que se le da al traductor, que copia el original en su lengua."""
+    # Solo por las palabras de institución: «de» o «y» también son de otras lenguas («Centrul
+    # Național Militar de Comandă»).
+    espanol = _INSTITUCION_ES.search(nombre) is not None
+    ingles = _INSTITUCION_EN.search(nombre) is not None
+    if espanol and not ingles:
+        return "es"
+    if ingles and not espanol:
+        return "en"
+    return idioma
+
+
+_INSTITUCION_ES = re.compile(
+    r"(?<!\w)(?:Autoridades|Gobierno|Ministerio|Ministro|Policía|Fuerzas|Ejército|Asuntos"
+    r"|Exteriores|Defensa|Infraestructuras|Presidencia)(?!\w)"
+)
+_INSTITUCION_EN = re.compile(
+    r"(?<!\w)(?:Authorities|Government|Ministry|Minister|Police|Forces|Army|Defence|Defense"
+    r"|Foreign Affairs)(?!\w)"
+)
 
 
 def con_autoridades(
@@ -253,7 +301,10 @@ def con_autoridades(
         elif hecha is not None:
             escritas[nombre] = hecha
         else:
-            faltan.setdefault(huella_texto(nombre), (idioma, autoridades.MARCA + nombre))
+            faltan.setdefault(
+                huella_texto(nombre),
+                (idioma_del_nombre(nombre, idioma), autoridades.MARCA + nombre),
+            )
     if escritas:
         publico["autoridades"] = escritas
 

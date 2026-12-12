@@ -166,3 +166,51 @@ export function sobrantes(ficheros: readonly Guardado[], tope = TOPE_BYTES, obje
   }
   return fuera;
 }
+
+// Los datos de la web (diciembre de 2026): /datos/… y los objetos del almacén que no son el mapa de
+// fondo (estado.json, directo.json, salud.json, gnss/…). Cada carga de página los vuelve a pedir y
+// eran unas 8.000 de las 15.400 peticiones de una pasada de 11 trabajos. Dentro de un mismo trabajo
+// se sirven de la memoria durante VIGENCIA_DATOS_MS: cambian como mucho una vez por hora (directo,
+// cada minuto) y las pruebas que comparan cifras entre páginas ven así los mismos datos.
+
+/** Cuánto vale una respuesta de datos guardada en memoria. */
+export const VIGENCIA_DATOS_MS = 120_000;
+
+/** La clave de una petición de datos de la web que se puede guardar en memoria, o null. */
+export function datoDe(direccion: string, sitio: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(direccion);
+  } catch {
+    return null;
+  }
+  if (url.host !== sitio) return null;
+  const camino = url.pathname;
+  if (camino === `/almacen/${OBJETO_TESELAS}`) return null;
+  if (!camino.startsWith("/datos/") && !camino.startsWith("/almacen/")) return null;
+  return `${camino}${url.search}`;
+}
+
+/** Las cabeceras que no se repiten al servir un dato de la memoria (las pone Playwright). */
+const CABECERAS_DE_TRANSPORTE = new Set(["content-encoding", "content-length", "transfer-encoding", "connection"]);
+
+/** Las cabeceras de una respuesta de datos, sin las de transporte. */
+export function cabecerasDeDato(cabeceras: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(Object.entries(cabeceras).filter(([n]) => !CABECERAS_DE_TRANSPORTE.has(n.toLowerCase())));
+}
+
+// Conexiones cortadas (noviembre y diciembre de 2026): en las pasadas de 11 trabajos a la vez, la
+// protección por defecto de Vercel corta a veces las conexiones de los ejecutores (ECONNRESET,
+// «Connection reset by peer» en el TLS); una petición del mapa cortada salía como
+// «europa-z14.pmtiles … net::ERR_FAILED» y la prueba fallaba. Lo que pasa por la caché de los
+// recorridos se repite tras una espera antes de darlo por perdido.
+
+/** Esperas antes de cada nuevo intento de una petición cortada (ms). */
+export const ESPERAS_REINTENTO_MS = [1_000, 3_000, 6_000] as const;
+
+/** Si un error de route.fetch() es una conexión cortada (y vale la pena repetir la petición). */
+export function esCorte(error: unknown): boolean {
+  const texto = error instanceof Error ? error.message : String(error);
+  if (/has been closed|context disposed|already handled/i.test(texto)) return false;
+  return /ECONNRESET|ECONNREFUSED|ETIMEDOUT|EPIPE|socket hang up|reset by peer|TLS handshake|ERR_CONNECTION|other side closed/i.test(texto);
+}

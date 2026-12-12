@@ -508,6 +508,14 @@ function comoConsta(d: IncidenteDetalle, idioma: Idioma): string {
       return es ? `atribuido a ${actor} por ${autoridadEscrita(a.autoridad, idioma)}` : `attributed to ${actor} by ${autoridadEscrita(a.autoridad, idioma)}`;
     }
     case "confirmado":
+      // Con el dron sin confirmar, lo confirmado es el suceso, no el dron: «Posible dron sobre
+      // Pafos (confirmado por una autoridad a …)» se leía como dron confirmado (EODI-2026-00002,
+      // 12 de diciembre de 2026). Como los avisos desde PR 511: «suceso confirmado».
+      if (d.presencia_dron !== "confirmada") {
+        return es
+          ? "suceso confirmado por una autoridad (sin confirmar que fuera un dron)"
+          : "event confirmed by an authority (not confirmed to be a drone)";
+      }
       return es ? "confirmado por una autoridad" : "confirmed by an authority";
     case "desmentido":
       return es ? "desmentido (una autoridad niega el incidente)" : "denied (an authority denies the incident)";

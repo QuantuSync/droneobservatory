@@ -71,6 +71,36 @@ AUTORIDADES_DEL_DRON = frozenset(
 )  # fmt: skip
 # Declaraciones que, de una autoridad competente, atribuyen el suceso (un dron) a lo que pasó.
 _CON_DRONES = frozenset({"incidente", "autoria"})
+# El dron dicho como aeronave, aparato, vehículo u objeto volador sin piloto o no tripulado:
+# siempre el nombre con su «sin piloto», nunca «sin piloto» suelto. Las siglas UAS y RPAS van
+# enteras.
+_SIN_PILOTO = (
+    # inglés
+    r"un(?:manned|crewed)\s+(?:aerial\s+|air\s+|flying\s+)?(?:vehicle|aircraft|system|object|"
+    r"craft|device)s?|remotely[\s-]piloted\s+aircraft\w*|"
+    # Las siglas, no el sistema contra ellas («counter-UAS»).
+    r"(?<!counter-)(?<!counter )(?<!anti-)(?:uas|rpas)(?!\w)|"
+    # español y portugués
+    r"(?:aeronaves?|aparatos?|veh[ií]culos?\s+a[ée]reos?|objetos?\s+(?:volador(?:es)?|"
+    r"voadore?s?|a[ée]reos?))\s+(?:n(?:o|ão)\s+tripulad\w*|sin\s+piloto|sem\s+piloto)|"
+    # rumano
+    r"(?:aparat\w*|obiect\w*|aeronav\w*|vehicul\w*)\s+(?:de\s+zbor\s+|aerian\w*\s+)?"
+    r"f[ăa]r[ăa]\s+pilot|"
+    # francés e italiano
+    r"(?:a[ée]ronefs?|appareils?|engins?|v[ée]hicules?\s+a[ée]riens?)\s+(?:sans\s+(?:pilote|"
+    r"[ée]quipage)|t[ée]l[ée]pilot[ée]\w*)|"
+    r"(?:aeromobil\w*|velivol\w*|apparecch\w*|veicol\w*\s+aere\w*)\s+(?:a\s+pilotaggio\s+"
+    r"remoto|senza\s+pilota)|"
+    # alemán, neerlandés, danés, noruego, sueco, finés, estonio y húngaro
+    r"unbemannte\w*\s+(?:luftfahrzeug\w*|flugger[äa]t\w*|flugobjekt\w*|flugk[öo]rper\w*|"
+    r"luftfahrtsystem\w*)|onbemand\w*\s+(?:luchtvaartuig\w*|vliegtuig\w*|toestel\w*)|"
+    r"ubemand\w*\s+(?:luftfart\w*|fly\w*)|ubemann\w*\s+(?:luftfart\w*|fly\w*)|"
+    r"obemann\w*\s+(?:luftfar\w*|flyg\w*)|miehittämät\w*\s+(?:ilma-alu\w*|lento\w*)|"
+    r"mehitamata\s+(?:õhusõiduk\w*|lennu\w*)|pil[óo]ta\s+n[ée]lk[üu]li\s+(?:l[ée]gi\s*)?"
+    r"(?:j[áa]rm[űu]\w*|rep[üu]l[őo]\w*)|"
+    # croata, serbio y bosnio en latino, y búlgaro, serbio y macedonio en cirílico
+    r"bespilot\w*|безпилот\w*"
+)
 # Formas que el filtro de noticias no recoge por la declinación (genitivo griego) o por ser
 # el adjetivo y no el nombre («bezpilotní letoun»).
 _DRONES_DECLINADOS = re.compile(
@@ -79,7 +109,8 @@ _DRONES_DECLINADOS = re.compile(
     # (EODI-2026-00171); el lituano «bepiločio orlaivio» (EODI-2026-00037).
     r"shahed\w*|geran\w*|gerbera\w*|"
     # «dos aeronaves no tripuladas» (EODI-2026-00488): el dron sin la palabra dron.
-    r"aeronaves? n(?:o|ão) tripulad\w*)",
+    # Y la aeronave, el aparato o el objeto volador sin piloto o no tripulado (_SIN_PILOTO).
+    r"aeronaves? n(?:o|ão) tripulad\w*|" + _SIN_PILOTO + r")",
     re.IGNORECASE,
 )
 # La autoridad lo deja abierto: posible, presunto o sospechoso; objeto no identificado; se
@@ -644,16 +675,120 @@ def _con_reserva(frase: str, inicio: int) -> bool:
     return False
 
 
+# El operador o el dueño del dron detenido, identificado o localizado (12 de diciembre de 2026,
+# igual en todas las lenguas): la autoridad que lo cuenta da el dron por hecho aunque no lo nombre.
+# «wysłani na miejsce funkcjonariusze bez trudu namierzyli operatora» (el portavoz de la Policía
+# de Gdynia, EODI-2026-00889, que quedó en «posible dron» con un operador detenido y acusado). El
+# operador solo cuenta con un verbo de detención, identificación o hallazgo en la misma oración,
+# y no el de otra cosa («el operador del aeropuerto», «operatorul rețelei»). El dron intervenido,
+# incautado o encontrado ya lo afirma la regla: lo nombra sin reserva («tok beslag i dronen»).
+_OPERADOR = re.compile(
+    r"(?<!\w)(?:operators?|operador(?:es|a|as)?|operator(?:e|i|a|em|ul|ului|ii|ius|iai|s)?|"
+    r"opérat(?:eur|rice)s?|télépilotes?|operatør\w*|operaator\w*|operátor\w*|lennättäjä\w*|"
+    # Su dueño: «el aparato fue detectado … y su dueño fue localizado» (la Guardia Civil,
+    # EODI-2026-00734, Urda).
+    r"owners?|dueñ[oa]s?|propietari[oa]s?|proprietari[oa]?|propriétaires?|besitzer\w*|"
+    r"eigena(?:a|ren)r\w*|eier(?:en|ne)?|ejer(?:en|ne)?|ägaren?|właściciel\w*|proprietar\w*|"
+    r"omistaja\w*|savinink\w*|īpašniek\w*|omanik\w*)"
+    r"(?!\w)",
+    re.IGNORECASE,
+)
+_OPERADOR_DE_OTRA_COSA = re.compile(
+    r"^\s+(?:(?:of|de|del|da|do|des|du|di|della|dello|van|von|af|av)\s+(?:the\s+|la\s+|el\s+|l['’]\s*)?)?"
+    r"(?:airport|aeropuert\w*|aéroport\w*|aeroport\w*|flughafen\w*|lotnisk\w*|lufthavn\w*|"
+    r"flygplats\w*|lentoasem\w*|port\w*|terminal\w*|network\w*|red(?:es)?|rețel\w*|retel\w*|"
+    r"sieci|netz\w*|infrastru\w*|central\w*|plant|elektrowni\w*|kraftwerk\w*|rail\w*|"
+    r"ferrocarril\w*|kolej\w*|tele\w*|system\w*|sistem\w*|energ\w*|gas\w*|"
+    r"aéroportuaire|aeroportual\w*|aeroportuar\w*)(?!\w)",
+    re.IGNORECASE,
+)
+_OPERADOR_DETENIDO = re.compile(
+    r"(?<!\w)(?:arrest\w*|detain\w*|identified|located|traced|apprehend\w*|charged|caught|"
+    r"tracked\s+down|detenid\w*|detuv\w*|identific\w*|localiz\w*|imputad\w*|detid\w*|"
+    r"arrestat\w*|fermat\w*|individuat\w*|denunciat\w*|rintracciat\w*|interpell\w*|arrêté\w*|"
+    r"localis\w*|zatrzyma\w*|namierz\w*|ujęt\w*|ujęl\w*|zarzut\w*|wylegitymowa\w*|"
+    r"zidentyfikowa\w*|odnalezion\w*|reținut\w*|retinut\w*|reţinut\w*|identificat\w*|"
+    r"depistat\w*|prins\w*|găsit\w*|localizat\w*|festgenommen|identifiziert\w*|ermittelt|"
+    r"gestellt|ausfindig|aangehouden|opgepakt|geïdentificeerd|anholdt|sigtet|tilbageholdt|"
+    r"identificeret|pågrepet|siktet|identifisert|gripen|gripits|anhållen|identifierad\w*|"
+    r"kiinni|tunnistett\w*|tavoitett\w*|puhutett\w*|löydettiin|löysi|sulaikyt\w*|surast\w*|"
+    r"aizturēt\w*|kinni\s+peet\w*|tuvastat\w*|zadržen\w*|zadrželi|dopaden\w*)(?!\w)",
+    re.IGNORECASE,
+)
+# El operador de otra cosa nombrada delante («airport operator», «network operator»).
+_OTRA_COSA_DELANTE = re.compile(
+    r"(?:airport|port|network|grid|rail\w*|train|telecom\w*|mobile|phone|crane|radar|tour|"
+    r"system|plant|terminal|energy|power|gas|tower|lotniska|portu|sieci)\W*$",
+    re.IGNORECASE,
+)
+# El operador sujeto del verbo, en activa: «the operator identified a fault», «operatorul a
+# identificat», «operator zidentyfikował». Lo detenido o identificado es el operador, en pasiva
+# («was arrested», «a fost reținut», «został zatrzymany») o como objeto («detained the operator»).
+_OPERADOR_SUJETO = re.compile(
+    r"^\s*,?\s*(?:has\s+|had\s+|hat\s+|heeft\s+|har\s+|a\s+|ha\s+)?"
+    r"(?:identified|located|traced|detained|arrested|charged|caught|identificó|localizó|"
+    r"identific[oò]u|identificat|depistat|găsit|localizat|reținut|zidentyfikował\w*|"
+    r"namierzył\w*|ustalił\w*|zatrzymał\w*|ermittelt|identifiziert|identifierade|"
+    r"identificerede|identifiserte|tunnisti|individuato|localisé)(?!\w)",
+    re.IGNORECASE,
+)
+# De qué es el operador o el dueño, si lo dice: «the owner of the house», «el dueño de la finca»
+# son de otra cosa; «el dueño de un dron», «operatorul dronei» no.
+_DE_QUE = re.compile(
+    r"^\s+(?:of|del?|da|do|des|du|di|della|dello|van|von|af|av|z|ze)\s+"
+    r"(?:(?:the|a|an|la|el|los|las|le|les|l['’]|un|una|une|het|de|den|det|der|die|das)\s+)?"
+    r"(?P<cosa>[\w’'-]+(?:\s+[\w’'-]+)?)",
+    re.IGNORECASE,
+)
+_OPERADOR_HASTA_EL_VERBO = 90
+_NEGADO_ANTES = 25
+
+
+def operadores_detenidos(frase: str) -> list[str]:
+    """El operador del dron que la frase cuenta detenido, identificado o localizado
+    (`_OPERADOR`, `_OPERADOR_DETENIDO`), en la misma oración y a como mucho
+    `_OPERADOR_HASTA_EL_VERBO` caracteres, sin que sea el operador de otra cosa
+    (`_OPERADOR_DE_OTRA_COSA`) ni lo cuente como aviso o sospecha (`_con_reserva`)."""
+    resultado = []
+    for operador in _OPERADOR.finditer(frase):
+        de_que = _DE_QUE.match(frase[operador.end() :])
+        if (
+            (de_que is not None and not habla_de_drones(de_que.group("cosa")))
+            or _OPERADOR_DE_OTRA_COSA.match(frase[operador.end() :])
+            or _OTRA_COSA_DELANTE.search(frase[max(0, operador.start() - 20) : operador.start()])
+            or _OPERADOR_SUJETO.match(frase[operador.end() :])
+        ):
+            continue
+        desde = max(0, operador.start() - _OPERADOR_HASTA_EL_VERBO)
+        cerca = frase[desde : operador.end() + _OPERADOR_HASTA_EL_VERBO]
+        antes, despues = cerca[: operador.start() - desde], cerca[operador.end() - desde :]
+        antes = antes[max(antes.rfind("."), antes.rfind("!"), antes.rfind("?")) + 1 :]
+        fin = min((i for i in (despues.find("."), despues.find("!"), despues.find("?")) if i >= 0),
+                  default=len(despues))  # fmt: skip
+        oracion = antes + " " + despues[:fin]
+        # Sin negar el verbo: «the operator has not been identified», «operatorul nu a fost
+        # identificat» (la negación en las `_NEGADO_ANTES` letras de delante del verbo).
+        if not any(
+            not _NEGACION.search(oracion[max(0, v.start() - _NEGADO_ANTES) : v.start()])
+            for v in _OPERADOR_DETENIDO.finditer(oracion)
+        ):
+            continue
+        if not _con_reserva(frase, operador.start()):
+            resultado.append(operador.group(0))
+    return resultado
+
+
 def drones_afirmados(frase: str) -> list[str]:
     """Los drones que la frase afirma: los que nombra sin negarlos ni darlos como aviso, sospecha
-    o respuesta de la autoridad (`_con_reserva`)."""
+    o respuesta de la autoridad (`_con_reserva`), y el operador del dron detenido o identificado
+    (`operadores_detenidos`)."""
     limpia = _DRON_NEGADO.sub(" ", frase)
     resultado = []
     for patron in (solo_dron(), _DRONES_DECLINADOS):
         for dron in patron.finditer(limpia):
             if not _con_reserva(limpia, dron.start()):
                 resultado.append(dron.group(0))
-    return resultado
+    return resultado + operadores_detenidos(limpia)
 
 
 def habla_del_suceso(frase: str) -> bool:

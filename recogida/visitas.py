@@ -60,6 +60,16 @@ personas, como mucho 7 (Chrome 145 en macOS a 1.366 px, desde varios países, se
 personas). Del 19/11 al 2/12 aparta 18 sesiones más, todas de Chrome 148–150 a anchos de 1.214 a
 1.386 px.
 
+Ráfagas de páginas (desde el 12 de diciembre de 2026): el 11/12 a las 16:11 UTC un navegador
+desde EE. UU. (Windows, Chrome 155, 2560 px) abrió 70 páginas en un minuto en tres sesiones (32, 28
+y 10), con una pausa mediana de 0 a 1 s entre una y otra; contaban como personas porque cada sesión
+tenía varias páginas. Una sesión con `UMBRAL_RAFAGA` páginas o más en 60 s y una pausa mediana de
+`PAUSA_RAFAGA_S` s o menos no es de una persona: se aparta como las demás. Medido del 27/11 al
+12/12 (1.721 sesiones): fuera de esas tres, la sesión con más páginas en un minuto tiene 14, con 4 s
+de pausa mediana (y 12, 10 y 10 páginas con 6, 12,5 y 3 s); quien lee de verdad, como la persona de
+España (Windows, Chrome 156, 1280 px) que vio 91 páginas el 9/12, deja como mucho 6 en un minuto y
+36,5 s de pausa mediana, y sigue contando.
+
 Lo que se anota queda en `$SECRETOS/visitas.json`, que lee la vigilancia.
 
 Uso: python -m recogida.visitas pasada
@@ -73,12 +83,14 @@ from __future__ import annotations
 import argparse
 import gzip
 import hashlib
+import itertools
 import json
 import logging
 import os
 import re
 import shutil
 import sqlite3
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -218,6 +230,14 @@ UMBRAL_SEMANA = 20
 DIAS_VENTANA = 7
 # Lo que el resumen escribe en vez de la huella para las sesiones de ancho suelto.
 ANCHO_CAMBIANTE = "ancho distinto en cada visita"
+# Ráfaga de páginas (docstring): las páginas de una sesión en 60 s y la pausa mediana entre dos
+# seguidas a partir de las que no es una persona. Personas, del 27/11 al 12/12: como mucho 14 en
+# un minuto, con 4 s de mediana; el robot del 11/12, de 10 a 32 con 0 a 1 s.
+UMBRAL_RAFAGA = 10
+PAUSA_RAFAGA_S = 2.0
+VENTANA_RAFAGA_S = 60
+# Lo que el resumen escribe en vez de la huella para las ráfagas.
+RAFAGA = "páginas a segundos unas de otras"
 
 
 # --- Utilidades -------------------------------------------------------------------------------
@@ -311,6 +331,9 @@ class Sesion:
     ancho: int | None
     # Primera visita del navegador al sitio (GoatCounter: first_visit).
     primera: bool = True
+    # Las páginas vistas en 60 s, como mucho, y la pausa mediana entre dos seguidas (en s).
+    en_un_minuto: int = 1
+    pausa_mediana: float | None = None
 
     @property
     def movil(self) -> bool:
@@ -319,6 +342,15 @@ class Sesion:
     @property
     def huella(self) -> tuple[str, str, str, str]:
         return (self.lugar.split("-", 1)[0], self.sistema, self.navegador, str(self.ancho or ""))
+
+    @property
+    def rafaga(self) -> bool:
+        """Muchas páginas a segundos unas de otras: no las lee una persona (docstring)."""
+        return (
+            self.en_un_minuto >= UMBRAL_RAFAGA
+            and self.pausa_mediana is not None
+            and self.pausa_mediana <= PAUSA_RAFAGA_S
+        )
 
     @property
     def suelta(self) -> bool:
@@ -352,6 +384,7 @@ def sesiones_del_dia(conexion: sqlite3.Connection, dia: date) -> list[Sesion]:
         ).fetchall()
     )
     navegadores = _navegadores(conexion)
+    ritmos = _ritmos(conexion, rango)
     sesiones = []
     for clave, ref, esquema, lugar, sistema, ancho, navegador, primera in conexion.execute(
         "select h.session, r.ref, r.ref_scheme, h.location, coalesce(s.name, ''), h.width,"
@@ -372,9 +405,35 @@ def sesiones_del_dia(conexion: sqlite3.Connection, dia: date) -> list[Sesion]:
                 navegadores.get(int(navegador or 0), ""),
                 None if ancho is None else int(ancho),
                 primera is None or bool(primera),
+                *ritmos.get(clave, (1, None)),
             )
         )
     return sesiones
+
+
+def _ritmos(
+    conexion: sqlite3.Connection, rango: tuple[str, str]
+) -> dict[Any, tuple[int, float | None]]:
+    """{sesión: (páginas en 60 s como mucho, pausa mediana entre dos seguidas en s)} del día."""
+    momentos: dict[Any, list[datetime]] = {}
+    for clave, creado in conexion.execute(
+        "select session, created_at from hits where created_at >= ? and created_at < ?"
+        " order by created_at, hit_id",
+        rango,
+    ):
+        instante = _instante(str(creado).replace(" ", "T"))
+        if instante is not None:
+            momentos.setdefault(clave, []).append(instante)
+    ritmos: dict[Any, tuple[int, float | None]] = {}
+    for clave, lista in momentos.items():
+        pausas = [(b - a).total_seconds() for a, b in itertools.pairwise(lista)]
+        inicio, maximo = 0, 1
+        for n, momento in enumerate(lista):
+            while (momento - lista[inicio]).total_seconds() > VENTANA_RAFAGA_S:
+                inicio += 1
+            maximo = max(maximo, n - inicio + 1)
+        ritmos[clave] = (maximo, statistics.median(pausas) if pausas else None)
+    return ritmos
 
 
 def huellas_automaticas(sesiones: Iterable[Sesion]) -> dict[tuple[str, str, str, str], int]:
@@ -444,10 +503,14 @@ def de_personas(
     cambiantes = anchos_sueltos(sesiones, anteriores)
     fuera = {id(s) for lista in cambiantes.values() for s in lista}
     quedan = []
+    rafagas: Counter[str] = Counter()
     for s in sesiones:
         if s.huella in huellas and s.paginas == 1 and not s.ref and not s.movil:
             continue
         if id(s) in fuera:
+            continue
+        if s.rafaga:
+            rafagas[_nombre_navegador(s.navegador)] += 1
             continue
         quedan.append(s)
     apartadas = dict(huellas)
@@ -455,6 +518,8 @@ def de_personas(
         solo_aqui = sum(1 for s in lista if s.huella not in huellas)
         if solo_aqui:
             apartadas[("", "", navegador, ANCHO_CAMBIANTE)] = solo_aqui
+    for navegador, n in rafagas.items():
+        apartadas[("", "", navegador, RAFAGA)] = n
     return quedan, apartadas
 
 
@@ -512,8 +577,8 @@ def visitas_del_dia(conexion: sqlite3.Connection, dia: date) -> Visitas:
     resultado.huellas = sorted(
         (
             (
-                f"{h[2] or 'navegador desconocido'}, {ANCHO_CAMBIANTE}"
-                if h[3] == ANCHO_CAMBIANTE
+                f"{h[2] or 'navegador desconocido'}, {h[3]}"
+                if h[3] in (ANCHO_CAMBIANTE, RAFAGA)
                 else ", ".join(
                     (
                         nombre_pais(h[0], nombres, str(ingles.get(h[0], ""))),
@@ -1236,7 +1301,8 @@ def texto_resumen(d: Datos) -> str:
                 [
                     f"  Tráfico automático apartado: {numero(v.automaticas)} sesiones de una"
                     " página, sin referente y con la misma huella o con un ancho distinto en cada"
-                    " visita (no cuentan en ninguna cifra)",
+                    " visita, o con muchas páginas a segundos unas de otras (no cuentan en"
+                    " ninguna cifra)",
                     *(f"    {huella}: {numero(n)}" for huella, n in v.huellas),
                 ]
                 if v.automaticas
