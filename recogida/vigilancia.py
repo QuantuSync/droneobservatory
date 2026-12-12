@@ -77,8 +77,10 @@ Problemas (cada uno con su frase):
   protección de la auditoría (R, V, W, P, X);
 - **version_anterior**: la red de la publicación (exportacion/puerta.py) ha sacado una
   ficha marcada en P, R, V, W o X en su última versión buena (o como en la publicación anterior,
-  o la ha dejado fuera si nunca se publicó): la frase lleva la ficha, la comprobación y lo que
-  cambia, datos de fichas ya publicadas;
+  o la ha dejado fuera si nunca se publicó), o su versión de ahora no pasa la validación
+  («sin_entrada»): la frase lleva la ficha, la comprobación y lo que cambia, datos de fichas ya
+  publicadas. Sigue abierta mientras una ficha sustituida hoy o ayer salga en la auditoría de la
+  presencia o del titular (AB, AD, AJ, AM), aunque ya se publique en su versión de ahora;
 - **guardian**: el guardián del sistema (recogida/guardian.py) no ha podido arreglar algo (un
   dispositivo de /dev, /tmp, sshd, el disco por encima del 90 % tras limpiar, o dos recogidas
   seguidas que fallan por el sistema con el reinicio de último recurso ya gastado en 6 horas);
@@ -117,7 +119,7 @@ import sys
 import time
 import urllib.request
 from collections.abc import Callable, Sequence
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -342,6 +344,34 @@ def problemas_del_control(estado: dict[str, Any]) -> list[dict[str, str]]:
     }]  # fmt: skip
 
 
+# La ficha sin entrada en la exportación (exportacion/puerta.SIN_ENTRADA): no valida.
+SIN_ENTRADA = "sin_entrada"
+# Las comprobaciones de la auditoría que dicen que la presencia o el titular publicados no son lo
+# que dicen sus fuentes (proceso/auditoria_fichas.py).
+AUDITORIA_PRESENCIA = ("AB", "AD", "AJ", "AM")
+
+
+def sustituidas_aun_marcadas(estado: dict[str, Any]) -> list[str]:
+    """Las fichas que la publicación sacó en su versión anterior hoy o ayer
+    (control.json, cerrojo.version_anterior_dias) y que ahora salen en una comprobación de la
+    presencia o del titular de la auditoría (auditoria.ids)."""
+    cerrojo = (estado or {}).get("cerrojo") or {}
+    dias = cerrojo.get("version_anterior_dias") or {}
+    hoy = str((estado or {}).get("dia") or max(dias, default=""))
+    try:
+        ayer = (date.fromisoformat(hoy) - timedelta(days=1)).isoformat()
+    except ValueError:
+        return []
+    recientes = {i for d, ids_dia in dias.items() if d >= ayer for i in ids_dia or []}
+    ids = ((estado or {}).get("auditoria") or {}).get("ids") or {}
+    marcadas = {
+        str(e).split("→")[-1].split(" ")[0]
+        for c in AUDITORIA_PRESENCIA
+        for e in ids.get(c) or []
+    }  # fmt: skip
+    return sorted(recientes & marcadas)
+
+
 def problemas_del_cerrojo(estado: dict[str, Any]) -> list[dict[str, str]]:
     """El cerrojo de lo decidido (proceso/protegido.py) ha fallado, o, con el cerrojo en «aplicar»,
     una ficha sale en una comprobación de protección de la auditoría: lo publicado no es lo
@@ -362,10 +392,14 @@ def problemas_del_cerrojo(estado: dict[str, Any]) -> list[dict[str, str]]:
             "frase": f"{len(repetidos)} fichas publicadas no se han podido guardar 3 veces "
             "seguidas: siguen publicadas con su versión anterior (control.json).",
         })  # fmt: skip
-    if sustituidas := cerrojo.get("version_anterior") or []:
+    sustituidas = cerrojo.get("version_anterior") or []
+    if sustituidas:
         # La red de la publicación (exportacion/puerta.py): la ficha, la comprobación y lo
-        # que cambia. Son fichas publicadas, sin nada del servidor.
+        # que cambia. Son fichas publicadas, sin nada del servidor. La que no tiene entrada no
+        # está marcada por la auditoría: su versión de ahora no pasa la validación (#520 y #522,
+        # EODI-2026-01062 y 01068, decían «marcadas por la auditoría»).
         partes = []
+        sin_validar = sum(1 for s in sustituidas if SIN_ENTRADA in (s.get("comprobaciones") or []))
         for s in sustituidas[:MAX_VERSION_ANTERIOR]:
             cambios = "; ".join(
                 f"{campo}: {antes} → {despues}"
@@ -376,10 +410,27 @@ def problemas_del_cerrojo(estado: dict[str, Any]) -> list[dict[str, str]]:
             )
             partes.append(f"{s.get('id')} ({', '.join(s.get('comprobaciones') or [])}; "
                           f"{como}): {cambios or 'sin diferencias'}")  # fmt: skip
+        marcadas = len(sustituidas) - sin_validar
+        quien = " y ".join(
+            t for t in (
+                f"{marcadas} fichas marcadas por la auditoría" if marcadas else "",
+                f"{sin_validar} fichas cuya versión de ahora no pasa la validación"
+                if sin_validar else "",
+            ) if t
+        )  # fmt: skip
         problemas.append({
             "id": "version_anterior",
-            "frase": f"{len(sustituidas)} fichas marcadas por la auditoría salen en su versión "
-            "anterior: " + " | ".join(partes),
+            "frase": f"{quien} salen en su versión anterior: " + " | ".join(partes),
+        })  # fmt: skip
+    elif siguen := sustituidas_aun_marcadas(estado):
+        # Que la ficha vuelva a salir en su versión de ahora no la deja bien: la incidencia se
+        # cierra cuando lo publicado tampoco sale en la auditoría de la presencia o del titular.
+        # EODI-2026-01062 salió confirmada a las 02:17 del 4/12/2026 y #520 se cerró sola.
+        problemas.append({
+            "id": "version_anterior",
+            "frase": f"{len(siguen)} fichas que salieron en su versión anterior hoy o ayer se "
+            "publican ya en su versión de ahora, pero siguen en la auditoría de la presencia o "
+            "del titular: " + ", ".join(siguen[:MAX_VERSION_ANTERIOR]),
         })  # fmt: skip
     proteccion = cerrojo.get("proteccion") or {}
     if cerrojo.get("modo") == "aplicar" and proteccion:

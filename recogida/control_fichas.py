@@ -47,6 +47,7 @@ modo «control_repaso», 4 dólares y después 6 más (el 14 de octubre de 2026)
 
 import argparse
 import copy
+import dataclasses
 import hashlib
 import json
 import logging
@@ -1688,6 +1689,46 @@ def procesar_traduccion(ctx: Contexto, peticion: Peticion,
         registro.warning("traducción %s: %d de %d citas sin las dos traducciones",
                          peticion.clave, len(tanda) - len(nuevas), len(tanda))  # fmt: skip
     ctx.resultado.traducidas += ctx.almacen.guardar_traducciones(nuevas, _iso(ctx.ahora))
+    redecidir_con_traducciones(ctx, set(nuevas))
+
+
+def redecidir_con_traducciones(ctx: Contexto, huellas: set[str]) -> list[str]:
+    """Las fichas con una fuente de autoridad cuya frase acaba de recibir su traducción vuelven a
+    decidir la presencia y el titular con ella, en la misma pasada y con el mismo cerrojo
+    (`con_titulo_y_presencia_decididos`). La validación lee las traducciones al momento
+    (validaciones.errores_presencia), y hasta la pasada siguiente del control la ficha quedaba
+    con la presencia de antes, inválida: EODI-2026-01062 (4/12/2026, 01:17) y EODI-2026-01068
+    (7/12/2026, 20:17) salieron de la publicación en su versión anterior («sin_entrada») porque
+    la traducción llegó después de las reglas de esa pasada. Devuelve las fichas que cambian."""
+    if not huellas:
+        return []
+    if not ctx.modelos:
+        # La pasada de las traducciones pendientes no trae el vocabulario de modelos: sin él, una
+        # ficha con modelo no validaría al guardarse.
+        from recogida.extractor import modelos_base
+
+        vocabulario = modelos_base() | frozenset(ctx.almacen.vocabulario("modelo_dron"))
+        ctx = dataclasses.replace(ctx, modelos=vocabulario)
+    cambiadas = []
+    for incidente in _activos(ctx.almacen):
+        try:
+            frases = {
+                huella_texto(str(f.get("frase_origen") or ""))
+                for f in incidente.get("fuentes", [])
+                if declaraciones.de_autoridad(f) and str(f.get("frase_origen") or "").strip()
+            }
+            if not frases & huellas:
+                continue
+            nuevo, motivos = con_titulo_y_presencia_decididos(incidente)
+            if motivos:
+                nuevo = incidentes.aplicar_reglas(nuevo)
+                if _guardar(ctx, incidente, nuevo, "; ".join(motivos)):
+                    cambiadas.append(str(incidente["id"]))
+        except Exception as error:
+            # Cada ficha, aislada: la que falla se apunta y las demás siguen.
+            registro.exception("presencia de %s sin decidir con su traducción", incidente.get("id"))
+            ctx.resultado.errores.append(f"{incidente.get('id')}: traducción: {error!r}"[:200])
+    return cambiadas
 
 
 def traducir(ctx: Contexto, citas: dict[str, tuple[str, str]], hechas: set[str]) -> None:
