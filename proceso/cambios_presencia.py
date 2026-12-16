@@ -15,6 +15,15 @@ Solo se publica lo que ya es público: el motivo escrito para la web (nunca el m
 historial), la frase de origen de una fuente pública (recortada) y su medio y su enlace. Se publican
 los cambios desde que la ficha salió en la web, uno por hora como mucho (lo que va y vuelve dentro
 de la misma hora nunca se vio publicado): `pasos_publicos`.
+
+El paso que da una revisión a mano cita la frase de esa revisión (desde el 16 de diciembre de
+2026): la presencia revisada lleva su cita y su enlace (configuracion/incidentes_revisados.json,
+«titulares»), y el paso cita la fuente de la ficha que tiene esa frase, no la primera declaración
+que hable de drones. El de EODI-2026-01057 (Roskilde) del 12 de diciembre citaba la frase de la
+denuncia («en anmeldelse om en drone…», lo que el periódico contaba del parte) y no la del propio
+parte de la policía en politi.dk, «De to var i besiddelse af drone.»: la presencia cambió en un
+guardado anterior al que añadió esa fuente. Vale también para los pasos ya guardados
+(`con_su_revision`, al publicar).
 """
 
 import logging
@@ -189,6 +198,30 @@ def _autoridad_que_habla_del_dron(documento: Documento) -> Documento | None:
     return None
 
 
+def fuente_de_la_revision(documento: Documento, publicado: bool = False) -> Documento | None:
+    """La fuente pública de la ficha que lleva la cita con que una revisión a mano fija su
+    presencia (decidir.presencia_revisada_con_cita): la del mismo enlace cuya frase contiene la
+    cita o está en ella. None si la ficha no tiene presencia revisada con cita o aún no tiene esa
+    fuente. `publicado`: el documento es el de la web, cuyas fuentes ya son todas públicas."""
+    from proceso import decidir
+
+    revision = decidir.presencia_revisada_con_cita(str(documento.get("id")))
+    if (
+        not revision
+        or not revision.get("cita")
+        or revision.get("valor") != documento.get("presencia_dron")
+    ):
+        return None
+    cita = " ".join(str(revision["cita"]).split())
+    for fuente in documento.get("fuentes", []):
+        frase = " ".join(str(fuente.get("frase_origen") or "").split())
+        if not frase or fuente.get("enlace") != revision.get("enlace"):
+            continue
+        if (cita in frase or frase in cita) and (publicado or _publicable(fuente)):
+            return dict(fuente)
+    return None
+
+
 def _frase(texto: str) -> str:
     texto = " ".join(texto.split())
     if len(texto) <= MAX_FRASE:
@@ -273,6 +306,9 @@ def describir(
         if regla == "sin_motivo":
             return Cambio(str(incidente), fecha, str(de), str(a), regla)
         fuente = _fuente_citada(motivo, nuevo, anterior)
+    if regla == "revision" and (de_la_revision := fuente_de_la_revision(nuevo)) is not None:
+        # La frase de la revisión a mano, no otra que hable de drones (EODI-2026-01057).
+        fuente = de_la_revision
     if not _publicable(fuente) and a == "confirmada":
         fuente = _autoridad_que_habla_del_dron(nuevo)
     if not _publicable(fuente) and a in RECTIFICADAS:
@@ -415,7 +451,33 @@ def con_cambios(publicos: Iterable[Documento], almacen: Any) -> None:
         pasos = [con_su_rectificacion(paso, publico)
                  for paso in pasos_publicos(todos.get(id_, []), primeras.get(id_))]  # fmt: skip
         if pasos:
-            publico["presencia_cambios"] = pasos
+            publico["presencia_cambios"] = con_su_revision(pasos, publico)
+
+
+def con_su_revision(pasos: list[Documento], publico: Documento) -> list[Documento]:
+    """Los pasos públicos con la cita de la revisión a mano en el último que lleva a la presencia
+    revisada por «revisión a mano contra la fuente citada»: la frase, la fuente, el medio y el
+    enlace de la fuente que tiene esa cita (`fuente_de_la_revision`). Solo cambia la cita: la
+    fecha, los valores y el motivo del paso se quedan, y ningún paso se quita. Sin presencia
+    revisada con cita, o sin su fuente en la ficha, los mismos pasos."""
+    fuente = fuente_de_la_revision(publico, publicado=True)
+    if fuente is None:
+        return pasos
+    motivo = MOTIVOS["revision"][0]
+    for posicion in range(len(pasos) - 1, -1, -1):
+        paso = pasos[posicion]
+        if paso.get("a") != publico.get("presencia_dron"):
+            continue
+        if paso.get("motivo", {}).get("es") != motivo or paso.get("fuente_id") == fuente.get("id"):
+            return pasos
+        nuevo = dict(paso)
+        nuevo["frase"] = _frase(str(fuente["frase_origen"]))
+        for campo in ("fuente_id", "medio", "enlace"):
+            valor = fuente.get("id") if campo == "fuente_id" else fuente.get(campo)
+            if valor:
+                nuevo[campo] = str(valor)
+        return [*pasos[:posicion], nuevo, *pasos[posicion + 1 :]]
+    return pasos
 
 
 def con_su_rectificacion(paso: Documento, publico: Documento) -> Documento:
