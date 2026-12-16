@@ -46,6 +46,9 @@ from recogida.descarga import AGENTE_EODI, CABECERAS
 registro = logging.getLogger(__name__)
 
 FICHERO_ESTADO = "enlaces.json"
+# Los enlaces de las fichas que esperan su copia para publicarse (exportacion/puerta.py): la
+# recogida los deja aquí y la ronda los trata como publicados, antes que los demás.
+FICHERO_PENDIENTES = "pendientes.json"
 FICHEROS_PUBLICADOS = ("incidentes.geojson", "incidentes_sin_ubicacion.json")
 
 # Estados de una comprobación. «vivo»: responde con el artículo; «bloqueado»: el sitio no deja
@@ -68,6 +71,8 @@ SEPARACION_MINIMA = timedelta(hours=1)
 REVISION_SEMANAL = timedelta(days=7)
 # Tras pedir que se archive, la copia se busca de nuevo pasado este tiempo.
 ESPERA_TRAS_PEDIR = timedelta(hours=2)
+# La de una ficha que espera su copia para publicarse: en la ronda siguiente.
+ESPERA_TRAS_PEDIR_PENDIENTE = timedelta(minutes=50)
 # Una petición de archivo que falla se reintenta más tarde, como mucho estas veces por semana.
 PEDIDOS_POR_SEMANA = 3
 COMPROBACIONES_GUARDADAS = 4
@@ -370,6 +375,42 @@ def guardar_estado(datos: Path, estado: dict[str, dict[str, Any]]) -> None:
     os.replace(temporal, datos / FICHERO_ESTADO)
 
 
+def guardar_pendientes(enlaces: dict[str, str], datos: Path | None = None) -> bool:
+    """Deja al servicio de copias los enlaces ({enlace: fecha de la fuente}) de las fichas que
+    esperan su copia archivada para publicarse (exportacion/puerta.py, `Espera`). Sin la carpeta
+    de ese servicio (`VARIABLE_DATOS`: pruebas y ensayos) no escribe nada. Devuelve si escribió."""
+    if datos is None:
+        variable = os.environ.get(VARIABLE_DATOS)
+        if not variable:
+            return False
+        datos = Path(variable)
+    ruta = datos / FICHERO_PENDIENTES
+    contenido = json.dumps(dict(sorted(enlaces.items())), ensure_ascii=False, indent=0)
+    if ruta.exists() and ruta.read_text(encoding="utf-8") == contenido:
+        return False
+    datos.mkdir(parents=True, exist_ok=True)
+    temporal = datos / (FICHERO_PENDIENTES + ".tmp")
+    temporal.write_text(contenido, encoding="utf-8", newline="\n")
+    os.replace(temporal, ruta)
+    return True
+
+
+def enlaces_pendientes(datos: Path) -> dict[str, str]:
+    """Los enlaces que dejó `guardar_pendientes`; ninguno si el fichero no está o no se lee."""
+    ruta = datos / FICHERO_PENDIENTES
+    try:
+        contenido = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+    if not isinstance(contenido, dict):
+        return {}
+    return {
+        str(enlace): str(fecha) if isinstance(fecha, str) and fecha else "2025-01-01T00:00:00Z"
+        for enlace, fecha in contenido.items()
+        if isinstance(enlace, str) and enlace.startswith(("http://", "https://"))
+    }
+
+
 def enlaces_publicados(publicacion: Path) -> dict[str, str]:
     """Enlace → fecha más antigua de sus fuentes, en los incidentes publicados."""
     enlaces: dict[str, str] = {}
@@ -503,12 +544,13 @@ def tareas(estado: dict[str, dict[str, Any]], momento: datetime) -> Tareas:
     """Qué toca en esta ronda, lo nuevo primero."""
     comprobar: list[tuple[int, str, str]] = []
     buscar: list[tuple[int, str, str]] = []
-    pedir: list[tuple[str, str]] = []
+    pedir: list[tuple[bool, str, str]] = []
     for enlace, entrada in estado.items():
         comprobaciones = entrada.get("comprobaciones", [])
         ultima = comprobaciones[-1] if comprobaciones else None
+        urgente = bool(entrada.get("espera"))
         if ultima is None:
-            comprobar.append((0, "", enlace))
+            comprobar.append((-1 if urgente else 0, "", enlace))
         else:
             hace = momento - _leer_instante(ultima["instante"])
             repetir = (
@@ -525,22 +567,24 @@ def tareas(estado: dict[str, dict[str, Any]], momento: datetime) -> Tareas:
         busqueda = entrada.get("buscada")
         pedido = entrada.get("pedido")
         if busqueda is None:
-            buscar.append((0, "", enlace))
+            buscar.append((-1 if urgente else 0, "", enlace))
         elif caido(comprobaciones) and not entrada.get("indice"):
             # Caído y buscado solo con la API de disponibilidad: se pregunta también al índice.
             buscar.append((1, busqueda, enlace))
         elif pedido and _leer_instante(pedido) > _leer_instante(busqueda):
-            if momento - _leer_instante(pedido) >= ESPERA_TRAS_PEDIR:
-                buscar.append((1, busqueda, enlace))
+            espera = ESPERA_TRAS_PEDIR_PENDIENTE if urgente else ESPERA_TRAS_PEDIR
+            if momento - _leer_instante(pedido) >= espera:
+                buscar.append((-1 if urgente else 1, busqueda, enlace))
         elif momento - _leer_instante(busqueda) >= REVISION_SEMANAL:
             buscar.append((2, busqueda, enlace))
         elif ultima is not None and ultima["estado"] == VIVO and _puede_pedir(entrada, momento):
-            pedir.append((entrada.get("fecha", ""), enlace))
+            pedir.append((urgente, entrada.get("fecha", ""), enlace))
     comprobar.sort()
     buscar.sort()
-    # Se piden antes las fuentes más recientes: las viejas tienen más probabilidad de estar ya.
+    # Se piden antes las de las fichas que esperan y, después, las fuentes más recientes: las
+    # viejas tienen más probabilidad de estar ya.
     pedir.sort(reverse=True)
-    return Tareas([e for *_, e in comprobar], [e for *_, e in buscar], [e for _, e in pedir])
+    return Tareas([e for *_, e in comprobar], [e for *_, e in buscar], [e for *_, e in pedir])
 
 
 def _puede_pedir(entrada: dict[str, Any], momento: datetime) -> bool:
@@ -595,7 +639,8 @@ def ronda(
     fin = time.monotonic() + minutos * 60
     archivo = archivo or InternetArchive()
     estado = leer_estado(datos)
-    publicados = enlaces_publicados(publicacion)
+    pendientes = enlaces_pendientes(datos)
+    publicados = {**pendientes, **enlaces_publicados(publicacion)}
     recuento: Counter[str] = Counter()
     for enlace, fecha in publicados.items():
         entrada = estado.setdefault(enlace, {})
@@ -605,6 +650,11 @@ def ronda(
     # Un enlace que ya no se publica se deja de revisar, pero no se olvida.
     for enlace, entrada in estado.items():
         entrada["publicado"] = enlace in publicados
+        # El de una ficha que espera su copia para publicarse va delante (`tareas`).
+        if enlace in pendientes and not entrada.get("copia"):
+            entrada["espera"] = True
+        else:
+            entrada.pop("espera", None)
     activos = {e: v for e, v in estado.items() if v["publicado"]}
     momento = reloj()
     pendiente = tareas(activos, momento)

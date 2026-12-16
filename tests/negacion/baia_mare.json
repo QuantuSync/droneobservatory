@@ -1,0 +1,653 @@
+{
+ "comentario": "EODI-2026-01089 (Baia Mare) y EODI-2026-01090, unida a ella, como estaban en la base el 16 de diciembre de 2026 a las 08:00 UTC, sin los modelos del control. Las frases son las de ziare.com y mediafax.ro del 15 de diciembre, leídas en sus páginas.",
+ "desmentida": {
+  "afirmaciones": [
+   {
+    "campo": "entrada_exterior",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": false
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": "2026-12-15"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": "dia"
+   },
+   {
+    "campo": "localidad",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": "Baia Mare"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": {
+     "nivel": "localidad",
+     "nombre": "Baia Mare",
+     "pais": "RO",
+     "region": "Maramureș"
+    }
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.95,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": "RO"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": "no_confirmada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "valor": "sobrevuelo"
+   },
+   {
+    "campo": "entrada_exterior",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": true
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "2026-12-15"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Maramureșului",
+     "pais": "RO",
+     "region": "Maramureș"
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": [
+     "cazas"
+    ]
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "RO"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "descartada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "sobrevuelo"
+   }
+  ],
+  "consecuencias": {
+   "cierre": {
+    "valor": "desconocido"
+   }
+  },
+  "control": {
+   "alta": {
+    "precision": "minuto",
+    "valor": "2026-12-15T21:17Z"
+   },
+   "candidato": "CAND-20261215T1930-subestacion:way/200720497-infraestructura",
+   "huella_fuentes": "8feeb6bea42c5aef0314480047c97fc51c7be73eb28fd34baaeb72886b56e34a",
+   "motivo_desmentido": "Ioan Doru Dăncuș: «Până în acest moment, nicio dronă nu a intrat pe teritoriul țării noastre»",
+   "ultima_actualizacion": {
+    "precision": "minuto",
+    "valor": "2026-12-15T22:17Z"
+   },
+   "version_extractor": "ficha/5"
+  },
+  "drones": {
+   "numero": "desconocido"
+  },
+  "estado": {
+   "actual": "desmentido",
+   "historial": [
+    {
+     "estado": "notificado",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-15T19:30Z"
+     },
+     "fuente_id": "gdelt-0674fd9a714a124a"
+    },
+    {
+     "estado": "confirmado",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-15T19:30Z"
+     },
+     "fuente_id": "gdelt-0674fd9a714a124a-declaracion-1"
+    },
+    {
+     "estado": "desmentido",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-15T19:30Z"
+     },
+     "fuente_id": "gdelt-0674fd9a714a124a-declaracion-2"
+    }
+   ]
+  },
+  "fuentes": [
+   {
+    "campos_respaldados": [
+     "drones",
+     "entrada_exterior",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "localidad",
+     "lugar_suceso",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://ziare.com/drona-romania/panica-telefoanele-locuitorilor-baia-mare-2053907",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T19:30Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Locuitorii din Baia Mare au primit marți seară, 15 decembrie, un mesaj RO-Alert",
+    "id": "gdelt-0674fd9a714a124a",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "ziare.com",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 1,
+    "enlace": "https://ziare.com/drona-romania/panica-telefoanele-locuitorilor-baia-mare-2053907",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T19:30Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Primarul municipiului, Ioan Doru Dăncuș, a precizat că alerta a fost declanșată preventiv",
+    "id": "gdelt-0674fd9a714a124a-declaracion-1",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Primăria Municipiului Baia Mare (declaración oficial citada en ziare.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 1,
+    "enlace": "https://ziare.com/drona-romania/panica-telefoanele-locuitorilor-baia-mare-2053907",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T19:30Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "Până în acest moment, nicio dronă nu a intrat pe teritoriul țării noastre",
+    "id": "gdelt-0674fd9a714a124a-declaracion-2",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ioan Doru Dăncuș (declaración oficial citada en ziare.com)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "entrada_exterior",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "medidas",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://mediafax.ro/social/raed-arafat-dezminte-informatiile-care-asociaza-incendiul-din-maramures-si-bubuiturile-din-ploiesti-cu-incursiunea-dronelor-in-spatiul-aerian-al-romaniei-23860518",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T21:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Obiectul aerian care a determinat emiterea mai multor mesaje RO-Alert în județele din nordul, centrul și vestul României a fost identificat drept un balon meteorologic",
+    "id": "gdelt-93b52eacbe1094b5",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "mediafax.ro",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 1,
+    "enlace": "https://mediafax.ro/social/raed-arafat-dezminte-informatiile-care-asociaza-incendiul-din-maramures-si-bubuiturile-din-ploiesti-cu-incursiunea-dronelor-in-spatiul-aerian-al-romaniei-23860518",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T21:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "„A fost identificat un balon meteorologic”, a declarat colonelul Daniel Nistor.",
+    "id": "gdelt-93b52eacbe1094b5-declaracion-1",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministerul Apărării Naționale (declaración oficial citada en mediafax.ro)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 1,
+    "enlace": "https://mediafax.ro/social/raed-arafat-dezminte-informatiile-care-asociaza-incendiul-din-maramures-si-bubuiturile-din-ploiesti-cu-incursiunea-dronelor-in-spatiul-aerian-al-romaniei-23860518",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T21:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "A fost identificat un balon meteorologic",
+    "id": "gdelt-93b52eacbe1094b5-declaracion-2",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministerul Apărării Naționale (MApN), purtător de cuvânt colonelul Daniel Nistor (declaración oficial citada en mediafax.ro)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 1,
+    "enlace": "https://mediafax.ro/social/raed-arafat-dezminte-informatiile-care-asociaza-incendiul-din-maramures-si-bubuiturile-din-ploiesti-cu-incursiunea-dronelor-in-spatiul-aerian-al-romaniei-23860518",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T21:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "a fost identificat drept un balon meteorologic, a declarat marți seară, 15 decembrie, colonelul Daniel Nistor",
+    "id": "gdelt-93b52eacbe1094b5-declaracion-3",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministerul Apărării Naționale (MApN), purtător de cuvânt colonelul Daniel Nistor (declaración oficial citada en mediafax.ro)",
+    "publica": true,
+    "replicas": 0
+   }
+  ],
+  "id": "EODI-2026-01089",
+  "lugar": {
+   "geocodificacion": "candidato",
+   "localidad": "Baia Mare",
+   "nivel": "localidad",
+   "pais": "RO",
+   "punto": {
+    "lat": 47.63365,
+    "lon": 23.60007
+   },
+   "radio_km": 1.0,
+   "region": "Maramureș",
+   "suceso": "Baia Mare"
+  },
+  "objetivo": {
+   "categoria": "energia",
+   "nombre": "Baia Mare"
+  },
+  "presencia_dron": "descartada",
+  "pruebas": {
+   "dron_estatal": false,
+   "entrada_exterior": true,
+   "evidencia": []
+  },
+  "respuesta": {
+   "medidas": [
+    "cazas"
+   ]
+  },
+  "tiempo": {
+   "inicio": {
+    "precision": "dia",
+    "valor": "2026-12-15T00:00Z"
+   },
+   "origen_inicio": {
+    "fuente_id": "gdelt-0674fd9a714a124a",
+    "motivo": "«15 decembrie» en una nota publicada el 2026-12-15 21:30 (hora local del medio)",
+    "tipo": "explicita"
+   }
+  },
+  "tipo": "sobrevuelo",
+  "titulo": {
+   "en": "RO-Alert warning in Baia Mare over possible drone incursion",
+   "es": "Alerta RO-Alert en Baia Mare por posible incursión de drones"
+  },
+  "zona": {
+   "distancia_km": 36,
+   "grupo": "frontera",
+   "motivo": "cerca_de_la_frontera"
+  }
+ },
+ "unida": {
+  "afirmaciones": [
+   {
+    "campo": "entrada_exterior",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": true
+   },
+   {
+    "campo": "es_incidente",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": true
+   },
+   {
+    "campo": "inicio",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "2026-12-15"
+   },
+   {
+    "campo": "inicio_precision",
+    "confianza_extraccion": 0.6,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "dia"
+   },
+   {
+    "campo": "lugar_suceso",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": {
+     "nivel": "region",
+     "nombre": "Maramureșului",
+     "pais": "RO",
+     "region": "Maramureș"
+    }
+   },
+   {
+    "campo": "medidas",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": [
+     "cazas"
+    ]
+   },
+   {
+    "campo": "objetivo_conocido",
+    "confianza_extraccion": 0.7,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": false
+   },
+   {
+    "campo": "pais",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "RO"
+   },
+   {
+    "campo": "presencia_dron",
+    "confianza_extraccion": 0.9,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "descartada"
+   },
+   {
+    "campo": "tipo",
+    "confianza_extraccion": 0.8,
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "valor": "sobrevuelo"
+   }
+  ],
+  "consecuencias": {
+   "cierre": {
+    "valor": "desconocido"
+   }
+  },
+  "control": {
+   "alta": {
+    "precision": "minuto",
+    "valor": "2026-12-15T22:17Z"
+   },
+   "candidato": "CAND-20261215T2100-loc:670474-espacio_aereo",
+   "huella_fuentes": "93b52eacbe1094b5b088d5d7ad561217a12bf5671fccad5aef3db1fca92b4cb1",
+   "ultima_actualizacion": {
+    "precision": "minuto",
+    "valor": "2026-12-15T22:17Z"
+   },
+   "version_extractor": "ficha/5"
+  },
+  "drones": {
+   "numero": "desconocido"
+  },
+  "estado": {
+   "actual": "confirmado",
+   "historial": [
+    {
+     "estado": "notificado",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-15T21:00Z"
+     },
+     "fuente_id": "gdelt-93b52eacbe1094b5"
+    },
+    {
+     "estado": "confirmado",
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-15T21:00Z"
+     },
+     "fuente_id": "gdelt-93b52eacbe1094b5-declaracion-3"
+    }
+   ]
+  },
+  "fuentes": [
+   {
+    "campos_respaldados": [
+     "entrada_exterior",
+     "es_incidente",
+     "inicio",
+     "inicio_precision",
+     "lugar_suceso",
+     "medidas",
+     "objetivo_conocido",
+     "pais",
+     "presencia_dron",
+     "tipo"
+    ],
+    "credibilidad": 3,
+    "enlace": "https://mediafax.ro/social/raed-arafat-dezminte-informatiile-care-asociaza-incendiul-din-maramures-si-bubuiturile-din-ploiesti-cu-incursiunea-dronelor-in-spatiul-aerian-al-romaniei-23860518",
+    "es_autoridad": false,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T21:00Z"
+    },
+    "fiabilidad": "C",
+    "frase_origen": "Obiectul aerian care a determinat emiterea mai multor mesaje RO-Alert în județele din nordul, centrul și vestul României a fost identificat drept un balon meteorologic",
+    "id": "gdelt-93b52eacbe1094b5",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "mediafax.ro",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 1,
+    "enlace": "https://mediafax.ro/social/raed-arafat-dezminte-informatiile-care-asociaza-incendiul-din-maramures-si-bubuiturile-din-ploiesti-cu-incursiunea-dronelor-in-spatiul-aerian-al-romaniei-23860518",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T21:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "„A fost identificat un balon meteorologic”, a declarat colonelul Daniel Nistor.",
+    "id": "gdelt-93b52eacbe1094b5-declaracion-1",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministerul Apărării Naționale (declaración oficial citada en mediafax.ro)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 1,
+    "enlace": "https://mediafax.ro/social/raed-arafat-dezminte-informatiile-care-asociaza-incendiul-din-maramures-si-bubuiturile-din-ploiesti-cu-incursiunea-dronelor-in-spatiul-aerian-al-romaniei-23860518",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T21:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "A fost identificat un balon meteorologic",
+    "id": "gdelt-93b52eacbe1094b5-declaracion-2",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministerul Apărării Naționale (MApN), purtător de cuvânt colonelul Daniel Nistor (declaración oficial citada en mediafax.ro)",
+    "publica": true,
+    "replicas": 0
+   },
+   {
+    "campos_respaldados": [
+     "estado",
+     "presencia_dron"
+    ],
+    "credibilidad": 1,
+    "enlace": "https://mediafax.ro/social/raed-arafat-dezminte-informatiile-care-asociaza-incendiul-din-maramures-si-bubuiturile-din-ploiesti-cu-incursiunea-dronelor-in-spatiul-aerian-al-romaniei-23860518",
+    "es_autoridad": true,
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-15T21:00Z"
+    },
+    "fiabilidad": "B",
+    "frase_origen": "a fost identificat drept un balon meteorologic, a declarat marți seară, 15 decembrie, colonelul Daniel Nistor",
+    "id": "gdelt-93b52eacbe1094b5-declaracion-3",
+    "idioma": "ro",
+    "interna_fuera_de_ucrania": false,
+    "medio": "Ministerul Apărării Naționale (MApN), purtător de cuvânt colonelul Daniel Nistor (declaración oficial citada en mediafax.ro)",
+    "publica": true,
+    "replicas": 0
+   }
+  ],
+  "fusionado_en": "EODI-2026-01089",
+  "id": "EODI-2026-01090",
+  "lugar": {
+   "nivel": "region",
+   "pais": "RO",
+   "region": "Maramureș",
+   "suceso": "Maramureșului"
+  },
+  "presencia_dron": "descartada",
+  "pruebas": {
+   "dron_estatal": false,
+   "entrada_exterior": true,
+   "evidencia": []
+  },
+  "respuesta": {
+   "medidas": [
+    "cazas"
+   ]
+  },
+  "tiempo": {
+   "inicio": {
+    "precision": "dia",
+    "valor": "2026-12-15T00:00Z"
+   },
+   "origen_inicio": {
+    "fuente_id": "gdelt-93b52eacbe1094b5",
+    "motivo": "«15 decembrie» en una nota publicada el 2026-12-15 23:00 (hora local del medio)",
+    "tipo": "explicita"
+   }
+  },
+  "tipo": "sobrevuelo",
+  "titulo": {
+   "en": "RO-Alert warnings in Romania over object identified as a weather balloon",
+   "es": "Alertas RO-Alert en Rumanía por un objeto identificado como globo meteorológico"
+  },
+  "zona": {
+   "distancia_km": 35,
+   "grupo": "frontera",
+   "motivo": "cerca_de_la_frontera"
+  }
+ }
+}

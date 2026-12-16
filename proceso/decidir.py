@@ -26,7 +26,15 @@ from pathlib import Path
 from typing import Any
 
 from esquema import Documento
-from proceso import atribucion, competencia, declaraciones, incidentes, rectificaciones, titulares
+from proceso import (
+    atribucion,
+    competencia,
+    declaraciones,
+    incidentes,
+    negacion,
+    rectificaciones,
+    titulares,
+)
 from proceso.estados import Estado
 from proceso.noticias import normalizar
 
@@ -119,7 +127,11 @@ def _historial_vigente(incidente: Documento) -> Documento:
     que no niega nada o una autoridad que cede frente a otra competente que lo confirmó. Tampoco
     vale el desmentido que solo niega el dron o su hallazgo («n'avaient permis de retrouver aucun
     drone», EODI-2025-00357) o lo explica por otra causa (una bandada de pájaros, EODI-2026-00007):
-    el suceso, el aviso, ocurrió; lo que se rectifica es la presencia."""
+    el suceso, el aviso, ocurrió; lo que se rectifica es la presencia. Ni el de una frase
+    provisional o de quien no es la autoridad competente ni gestiona la instalación afectada
+    (proceso/negacion.py; EODI-2026-01089, el alcalde de Baia Mare): con una autoridad que cuenta
+    el suceso, `competencia.corregir_desmentido` lo deja confirmado con su paso y su motivo; sin
+    ella, el suceso vuelve al estado de antes del desmentido."""
     corregido = competencia.corregir_desmentido(incidente)
     resultado = corregido[0] if corregido else incidente
     historial = resultado["estado"]["historial"]
@@ -128,7 +140,11 @@ def _historial_vigente(incidente: Documento) -> Documento:
 
         fuentes = {f["id"]: f for f in resultado.get("fuentes", [])}
         frase = str((fuentes.get(historial[-1].get("fuente_id") or "") or {}).get("frase_origen"))
-        if presencia.dice_no_hallado(frase) or presencia.otra_causa(resultado):
+        if (
+            presencia.dice_no_hallado(frase)
+            or presencia.otra_causa(resultado)
+            or negacion.desmentido_sin_base(resultado) is not None
+        ):
             resultado = copy.deepcopy(resultado)
             resultado["estado"]["historial"] = historial[:-1]
             resultado["estado"]["actual"] = historial[-2]["estado"]
@@ -328,7 +344,9 @@ def decidir_presencia(
     3. documento oficial: la autoridad lo dice en su propio documento;
     4. descartada: una fuente afirma que era otra cosa (la autoridad, o la noticia que cuenta lo
        que concluyó), o una autoridad dice que los drones eran suyos o estaban autorizados
-       (`DRONES_PROPIOS`, declaraciones.drones_propios);
+       (`DRONES_PROPIOS`, declaraciones.drones_propios). Solo si lo dice la autoridad competente
+       o quien gestiona la instalación afectada, y no con una frase provisional
+       (`negacion.quien_descarta`): la decisión cita la fuente de esa autoridad;
     5. una autoridad lo atribuye a un dron (salvo lo que la deja abierta, `_abierta`; `negadas`
        son las fuentes en que el control de las fichas lee que no se encontró el dron), o
        pruebas físicas con el suceso confirmado: confirmada;
@@ -353,6 +371,8 @@ SIN_SUCESO_CONFIRMADO = "sin_suceso_confirmado"
 ESPERA_TRADUCCION = "espera_traduccion"
 # La de la autoridad que dice que los drones eran suyos o estaban autorizados.
 DRONES_PROPIOS = "drones_propios"
+# La de la autoridad competente que dice que era otra cosa (un globo, un avión, unas aves).
+DESCARTADA = "descartada"
 
 
 def _presencia_por_sus_pruebas(
@@ -384,7 +404,12 @@ def _presencia_por_sus_pruebas(
         if afirmacion.get("campo") == "presencia_dron" and afirmacion.get("valor") == (
             rectificaciones.DESCARTADA
         ):
-            return Decision(rectificaciones.DESCARTADA, str(afirmacion["fuente_id"]), "descartada")
+            # Solo descarta la autoridad competente (o quien gestiona la instalación) y sin
+            # frase provisional: EODI-2026-01089, el alcalde de Baia Mare frente al Ministerio
+            # de Defensa, que dijo qué era el objeto.
+            quien = negacion.quien_descarta(incidente, str(afirmacion.get("fuente_id")))
+            if quien is not None:
+                return Decision(rectificaciones.DESCARTADA, str(quien["id"]), DESCARTADA)
     for fuente in fuentes:
         # La autoridad dice que los drones eran suyos o estaban autorizados (un entrenamiento,
         # unas pruebas, un permiso): no hubo suceso de dron. EODI-2026-01062 (Lillehammer) salió
@@ -607,6 +632,9 @@ def decidir_objetivo(incidente: Documento) -> Documento | None:
         valor = revision["valor"]
         return None if valor is None else {k: v for k, v in valor.items() if v is not None}
     objetivo = incidente.get("objetivo")
+    if objetivo_sin_instalacion(incidente):
+        # Una localidad no es un objetivo: sin instalación concreta, queda vacío.
+        objetivo = None
     if not objetivo or objetivo.get("categoria") in (None, "otra"):
         # La instalación que nombran el titular y las fuentes y la ficha no reconoció.
         from proceso import objetivo_del_titular
@@ -623,6 +651,31 @@ def decidir_objetivo(incidente: Documento) -> Documento | None:
         if lugar is not None and lugar.get("oaci"):
             nuevo.update(categoria="aeropuerto", oaci=lugar["oaci"])
     return nuevo
+
+
+def objetivo_sin_instalacion(incidente: Documento) -> bool:
+    """El objetivo de la ficha es un lugar y no una instalación concreta con nombre
+    (`incidentes.objetivo_es_un_lugar`: «Baia Mare», EODI-2026-01089), y ninguna revisión a mano lo
+    fija. La misma regla para decidir, validar (validaciones.errores_objetivo), el cerrojo y la
+    auditoría (AP)."""
+    objetivo = incidente.get("objetivo")
+    if not objetivo or "objetivo" in _revisiones(incidente):
+        return False
+    from recogida import revisados
+
+    if objetivo == revisados.objetivo_revisado(str(incidente.get("id"))):
+        return False
+    return incidentes.objetivo_es_un_lugar(objetivo, incidente.get("lugar") or {})
+
+
+def descartada_sin_base(incidente: Documento) -> bool:
+    """La presencia «descartada» de la ficha no sale de sus pruebas con la regla de hoy: nadie que
+    pueda descartar lo dice, o lo dice con una frase provisional (proceso/negacion.py)."""
+    if incidente.get("presencia_dron") != rectificaciones.DESCARTADA:
+        return False
+    return _presencia_por_sus_pruebas(incidente, frozenset(), False).valor != (
+        rectificaciones.DESCARTADA
+    )
 
 
 def decidir_drones(incidente: Documento) -> Any:

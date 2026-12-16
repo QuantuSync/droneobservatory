@@ -69,6 +69,7 @@ candidata de cada ficha activa. Una versión entra en `publicado` solo si se cum
 | la auditoría de protección no la marca (P, R, V, W, X), si ya se publicó alguna vez | queda su última versión buena |
 | cumple las invariantes de ficha (abajo) | queda su última versión buena |
 | su entrada pública se puede generar y valida | queda su última versión buena |
+| cada fuente y cada cita de su entrada lleva su traducción al español y al inglés, y cada fuente su copia archivada (desde el 16 de diciembre de 2026) | la versión espera, como mucho 24 horas: el control traduce y el servicio de copias recibe sus enlaces |
 
 «Queda como estaba» es literal: la fila de `publicado` no se toca. Una ficha que nunca salió no
 sale, salvo por la auditoría de protección: esas comprobaciones guardan lo publicado y, en una
@@ -86,6 +87,28 @@ Los ficheros públicos (`incidentes.geojson`, `incidentes_sin_ubicacion.json`) s
 filas publicadas. `unidos` sale de las filas unidas y `retirados` (campo nuevo, opcional) de las
 retiradas: identificador, fecha y motivo. La web sirve la dirección de una retirada con esa
 explicación.
+
+### Ni sin traducción ni sin copia archivada
+
+Desde el 16 de diciembre de 2026 (EODI-2026-01089, Baia Mare, salió a los veinte minutos de su
+alta sin una sola traducción ni copia, y así se quedó cuando la auditoría retuvo sus versiones
+siguientes). `puerta.faltas` mira la entrada pública de la versión: las frases de sus fuentes y
+las citas de sus datos sin `traduccion` completa (español e inglés), y las fuentes sin
+`copia_archivada`. Con alguna, la versión espera (`sin_traduccion`, `sin_copia`): la nueva no
+sale y la publicada sigue como estaba. No cuenta lo que la versión publicada ya enseña sin
+traducción o sin copia (retener la nueva no se lo daría), ni el enlace ya caído sin copia.
+
+Lo que falta se pide en la misma recogida: las traducciones las hace el control en la pasada
+siguiente, y los enlaces sin copia van al servicio de copias (`archivo_web.guardar_pendientes`),
+que los comprueba, busca su copia y la pide antes que las de las fichas ya publicadas, y la vuelve
+a buscar en la ronda siguiente.
+
+La espera tiene plazo, 24 horas desde la primera vez que la versión esperó (`PLAZO_ESPERA`, cursor
+`publicacion_espera`). Internet Archive no archiva algunos medios (el 16 de diciembre de 2026, 263
+de las 10.116 fuentes publicadas, en 76 fichas): sin plazo, un suceso contado solo por uno de
+ellos no saldría nunca y una rectificación que llegara por uno de ellos no se publicaría. Pasado
+el plazo la versión sale y la copia se sigue pidiendo cada semana. La espera solo está activa
+donde hay servicio de copias (el servidor y sus ensayos).
 
 ### Ninguna ficha retenida más de una recogida
 

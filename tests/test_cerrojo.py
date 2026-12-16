@@ -49,6 +49,9 @@ def ficha(id_: str = "EODI-2026-09600") -> Documento:
     """Una ficha publicada con sus datos decididos con la frase de una fuente."""
     d = _nuremberg_griega()
     d["id"] = id_
+    # Sin el objetivo «Nuremberg», que es la ciudad y no una instalación: la regla lo quita al
+    # guardar (decidir.objetivo_sin_instalacion) y la validación no lo admite.
+    d.pop("objetivo", None)
     principal = _fuente(
         "gdelt-base", ENLACE, "ejemplo.eu", "de",
         "Um 08:30 Uhr sah die Polizei eine Drohne und der Flughafen schloss 30 Minuten.", "08:00",

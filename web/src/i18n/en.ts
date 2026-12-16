@@ -993,6 +993,19 @@ export const en: Textos = {
           },
           {
             parrafo: [
+              "Who can deny or rule out. An event is marked as denied, and a drone as ruled " +
+                "out, only if the competent authority says so: defence, the armed forces, the " +
+                "police, civil protection or the aviation authority, or whoever runs the affected " +
+                "facility, even if it belongs to another country. A mayor, a councillor or a " +
+                "politician is not enough. And never on provisional wording (“so far”, “at this " +
+                "stage”): it says what was known at that moment, not what happened (Baia Mare, 15 " +
+                "December 2026: the mayor said that “up to this moment” no drone had entered the " +
+                "country; it was the Ministry of Defence that later said what the object was, a " +
+                "weather balloon).",
+            ],
+          },
+          {
+            parrafo: [
               "In the scoreboard, “confirmed by an authority” includes the attributed incidents, " +
                 "which are also counted on their own, and leaves out those whose drone presence is " +
                 "not substantiated or ruled out (see “Drone presence”), which still count as " +

@@ -9,7 +9,11 @@ Cerrada por defecto. La versión de una ficha que la base propone entra solo si:
   ya se ha publicado alguna vez (en una que nunca ha salido, lo que marcan lo corrige antes la
   coherencia: recogida/correccion.sin_publicar);
 - cumple las invariantes de ficha (proceso/invariantes.py);
-- su entrada pública se pudo generar y valida (exportacion/geojson.py, `apartados`).
+- su entrada pública se pudo generar y valida (exportacion/geojson.py, `apartados`);
+- cada fuente y cada cita de su entrada pública lleva su traducción al español y al inglés, y
+  cada fuente su copia archivada (`faltas`, desde el 16 de diciembre de 2026): lo que le falte se
+  pide (el control traduce; el servicio de copias recibe sus enlaces, `Espera`) y la versión
+  espera, como mucho `PLAZO_ESPERA`.
 
 Si no, su fila no se toca: sigue saliendo su última versión buena y, si nunca salió, no sale.
 Una ficha publicada que se une pasa a «unida» cuando la que queda está publicada; una que se
@@ -26,6 +30,7 @@ resumen diario («Fichas publicadas en su versión anterior: N»)."""
 
 import json
 import logging
+import os
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -56,8 +61,21 @@ SIN_PASE = "sin_pase"
 SIN_AUDITORIA = "auditoria"
 SIN_ENTRADA = "sin_entrada"
 UNIDA_A_NO_PUBLICADA = "unida_a_no_publicada"
-# Lo que es retención normal de una ficha nueva: no es una ficha en su versión anterior.
-NORMALES = frozenset({SIN_PASE})
+# A una fuente o a una cita de la entrada le falta la traducción a es y en, o a una fuente la
+# copia archivada: la versión espera a tenerlas (`faltas`).
+SIN_TRADUCCION = "sin_traduccion"
+SIN_COPIA = "sin_copia"
+# Lo que es retención normal de una ficha nueva: no es una ficha en su versión anterior. Tampoco
+# la espera de una traducción o de una copia, que tiene plazo.
+NORMALES = frozenset({SIN_PASE, SIN_TRADUCCION, SIN_COPIA})
+# El cursor de las versiones que esperan una traducción o una copia: {ficha: desde cuándo}.
+CURSOR_ESPERA = "publicacion_espera"
+# Lo más que espera una versión a su traducción o a su copia archivada. Internet Archive no
+# archiva algunos medios (de pago, o que no lo permiten: el 16/12/2026, 263 de las 10.116 fuentes
+# publicadas, en 76 fichas): pasado el plazo la versión sale y la copia se sigue pidiendo cada
+# semana (recogida/archivo_web.py). Sin plazo, un suceso contado solo por uno de esos medios no
+# saldría nunca y una rectificación que llegara por uno de ellos no se publicaría.
+PLAZO_ESPERA = timedelta(hours=24)
 _INSTANTE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?Z$")
 MOTIVO_SIN_MOTIVO = {
     "es": "Retirada tras su revisión: no cumplía los criterios del registro.",
@@ -295,6 +313,128 @@ def _id(entrada: Documento) -> str:
     return str(entrada.get("id") or (entrada.get("properties") or {}).get("id") or "")
 
 
+def _propiedades(entrada: Documento | None) -> Documento:
+    entrada = entrada or {}
+    propiedades = entrada.get("properties")
+    return propiedades if isinstance(propiedades, dict) else entrada
+
+
+def _traducida(traduccion: Any) -> bool:
+    return (
+        isinstance(traduccion, dict) and bool(traduccion.get("es")) and bool(traduccion.get("en"))
+    )
+
+
+def _sin_traducir(entrada: Documento | None) -> set[str]:
+    """Las frases y citas de la entrada pública sin su traducción al español y al inglés."""
+    propiedades = _propiedades(entrada)
+    textos: set[str] = set()
+    for fuente in propiedades.get("fuentes") or []:
+        frase = " ".join(str(fuente.get("frase_origen") or "").split())
+        if frase and not _traducida(fuente.get("traduccion")):
+            textos.add(frase)
+    for clave in ("afirmaciones_publicas", "investigacion"):
+        for cita in propiedades.get(clave) or []:
+            texto = " ".join(str(cita.get("cita") or "").split())
+            if texto and not _traducida(cita.get("cita_traduccion")):
+                textos.add(texto)
+    return textos
+
+
+def _sin_copia(entrada: Documento | None) -> dict[str, str]:
+    """{enlace: fecha de la fuente} de las fuentes de la entrada pública sin copia archivada. El
+    enlace ya caído sin copia no la tendrá nunca: no se espera."""
+    enlaces: dict[str, str] = {}
+    for fuente in _propiedades(entrada).get("fuentes") or []:
+        enlace = fuente.get("enlace")
+        if (
+            isinstance(enlace, str)
+            and enlace.startswith(("http://", "https://"))
+            and not fuente.get("copia_archivada")
+            and not fuente.get("enlace_caido")
+        ):
+            fecha = str((fuente.get("fecha") or {}).get("valor") or "")
+            enlaces[enlace] = min(fecha, enlaces.get(enlace, fecha))
+    return enlaces
+
+
+def faltas(entrada: Documento, publicada: Documento | None = None) -> dict[str, list[str]]:
+    """Lo que le falta a la entrada pública de una ficha para salir: {SIN_TRADUCCION: frases y
+    citas sin traducir, SIN_COPIA: enlaces de fuentes sin copia archivada}; vacío si nada.
+
+    Ninguna ficha se publica si a una fuente o a una cita le falta la traducción a es y en, o si a
+    una fuente le falta la copia archivada: EODI-2026-01089 (Baia Mare) salió el 15 de diciembre
+    de 2026 a los veinte minutos de su alta, sin una sola traducción ni copia, y así se quedó
+    cuando la auditoría retuvo sus versiones siguientes. Lo que la versión publicada ya enseña sin
+    traducción o sin copia (`publicada`) no cuenta: retener la versión nueva no se lo daría."""
+    ya_sin_traducir = _sin_traducir(publicada) if publicada else set()
+    ya_sin_copia = _sin_copia(publicada) if publicada else {}
+    salida: dict[str, list[str]] = {}
+    textos = sorted(_sin_traducir(entrada) - ya_sin_traducir)
+    if textos:
+        salida[SIN_TRADUCCION] = textos
+    enlaces = sorted(set(_sin_copia(entrada)) - set(ya_sin_copia))
+    if enlaces:
+        salida[SIN_COPIA] = enlaces
+    return salida
+
+
+class Espera:
+    """Las versiones que esperan una traducción o una copia archivada, con su plazo
+    (`PLAZO_ESPERA`): desde cuándo espera cada ficha (cursor `CURSOR_ESPERA`) y los enlaces que
+    hay que archivar, que se dejan al servicio de copias (recogida/archivo_web.py)."""
+
+    def __init__(self, almacen: Almacen, ahora: datetime, activa: bool | None = None) -> None:
+        from recogida import archivo_web
+
+        self.almacen, self.ahora = almacen, ahora
+        # Solo donde hay servicio de copias (el servidor y sus ensayos, con la carpeta de ese
+        # servicio en `archivo_web.VARIABLE_DATOS`): en una base de prueba o en un equipo sin él
+        # ninguna copia llegaría nunca y nada se publicaría hasta pasar el plazo.
+        self.activa = bool(os.environ.get(archivo_web.VARIABLE_DATOS)) if activa is None else activa
+        cursor = almacen.cursor(CURSOR_ESPERA) or {}
+        self.anterior: dict[str, str] = dict(cursor.get("fichas") or {})
+        self.vigente: dict[str, str] = {}
+        self.enlaces: dict[str, str] = {}
+
+    def motivos(self, id_: str, entrada: Documento, publicada: Documento | None) -> list[str]:
+        """Por qué espera la versión de esa ficha (vacío si no le falta nada o se acabó el
+        plazo). Los enlaces sin copia se apuntan para pedirla aunque el plazo haya pasado."""
+        falta = faltas(entrada, publicada) if self.activa else {}
+        if not falta:
+            return []
+        sin_copia = _sin_copia(entrada)
+        self.enlaces.update({e: sin_copia.get(e, "") for e in falta.get(SIN_COPIA, [])})
+        desde = self.anterior.get(id_) or _iso(self.ahora)
+        self.vigente[id_] = desde
+        try:
+            esperado = self.ahora - datetime.fromisoformat(desde.replace("Z", "+00:00"))
+        except (ValueError, TypeError):
+            esperado = timedelta(0)
+        if esperado >= PLAZO_ESPERA:
+            registro.warning(
+                "%s sale tras %s de espera sin %s", id_, PLAZO_ESPERA, " ni ".join(sorted(falta))
+            )
+            return []
+        return sorted(falta)
+
+    def anotar(self) -> None:
+        """Guarda quién espera desde cuándo (solo si cambia) y deja los enlaces al servicio de
+        copias. Un fallo aquí no para la publicación."""
+        if not self.activa:
+            return
+        try:
+            if self.vigente != self.anterior:
+                self.almacen.guardar_cursor(
+                    CURSOR_ESPERA, {"fichas": dict(sorted(self.vigente.items()))}
+                )
+            from recogida import archivo_web
+
+            archivo_web.guardar_pendientes(self.enlaces)
+        except Exception as error:
+            registro.warning("espera de traducciones y copias sin anotar: %s", str(error)[:200])
+
+
 def _entradas(documento: Documento | None, nombre: str) -> list[Documento]:
     lista = (documento or {}).get(LISTAS[nombre])
     return lista if isinstance(lista, list) else []
@@ -388,13 +528,16 @@ def pasar(
     generados: dict[str, Documento],
     base: dict[str, Documento],
     apartados: dict[str, str] | None = None,
+    esperar: bool | None = None,
 ) -> Resultado:
     """Pasa por la puerta las entradas generadas de la base y deja la tabla `publicado` al día.
     Devuelve los ficheros que se escriben, hechos solo con las filas publicadas.
 
     `generados`: los documentos de `LISTAS` recién generados de la base (los que no se pudieron
     generar no vienen, y sus fichas quedan como estaban). `base`: {ficha: documento de la base}.
-    `apartados`: {ficha: motivo} de las que no se pudieron preparar (exportacion/geojson.py)."""
+    `apartados`: {ficha: motivo} de las que no se pudieron preparar (exportacion/geojson.py).
+    `esperar`: si las versiones esperan su traducción y su copia archivada (`Espera`); por
+    defecto, solo donde hay servicio de copias."""
     resultado = Resultado()
     pase = pase_del_control(almacen, ahora)
     resultado.terminado = pase.terminado
@@ -416,6 +559,7 @@ def pasar(
     publicadas = {i: d for i, d in base.items() if (filas.get(i) or {}).get("estado") == PUBLICADA}
     del_experto: frozenset[frozenset[str]] | None = None
     decididas: dict[str, dict[str, str]] = {}
+    espera = Espera(almacen, ahora, esperar)
     for id_, (nombre, entrada) in sorted(candidatas.items()):
         interno = base.get(id_)
         fila = filas.get(id_)
@@ -423,6 +567,13 @@ def pasar(
             continue
         try:
             motivos = _motivos_de_ficha(id_, interno, pase, marcas, fila is None)
+            ya_sale = fila is not None and fila["estado"] == PUBLICADA
+            if not (ya_sale and fila is not None and fila["entrada"] == entrada):
+                # La traducción de cada fuente y de cada cita, y la copia archivada de cada
+                # fuente: sin ellas la versión espera (una entrada igual a la publicada, no).
+                motivos += espera.motivos(
+                    id_, entrada, fila["entrada"] if ya_sale and fila is not None else None
+                )
             if fila is None or fila["estado"] != PUBLICADA:
                 if del_experto is None:
                     del_experto = suceso.distintos_del_experto(almacen)
@@ -447,6 +598,7 @@ def pasar(
             "id": id_, "comprobaciones": motivos, "origen": BUENA if publicada else NINGUNA,
             "diferencias": diferencias(fila["entrada"] if publicada and fila else None, entrada),
         })  # fmt: skip
+    espera.anotar()
     _sin_candidata(almacen, resultado, filas, candidatas, base, apartados or {}, pase, fecha)
     resultado.ficheros = ficheros(generados, filas, base)
     resultado.entradas = sum(

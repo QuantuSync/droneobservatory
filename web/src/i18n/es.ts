@@ -1001,6 +1001,19 @@ export const es: Textos = {
           },
           {
             parrafo: [
+              "Quién puede desmentir o descartar. Un suceso solo queda desmentido, y un dron " +
+                "solo queda descartado, si lo dice la autoridad competente: Defensa, las fuerzas " +
+                "armadas, la policía, protección civil o la autoridad de aviación, o quien " +
+                "gestiona la instalación afectada, aunque sea de otro país. Un alcalde, un " +
+                "concejal o un político no basta. Y nunca con una frase provisional («hasta " +
+                "ahora», «por el momento»): dice lo que se sabía en ese momento, no lo que pasó " +
+                "(Baia Mare, 15 de diciembre de 2026: el alcalde dijo que «hasta este momento» " +
+                "ningún dron había entrado en el país; quien dijo después qué era el objeto, un " +
+                "globo meteorológico, fue el Ministerio de Defensa).",
+            ],
+          },
+          {
+            parrafo: [
               "En el marcador, «confirmados por una autoridad» incluye a los atribuidos, que se " +
                 "cuentan además aparte, y no cuenta los de presencia de dron no acreditada o " +
                 "descartada (ver «Presencia de dron»), que siguen contando como incidentes. El " +

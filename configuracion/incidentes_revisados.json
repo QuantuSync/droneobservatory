@@ -4868,6 +4868,54 @@
         "categoria": "policia",
         "afirma": "drones"
       }
+    },
+    {
+      "incidente": "EODI-2026-01089",
+      "enlace": "https://www.digi24.ro/stiri/actualitate/tinta-aeriana-detectata-la-36-de-kilometri-nord-de-sighetu-marmatiei-mesaje-ro-alert-transmise-in-trei-judete-4081193",
+      "medio": "digi24.ro",
+      "fecha": "2026-12-15",
+      "idioma": "ro",
+      "frase": "O ţintă aeriană a fost detectată, marţi seară, la 36 de kilometri nord de Sighetu Marmaţiei, în spaţiul aerian ucrainean, a anunţat Ministerul Apărării.",
+      "comprobada": {
+        "fecha": "2026-12-16",
+        "en": "https://www.digi24.ro/stiri/actualitate/tinta-aeriana-detectata-la-36-de-kilometri-nord-de-sighetu-marmatiei-mesaje-ro-alert-transmise-in-trei-judete-4081193 (original, crónica de Digi24 del 15 de diciembre de 2026 con los comunicados del Ministerio de Defensa: «Inițial au fost transmise mesaje RO-Alert în judeţele Maramureş, Bistriţa-Năsăud şi Cluj»; copia en web.archive.org del 16 de diciembre)"
+      },
+      "declaracion": {
+        "autoridad": "Ministerul Apărării Naționale",
+        "pais": "RO",
+        "categoria": "ministerio",
+        "afirma": "incidente"
+      }
+    },
+    {
+      "incidente": "EODI-2026-01089",
+      "enlace": "https://www.digi24.ro/stiri/actualitate/tinta-aeriana-detectata-la-36-de-kilometri-nord-de-sighetu-marmatiei-mesaje-ro-alert-transmise-in-trei-judete-4081193",
+      "medio": "digi24.ro",
+      "fecha": "2026-12-15",
+      "idioma": "ro",
+      "frase": "Piloţii de pe aeronavele F-16 au raportat un balon meteorologic, a precizat MApN.",
+      "comprobada": {
+        "fecha": "2026-12-16",
+        "en": "https://www.digi24.ro/stiri/actualitate/tinta-aeriana-detectata-la-36-de-kilometri-nord-de-sighetu-marmatiei-mesaje-ro-alert-transmise-in-trei-judete-4081193 (original, la misma crónica: «Balonul care a intrat în spațiul aerian al României prin zona Maramureș a dispărut de pe radare în zona de sud a județului Dolj», anuncia el Ministerio de Defensa a las 22:54)"
+      },
+      "declaracion": {
+        "autoridad": "Ministerul Apărării Naționale",
+        "pais": "RO",
+        "categoria": "ministerio",
+        "afirma": "sin_drones"
+      }
+    },
+    {
+      "incidente": "EODI-2026-01089",
+      "enlace": "https://www.g4media.ro/seara-sub-alerta-un-balon-meteorologic-a-pus-in-miscare-avioanele-f-16-din-transilvania-pana-in-oltenia-mapn-infirma-prabusirea-unei-drone-in-maramures-explicatie-pentru-zgomotele-din-ploiesti-a.html",
+      "medio": "g4media.ro",
+      "fecha": "2026-12-15",
+      "idioma": "ro",
+      "frase": "radarele au detectat o țintă aeriană de mici dimensiuni, evaluată de piloți drept un balon meteorologic",
+      "comprobada": {
+        "fecha": "2026-12-16",
+        "en": "https://www.g4media.ro/seara-sub-alerta-un-balon-meteorologic-a-pus-in-miscare-avioanele-f-16-din-transilvania-pana-in-oltenia-mapn-infirma-prabusirea-unei-drone-in-maramures-explicatie-pentru-zgomotele-din-ploiesti-a.html (original, crónica de G4Media del 15 de diciembre de 2026: «Alerta, pornită inițial din Maramureș și Cluj, a fost extinsă succesiv în județele Hunedoara, Alba, Sibiu, Gorj, Mehedinți și Dolj»; copia en web.archive.org del 16 de diciembre)"
+      }
     }
   ],
   "titulares": [
@@ -6645,6 +6693,18 @@
       "motivo": {
         "es": "Revisión del 12 de diciembre de 2026: la Żandarmeria Wojskowa dice que es de un dron civil que se probaba en el polígono de Ustka: «Potwierdziliśmy, że znalezione elementy metalowe to fragment skrzydła cywilnego drona, który był testowany na początku grudnia w rejonie poligonu w Ustce.» (wp.pl). Un dron de pruebas no es un suceso: la presencia queda descartada.",
         "en": "Review of 12 December 2026: the Military Gendarmerie says it comes from a civilian drone being tested at the Ustka range: «Potwierdziliśmy, że znalezione elementy metalowe to fragment skrzydła cywilnego drona, który był testowany na początku grudnia w rejonie poligonu w Ustce.» (wp.pl). A test drone is not an incident: presence is ruled out."
+      }
+    },
+    {
+      "revisado_el": "2026-12-16",
+      "incidente": "EODI-2026-01089",
+      "titulo": {
+        "es": "Alerta RO-Alert en Baia Mare por un objeto aéreo que Defensa identificó como un globo meteorológico",
+        "en": "RO-Alert warning in Baia Mare over an aerial object the Defence Ministry identified as a weather balloon"
+      },
+      "motivo": {
+        "es": "El titular decía «por posible incursión de drones», lo que se temía al emitir la alerta. El Ministerio de Defensa rumano dijo esa misma noche qué era el objeto que entró por Maramureș: «A fost identificat un balon meteorologic» (coronel Daniel Nistor, portavoz, en mediafax.ro); «Piloţii de pe aeronavele F-16 au raportat un balon meteorologic, a precizat MApN» (digi24.ro). La frase del alcalde («Până în acest moment, nicio dronă nu a intrat pe teritoriul țării noastre») es provisional y no desmiente nada (revisado el 16 de diciembre de 2026).",
+        "en": "The headline said «over possible drone incursion», which was the fear when the alert was issued. The Romanian Ministry of Defence said that same night what the object that came in through Maramureș was: «A fost identificat un balon meteorologic» (Colonel Daniel Nistor, spokesman, on mediafax.ro); «Piloţii de pe aeronavele F-16 au raportat un balon meteorologic, a precizat MApN» (digi24.ro). The mayor's wording («Până în acest moment, nicio dronă nu a intrat pe teritoriul țării noastre») is provisional and denies nothing (reviewed on 16 December 2026)."
       }
     }
   ],
@@ -14829,6 +14889,19 @@
       "enlace": "https://nos.nl/artikel/2637079-man-aangehouden-voor-vliegen-met-drone-boven-eemshaven",
       "pais": "NL",
       "motivo": "nos.nl lo publica el miércoles 28 de octubre de 2026: «vorige week dinsdag» es el martes 20; la ficha tomaba la fecha de un resumen de nltimes.nl sobre los drones desconocidos de EODI-2026-00557 (revisado el 2 de diciembre de 2026)"
+    },
+    {
+      "revisado_el": "2026-12-16",
+      "incidente": "EODI-2026-00334",
+      "campo": "objetivo",
+      "valor": {
+        "categoria": "otra",
+        "nombre": "USA's ambassade i København"
+      },
+      "cita": "Droni sono stati segnalati questa mattina nei cieli di Copenaghen, dove la polizia ha chiuso l’area intorno all’ambasciata degli Stati Uniti.",
+      "enlace": "https://ilgazzettino.it/esteri/guerra_ucraina_russia_diretta_oggi_18_settembre_2026-9770957.html",
+      "pais": "DK",
+      "motivo": "la instalación es la embajada de Estados Unidos en Copenhague, cuya zona cerró la policía; la ficha llevaba como objetivo «Copenhagen», que es la ciudad y no una instalación (la cita es la del conjunto de referencia)"
     }
   ]
 }

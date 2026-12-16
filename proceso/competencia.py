@@ -165,6 +165,24 @@ def motivo_sin_negacion() -> dict[str, str]:
     }
 
 
+def motivo_sin_base(clave: str) -> dict[str, str]:
+    """El motivo del paso que deja confirmado un incidente cuyo desmentido no vale por
+    provisional o por venir de quien no es la autoridad competente (proceso/negacion.py)."""
+    from proceso import negacion
+
+    por_que = negacion.MOTIVOS[clave]
+    return {
+        "es": (
+            f"El desmentido no vale: {por_que['es']}. Sigue confirmado por la autoridad que "
+            "cuenta el suceso, y la frase queda en el historial."
+        ),
+        "en": (
+            f"The denial does not stand: {por_que['en']}. It stays confirmed by the authority "
+            "that reports the event, and the wording stays in the history."
+        ),
+    }
+
+
 def corregir_desmentido(incidente: Documento) -> tuple[Documento, Documento] | None:
     """Las fichas ya guardadas con un desmentido que no vale (proceso/declaraciones.niega y la
     regla de competencia): el incidente otra vez confirmado, con el paso de la autoridad que lo
@@ -174,8 +192,13 @@ def corregir_desmentido(incidente: Documento) -> tuple[Documento, Documento] | N
     - La frase no niega nada: «è prematuro correlare l'episodio a una azione di Mosca»
       (EODI-2025-00206, la prefectura de Brest), «няма проблем».
     - Lo niega una autoridad que cede y lo confirmó una competente (EODI-2025-00124, Sofía: la
-      aviación civil búlgara frente al director del aeropuerto)."""
-    from proceso import declaraciones
+      aviación civil búlgara frente al director del aeropuerto).
+    - La frase es provisional o la dice quien no es la autoridad competente ni gestiona la
+      instalación afectada (proceso/negacion.py; EODI-2026-01089, Baia Mare: «Până în acest
+      moment, nicio dronă nu a intrat pe teritoriul țării noastre», el alcalde). Entonces cuenta
+      también la autoridad competente de la ficha que reconoce el suceso aunque su paso no esté en
+      el historial (la que llegó con otra ficha al unirlas): el Ministerio de Defensa rumano."""
+    from proceso import declaraciones, negacion
 
     if incidente["estado"]["actual"] != Estado.DESMENTIDO:
         return None
@@ -195,10 +218,27 @@ def corregir_desmentido(incidente: Documento) -> tuple[Documento, Documento] | N
             or declaraciones.reconoce(fuentes[str(p.get("fuente_id"))], incidente)
         )
     ]  # fmt: skip
+    sin_base = negacion.fuente_no_vale(niega, incidente)
+    if sin_base is not None:
+        # Las autoridades que pueden negar y cuentan el suceso, aunque no dieran un paso.
+        ya = {f["id"] for f in confirmantes}
+        confirmantes += sorted(
+            (
+                f for f in incidente["fuentes"]
+                if f["id"] not in ya and f["id"] != niega["id"]
+                and declaraciones.reconoce(f, incidente)
+                and negacion.puede_negar(autoridad(f), incidente)
+                and error_reversion(niega, f) is None
+            ),
+            key=lambda f: (str(f["fecha"]["valor"]), str(f["id"])),
+        )  # fmt: skip
     if not confirmantes:
         return None
     competentes = [f for f in confirmantes if es_competente(autoridad(f))]
-    if not declaraciones.niega(str(niega.get("frase_origen") or "")):
+    if sin_base is not None:
+        capaces = [f for f in confirmantes if negacion.puede_negar(autoridad(f), incidente)]
+        prevalece, texto = (capaces or competentes or confirmantes)[-1], motivo_sin_base(sin_base)
+    elif not declaraciones.niega(str(niega.get("frase_origen") or "")):
         prevalece, texto = (competentes or confirmantes)[-1], motivo_sin_negacion()
     elif cede(autoridad(niega)) and competentes:
         prevalece, texto = competentes[-1], motivo()
@@ -210,5 +250,5 @@ def corregir_desmentido(incidente: Documento) -> tuple[Documento, Documento] | N
     pasos.append({"estado": Estado.CONFIRMADO.value, "fecha": copy.deepcopy(fecha),
                   "fuente_id": prevalece["id"], "motivo": texto})  # fmt: skip
     resultado["estado"]["actual"] = Estado.CONFIRMADO.value
-    resultado["control"].pop("motivo_desmentido", None)
+    resultado.get("control", {}).pop("motivo_desmentido", None)
     return resultado, prevalece

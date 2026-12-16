@@ -389,6 +389,80 @@ def objetivo_es_la_localidad(objetivo: Documento | None, lugar: Documento) -> bo
     )
 
 
+# Lo que hace de un nombre el de una instalación concreta: el aeropuerto, la base, el puerto, la
+# central, la cárcel… en las lenguas del observatorio. «Eemshaven» y «Køge Havn» lo llevan dentro.
+_NOMBRE_DE_INSTALACION = re.compile(
+    r"a[eé]ro(?:port|puerto|drom)|airport|airfield|air ?base|flughafen|flugplatz|lufthavn|"
+    r"luchthaven|vliegveld|lotnisk|flygplats|lentoasema|leti[sš]|rep[uü]l[oő]t[eé]r|lidosta|"
+    r"lennujaam|oro uost|аэропорт|аеропорт|летищ|аеродром|αεροδρ[oό]μ|αερολιμ|havaliman|"
+    r"\bbase\b|\bbaz[aăey]\b|basis|kaserne|caserne|cuartel|barracks|\bcamp\b|\bfort\b|"
+    r"garni[sz]o|st[uü]tzpunkt|standort|fliegerhorst|akademie|academy|\braf\b|\bnas\b|"
+    r"\bport\w*|puerto|porto\b|haven|havn|hamn|hafen|satama|sadam|uostas|\bkai\w*|quay|"
+    r"terminal|central|kraftwerk|voimala|elektrijaam|elektrown|elektr[aá]r|er[oő]m[uű]|"
+    r"nuclear|nucl[eé]aire|\bkern|power|plant\b|station|estaci[oó]n|subestaci|umspannwerk|"
+    r"refiner|rafin|raffin|pipeline|gasoduct|gazoduc|dep[oó]|storage|factory|f[aá]brica|usine|"
+    r"\bwerk|fabri[ck]|uzin|zak[lł]ad|prison|prisi[oó]n|c[aá]rcel|penit|gevangenis|\bjva\b|"
+    r"vankila|f[aæ]ngsel|wi[eę]zieni|embassy|embajada|ambassad|botschaft|consul|parl[ae]ment|"
+    r"pala(?:ce|cio|is|zzo)|minister|ministry|stadi|estadio|\bstade\b|bridge|puente|\bpont\b|"
+    r"br[uü]cke|\bdam\b|presa|barrage|hospital|universi|school|radar|antenn|tower|torre|"
+    r"shipyard|astillero|werft|stoczni|\bdock|\bmin[ae]\b|kopalni|\bsite\b|platform|"
+    r"plataforma|\brig\b|wind|solar|orano|polig|range|centre|center|centro|institut|"
+    r"laborator|arsenal|bunker|silo|\blng\b|gas|oil|petrol|naft|electr|elektr|energ|nuklear|"
+    r"jadern|atom|ydinvoima|k[aä]rnkraft|kjerne",
+    re.IGNORECASE,
+)
+# Una zona no es una instalación: «exclusive economic zone», el espacio aéreo, la frontera.
+_NOMBRE_DE_ZONA = re.compile(
+    r"\b(?:zon[ae]|zone|espacio a[eé]reo|airspace|luftraum|spa[tț]iul aerian|waters|aguas|"
+    r"frontera|border|grani[tțcz]\w*|grenze)\b",
+    re.IGNORECASE,
+)
+
+
+def objetivo_es_un_lugar(objetivo: Documento | None, lugar: Documento) -> bool:
+    """El objetivo no es una instalación concreta con nombre, sino un lugar: una localidad, una
+    región o una zona. Una localidad no es un objetivo (docs/control_fichas.md, «objetivo»): solo
+    lo es una central, una base, un aeropuerto, un puerto… con su nombre. EODI-2026-01089 salió
+    con el objetivo «Baia Mare» de categoría «energía»: el candidato se agrupó junto a la
+    subestación eléctrica de la ciudad, que en el mapa lleva su nombre, y la noticia no hablaba
+    de ninguna instalación.
+
+    Es un lugar el objetivo sin código OACI cuyo nombre no lleva nada de instalación
+    (`_NOMBRE_DE_INSTALACION`) y que es el de la localidad, el sitio o la región de la propia
+    ficha, el de una zona, o el de una localidad de su país en el nomenclátor («Kiel»,
+    «Krāslava»). La regla anterior (`objetivo_es_la_localidad`) solo miraba la categoría «otra»."""
+    nombre = str((objetivo or {}).get("nombre") or "").strip()
+    if not objetivo or not nombre or objetivo.get("oaci"):
+        return False
+    if _NOMBRE_DE_INSTALACION.search(nombre):
+        return False
+    normal = normalizar(nombre)
+    campos = (
+        ("localidad", "region")
+        if lugar.get("nivel") == "instalacion"
+        else ("localidad", "suceso", "region")
+    )
+    if normal in {normalizar(str(lugar[c])) for c in campos if lugar.get(c)}:
+        return True
+    if _NOMBRE_DE_ZONA.search(nombre):
+        return True
+    pais = lugar.get("pais")
+    if not pais:
+        return False
+    from proceso import control_fichas, noticias, ubicacion
+
+    if ubicacion.regiones_con_nombre(str(pais), nombre):
+        # El nombre de una región o de un distrito («Krāslava», EODI-2026-00777).
+        return True
+    try:
+        hallado = control_fichas.lugar_de_nombre(
+            nombre, "localidad", str(pais), lugar.get("region"), noticias.nomenclator()
+        )
+    except (KeyError, ValueError, OSError):
+        return False
+    return hallado is not None
+
+
 def lugar_sin_buque(lugar: Documento, textos: list[str]) -> Documento:
     """El lugar del suceso sin el nombre de un buque (proceso/buques.py): si el lugar es el nombre
     del barco, pasa a ser la zona marítima que nombran las fuentes (o el mar), sin punto, a nivel
@@ -492,7 +566,9 @@ def construir(
         if ficha.valor("objetivo_nombre"):
             datos_objetivo["nombre"] = ficha.valor("objetivo_nombre")
     sitio = objetivo.nombre if objetivo else ubicacion.nombre or ubicacion.pais
-    if objetivo_es_la_localidad(datos_objetivo, lugar):
+    if objetivo_es_la_localidad(datos_objetivo, lugar) or objetivo_es_un_lugar(
+        datos_objetivo, lugar
+    ):
         datos_objetivo = None
     drones: Documento = {"numero": _rango(ficha.valor("drones"))}
     if ficha.valor("modelo_dron") in modelos_validos:
