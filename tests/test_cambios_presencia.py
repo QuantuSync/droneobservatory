@@ -279,6 +279,76 @@ def _aalborg_publicada() -> Documento:
     }  # fmt: skip
 
 
+ROSKILDE = json.loads(
+    (Path(__file__).parent / "negacion" / "roskilde_01057.json").read_text(encoding="utf-8")
+)
+PARTE = "De to var i besiddelse af drone."
+DENUNCIA = "en anmeldelse om en drone, der fløj inden for den forbudszone"
+
+
+def test_01057_el_paso_de_la_revision_cita_el_parte_de_la_policia() -> None:
+    """EODI-2026-01057 (Roskilde): el paso del 12 de diciembre de 2026, de «no confirmada» a
+    «confirmada» por revisión a mano, citaba la frase de la denuncia que contaba el periódico y no
+    la del parte de la policía en politi.dk, «De to var i besiddelse af drone.», que es la cita de
+    la revisión. Solo se corrige la cita: no se quita ningún paso ni cambia nada más."""
+    publicada = copy.deepcopy(ROSKILDE)
+    pasos = publicada["presencia_cambios"]
+    assert pasos[-1]["a"] == "confirmada" and pasos[-1]["frase"].startswith(DENUNCIA)
+    corregidos = cambios_presencia.con_su_revision(pasos, publicada)
+    assert len(corregidos) == len(pasos) == 3
+    # Los dos primeros pasos, tal cual (el del 2/12 dice que antes se apoyaba en la denuncia).
+    assert corregidos[:2] == pasos[:2]
+    ultimo = corregidos[-1]
+    assert ultimo["frase"].endswith(PARTE)
+    assert ultimo["enlace"].startswith("https://politi.dk/midt-og-vestsjaellands-politi/")
+    assert ultimo["medio"] == "Midt- og Vestsjællands Politi"
+    assert ultimo["fuente_id"] == "revisada-4953da11a6489164"
+    # Con su traducción: es la de la fuente que cita, que la ficha publica.
+    fuente = next(f for f in publicada["fuentes"] if f["id"] == ultimo["fuente_id"])
+    assert fuente["traduccion"]["en"].endswith("The two were in possession of a drone.")
+    assert fuente["traduccion"]["es"]
+    # Lo demás del paso no cambia.
+    for campo in ("fecha", "de", "a", "motivo"):
+        assert ultimo[campo] == pasos[-1][campo]
+    # Y corregirlo otra vez no cambia nada.
+    assert cambios_presencia.con_su_revision(corregidos, publicada) == corregidos
+
+
+def test_el_paso_nuevo_por_revision_cita_la_frase_de_la_revision() -> None:
+    # Al guardar: con la fuente de la revisión ya en la ficha, el cambio la cita aunque otra
+    # declaración de la ficha hable de drones y vaya antes.
+    nuevo = copy.deepcopy(ROSKILDE)
+    for fuente in nuevo["fuentes"]:
+        fuente["publica"] = True
+        fuente["es_autoridad"] = "Politi" in fuente["medio"]
+    nuevo["estado"] = {"actual": "confirmado", "historial": []}
+    anterior = {**nuevo, "presencia_dron": "no_confirmada"}
+    cambio = cambios_presencia.describir(ROSKILDE["id"], "2026-12-12T18:32:29Z", anterior, nuevo)
+    assert cambio is not None and cambio.regla == "revision"
+    assert cambio.fuente_id == "revisada-4953da11a6489164"
+    assert cambio.frase is not None and cambio.frase.endswith(PARTE)
+    # Sin esa fuente todavía (el guardado que cambió la presencia antes de añadirla), el paso
+    # sale con lo que hay; al publicarse con la fuente, `con_su_revision` lo corrige.
+    sin_parte = {**nuevo, "fuentes": nuevo["fuentes"][:2]}
+    antes = cambios_presencia.describir(
+        ROSKILDE["id"], "2026-12-12T18:32:29Z", {**sin_parte, "presencia_dron": "no_confirmada"},
+        sin_parte,
+    )  # fmt: skip
+    assert antes is not None and antes.frase is not None and antes.frase.startswith(DENUNCIA)
+
+
+def test_sin_presencia_revisada_los_pasos_no_cambian() -> None:
+    otra = {**copy.deepcopy(ROSKILDE), "id": "EODI-2026-09600"}
+    assert (
+        cambios_presencia.con_su_revision(otra["presencia_cambios"], otra)
+        is (otra["presencia_cambios"])
+    )
+    # Ni si la presencia publicada ya no es la revisada (una rectificación posterior).
+    rectificada = {**copy.deepcopy(ROSKILDE), "presencia_dron": "no_acreditada"}
+    pasos = rectificada["presencia_cambios"]
+    assert cambios_presencia.con_su_revision(pasos, rectificada) is pasos
+
+
 def test_00228_el_paso_a_no_acreditada_cita_la_conclusion_de_la_policia() -> None:
     cambio = {
         "id": 959, "fecha": "2026-10-21T20:30:25Z", "de": "confirmada", "a": "no_acreditada",

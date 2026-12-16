@@ -1,0 +1,126 @@
+{
+ "comentario": "EODI-2026-01057 (Roskilde) como estaba publicada el 16 de diciembre de 2026 a las 09:00 UTC: sus fuentes y su historial de la presencia. El paso del 12 de diciembre citaba la frase de la denuncia y no la del parte de la policía.",
+ "fuentes": [
+  {
+   "copia_archivada": {
+    "enlace": "https://web.archive.org/web/20261201124511/https://dagbladet.sn.dk/article/6691432/roskilde-kommune/nyhed/drone-floej-i-forbudszone-ved-roskilde-lufthavn",
+    "fecha": "2026-12-01T12:45:11Z"
+   },
+   "credibilidad": 3,
+   "enlace": "https://dagbladet.sn.dk/article/6691432/roskilde-kommune/nyhed/drone-floej-i-forbudszone-ved-roskilde-lufthavn",
+   "fecha": {
+    "precision": "aproximada",
+    "valor": "2026-12-01T11:15Z"
+   },
+   "fiabilidad": "C",
+   "frase_origen": "Mandag middag rykkede politiet nemlig ud til Salløvvej ved Gadstrup efter en anmeldelse om en drone, der fløj inden for den forbudszone, som gælder omkring",
+   "id": "gdelt-d869dbdfdf140a3e",
+   "idioma": "da",
+   "medio": "dagbladet.sn.dk",
+   "replicas": 0,
+   "traduccion": {
+    "en": "On Monday around noon, the police in fact went out to Salløvvej in Gadstrup following a report of a drone flying within the no-fly zone that applies around",
+    "es": "El lunes al mediodía, la policía acudió, en efecto, a Salløvvej, en Gadstrup, tras una denuncia sobre un dron que volaba dentro de la zona de prohibición que rige alrededor de"
+   }
+  },
+  {
+   "copia_archivada": {
+    "enlace": "https://web.archive.org/web/20261201124511/https://dagbladet.sn.dk/article/6691432/roskilde-kommune/nyhed/drone-floej-i-forbudszone-ved-roskilde-lufthavn",
+    "fecha": "2026-12-01T12:45:11Z"
+   },
+   "credibilidad": 1,
+   "enlace": "https://dagbladet.sn.dk/article/6691432/roskilde-kommune/nyhed/drone-floej-i-forbudszone-ved-roskilde-lufthavn",
+   "fecha": {
+    "precision": "aproximada",
+    "valor": "2026-12-01T11:15Z"
+   },
+   "fiabilidad": "B",
+   "frase_origen": "en anmeldelse om en drone, der fløj inden for den forbudszone, som gælder omkring Roskilde Lufthavn. Det oplyser Midt- og Vestsjællands Politi i deres døgnrapport.",
+   "id": "gdelt-d869dbdfdf140a3e-declaracion-1",
+   "idioma": "da",
+   "medio": "Midt- og Vestsjællands Politi (declaración oficial citada en dagbladet.sn.dk)",
+   "replicas": 0,
+   "traduccion": {
+    "en": "a report of a drone flying within the no-fly zone that applies around Roskilde Airport. This is according to the Midt- og Vestsjælland Police in their daily report.",
+    "es": "una denuncia sobre un dron que volaba dentro de la zona de prohibición que rige alrededor del aeropuerto de Roskilde. Así lo informa la Policía de Midt- og Vestsjælland en su parte diario."
+   }
+  },
+  {
+   "copia_archivada": {
+    "enlace": "https://web.archive.org/web/20261212184511/https://politi.dk/midt-og-vestsjaellands-politi/doegnrapporter/midt-og-vestsjaellands-politi-uddrag-af-doegnrapporten-den-1-december-2026/2026/12/01",
+    "fecha": "2026-12-12T18:45:11Z"
+   },
+   "credibilidad": 1,
+   "enlace": "https://politi.dk/midt-og-vestsjaellands-politi/doegnrapporter/midt-og-vestsjaellands-politi-uddrag-af-doegnrapporten-den-1-december-2026/2026/12/01",
+   "fecha": {
+    "precision": "dia",
+    "valor": "2026-12-01T00:00Z"
+   },
+   "fiabilidad": "A",
+   "frase_origen": "På stedet traf patruljen en 38-årig kvinde fra Lejre Kommune og en 16-årig dreng. De to var i besiddelse af drone.",
+   "id": "revisada-4953da11a6489164",
+   "idioma": "da",
+   "medio": "Midt- og Vestsjællands Politi",
+   "replicas": 0,
+   "traduccion": {
+    "en": "At the scene, the patrol found a 38-year-old woman from Lejre Municipality and a 16-year-old boy. The two were in possession of a drone.",
+    "es": "En el lugar, la patrulla encontró a una mujer de 38 años del municipio de Lejre y a un chico de 16 años. Los dos estaban en posesión de un dron."
+   }
+  }
+ ],
+ "id": "EODI-2026-01057",
+ "lugar": {
+  "pais": "DK"
+ },
+ "presencia_cambios": [
+  {
+   "a": "confirmada",
+   "de": "no_confirmada",
+   "enlace": "https://www.forsvaret.dk/da/nyheder/2026/danmark-var-vart-da-europa-tog-endnu-et-skridt-i-det-falles-samarbejde-om-droner/",
+   "fecha": {
+    "precision": "minuto",
+    "valor": "2026-12-01T17:31Z"
+   },
+   "frase": "Danmark var vært, da Europa tog endnu et skridt i det fælles samarbejde om droner",
+   "fuente_id": "forsvaret_dk-eder-2026-danmark-var-vart-da-europa-tog-endnu-et-skridt-i-det-falles-samarbejde-om-droner",
+   "medio": "Forsvaret",
+   "motivo": {
+    "en": "an authority states there was a drone",
+    "es": "una autoridad afirma que hubo un dron"
+   }
+  },
+  {
+   "a": "no_confirmada",
+   "de": "confirmada",
+   "enlace": "https://dagbladet.sn.dk/article/6691432/roskilde-kommune/nyhed/drone-floej-i-forbudszone-ved-roskilde-lufthavn",
+   "fecha": {
+    "precision": "minuto",
+    "valor": "2026-12-02T08:19Z"
+   },
+   "frase": "en anmeldelse om en drone, der fløj inden for den forbudszone, som gælder omkring Roskilde Lufthavn. Det oplyser Midt- og Vestsjællands Politi i deres døgnrapport.",
+   "fuente_id": "gdelt-d869dbdfdf140a3e-declaracion-1",
+   "medio": "Midt- og Vestsjællands Politi (declaración oficial citada en dagbladet.sn.dk)",
+   "motivo": {
+    "en": "manual review against the cited source; it previously relied on this sentence",
+    "es": "revisión a mano contra la fuente citada; antes se apoyaba en esta frase"
+   }
+  },
+  {
+   "a": "confirmada",
+   "de": "no_confirmada",
+   "enlace": "https://dagbladet.sn.dk/article/6691432/roskilde-kommune/nyhed/drone-floej-i-forbudszone-ved-roskilde-lufthavn",
+   "fecha": {
+    "precision": "minuto",
+    "valor": "2026-12-12T18:32Z"
+   },
+   "frase": "en anmeldelse om en drone, der fløj inden for den forbudszone, som gælder omkring Roskilde Lufthavn. Det oplyser Midt- og Vestsjællands Politi i deres døgnrapport.",
+   "fuente_id": "gdelt-d869dbdfdf140a3e-declaracion-1",
+   "medio": "Midt- og Vestsjællands Politi (declaración oficial citada en dagbladet.sn.dk)",
+   "motivo": {
+    "en": "manual review against the cited source",
+    "es": "revisión a mano contra la fuente citada"
+   }
+  }
+ ],
+ "presencia_dron": "confirmada"
+}

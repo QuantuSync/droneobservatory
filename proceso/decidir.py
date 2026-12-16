@@ -213,6 +213,26 @@ def _revisadas_propias() -> dict[str, str]:
     }
 
 
+@cache
+def _citas_de_presencia_propias() -> dict[str, Documento]:
+    """{incidente: {valor, cita, enlace}} de las presencias revisadas a mano («titulares»)."""
+    from proceso import presencia
+
+    datos = json.loads(presencia.REVISADOS.read_text(encoding="utf-8"))
+    return {
+        str(t["incidente"]): dict(t["presencia"])
+        for t in datos.get("titulares", [])
+        if isinstance(t.get("presencia"), dict) and t["presencia"].get("valor")
+    }
+
+
+def presencia_revisada_con_cita(id_: str) -> Documento | None:
+    """La presencia revisada a mano de la ficha (o de una fundida en ella) con la cita y el enlace
+    de la fuente que la dice: lo que cita el paso del historial público de la presencia
+    (proceso/cambios_presencia.py)."""
+    return _con_las_fundidas(_citas_de_presencia_propias()).get(id_)
+
+
 def revisiones(incidente: Documento) -> dict[str, Documento]:
     """{dato: revisión} a mano de la ficha (incidentes_revisados.json, «datos»)."""
     return _revisiones(incidente)
