@@ -15013,6 +15013,15 @@
       "enlace": "https://stripes.com/branches/navy/2026-11-23/drones-sigonella-iran-sicily-navy-23552110.html",
       "pais": "IT",
       "motivo": "la Marina de EE. UU., que gestiona la base, cuenta tres drones (la frase de Stars and Stripes acaba «… did not harm military personnel or damage facilities, the Navy said Monday»); la ficha tenía uno, el que la prensa italiana situó sobre la pista («un drone non autorizzato è stato avvistato sopra la pista», zazoom.it)"
+    },
+    {
+      "incidente": "EODI-2026-00220",
+      "campo": "inicio",
+      "valor": "2026-05-19",
+      "cita": "The Vilnius-Riga-Tartu-Tallinn train is delayed on Tuesday as a drone threat alert has halted rail traffic in northern Latvia.",
+      "enlace": "https://baltictimes.com/vilnius-riga-tartu-tallinn_train_delayed_due_to_drone_threat",
+      "pais": "LV",
+      "motivo": "«on Tuesday» en la nota de baltictimes.com publicada el martes 19 de mayo de 2026: el suceso es de ese día, en el norte de Letonia (revisado el 16 de diciembre de 2026)"
     }
   ]
 }
