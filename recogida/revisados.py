@@ -350,6 +350,10 @@ MOTIVO_INICIO_REVISADO = "inicio revisado a mano (configuracion/incidentes_revis
 MOTIVO_DANOS_REVISADOS = "daños revisados a mano (configuracion/incidentes_revisados.json, datos)"
 MOTIVO_DATO_REVISADO = "{} revisado a mano (configuracion/incidentes_revisados.json, datos)"
 MOTIVO_FRASES = "las localidades o la hora que dicen sus fuentes (proceso/decidir.py)"
+MOTIVO_SIN_BASE = (
+    "desmentir o descartar exige la autoridad competente y una frase que no sea provisional, y "
+    "una localidad no es un objetivo (proceso/negacion.py, proceso/decidir.py)"
+)
 
 
 @dataclass
@@ -368,6 +372,7 @@ class Corregidos:
     repuestos: list[str] = field(default_factory=list)
     fuentes_quitadas: list[str] = field(default_factory=list)
     de_las_frases: list[str] = field(default_factory=list)
+    sin_base: list[str] = field(default_factory=list)
 
     def texto(self) -> str:
         return (
@@ -379,6 +384,8 @@ class Corregidos:
             f"{self.contradicen_rectificacion}, presencias revisadas sin el suceso confirmado "
             f"{self.presencia_sin_suceso}, repuestos {self.repuestos}, fuentes quitadas "
             f"{self.fuentes_quitadas}, con el sitio o la hora de sus frases {self.de_las_frases}"
+            f", sin el desmentido, la descartada o el objetivo que no cumplían la regla "
+            f"{self.sin_base}"
         )
 
 
@@ -1036,8 +1043,29 @@ def corregir(almacen: Almacen, ahora: datetime, modelos: frozenset[str]) -> Corr
             almacen, documento, decidir.aplicar(documento), ahora, modelos, MOTIVO_FRASES, hechos
         ):
             hechos.de_las_frases.append(documento["id"])
+    # Lo mismo con el desmentido, la descartada y el objetivo (desde el 16 de diciembre de 2026):
+    # la regla se aplica al guardar, y una ficha guardada antes que nada vuelve a guardar se
+    # quedaba con lo de antes, que ya no valida y no se publica (EODI-2025-00314, con «Kiel» de
+    # objetivo; ensayo del 16/12/2026).
+    for documento in almacen.incidentes():
+        if not incidentes.activo(documento) or not fuera_de_la_regla(documento):
+            continue
+        if _guardar(
+            almacen, documento, decidir.aplicar(documento), ahora, modelos, MOTIVO_SIN_BASE, hechos
+        ):
+            hechos.sin_base.append(documento["id"])
     registro.info("revisión del contenido: %s", hechos.texto())
     return hechos
+
+
+def fuera_de_la_regla(documento: Documento) -> bool:
+    """La ficha guardada tiene un desmentido o una descartada sin base (proceso/negacion.py) o un
+    lugar como objetivo (decidir.objetivo_sin_instalacion): lo que la validación ya no admite."""
+    from proceso import validaciones
+
+    return bool(
+        validaciones.errores_negacion(documento) or validaciones.errores_objetivo(documento)
+    )
 
 
 def inicios_revisados(ruta: Path = RUTA) -> dict[str, dict[str, Any]]:
