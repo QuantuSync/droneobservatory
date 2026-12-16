@@ -680,6 +680,46 @@ def test_la_revision_de_una_ficha_que_espera_no_rompe_la_invariante(
     assert invariantes.comprobar(almacen, despues)[invariantes.I3] == [f"{ID} titulo"]
 
 
+def test_la_copia_no_retiene_la_correccion_de_una_publicada_que_no_cumple(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # La tarde del 16/12/2026: EODI-2026-01089 seguía «desmentido» por el alcalde en la web, con
+    # la versión corregida ya traducida esperando la copia del comunicado de mapn.ro, que Internet
+    # Archive no conseguía guardar. Lo publicado no cumple la regla: la corrección no espera.
+    monkeypatch.setenv(archivo_web.VARIABLE_DATOS, str(tmp_path))
+    almacen = Almacen.abrir()
+    publicada = _entrada(traducida=True, archivada=True)
+    nueva = _entrada(traducida=True, archivada=True)
+    mapn = "https://www.mapn.ro/cpresa/19522_informa%C8%9Bie-de-presa"
+    nueva["fuentes"].append({
+        "id": "oficial-mapn", "enlace": mapn, "idioma": "ro",
+        "fecha": {"valor": "2026-12-16T00:00Z"}, "frase_origen": DEFENSA,
+        "traduccion": {"es": "Se identificó un globo meteorológico", "en": "A weather balloon"},
+    })  # fmt: skip
+    assert puerta.faltas(nueva, publicada) == {puerta.SIN_COPIA: [mapn]}
+    internos = {ID: _desmentida()}
+    monkeypatch.setattr(Almacen, "publicado_interno", lambda self, ids: internos)
+    assert negacion.desmentido_sin_base(internos[ID]) is not None
+    espera = puerta.Espera(almacen, AHORA)
+    assert espera.motivos(ID, nueva, publicada) == []
+    # La copia se sigue pidiendo.
+    espera.anotar()
+    assert list(archivo_web.enlaces_pendientes(tmp_path)) == [mapn]
+    # La traducción sí se espera siempre, aunque lo publicado no cumpla.
+    sin_traducir = copy.deepcopy(nueva)
+    sin_traducir["fuentes"][1].pop("traduccion")
+    assert puerta.Espera(almacen, AHORA).motivos(ID, sin_traducir, publicada) == [
+        puerta.SIN_COPIA, puerta.SIN_TRADUCCION,
+    ]  # fmt: skip
+    # Y si lo publicado cumple la regla, la versión nueva espera su copia como cualquiera.
+    internos[ID] = decidir.aplicar(_desmentida())
+    assert not validaciones.errores_negacion(internos[ID])
+    assert not validaciones.errores_objetivo(internos[ID])
+    assert puerta.Espera(almacen, AHORA).motivos(ID, nueva, publicada) == [puerta.SIN_COPIA]
+    # Una ficha nueva (sin versión publicada) espera siempre.
+    assert puerta.Espera(almacen, AHORA).motivos(ID, nueva, None) == [puerta.SIN_COPIA]
+
+
 def test_sin_servicio_de_copias_nada_espera(monkeypatch: pytest.MonkeyPatch) -> None:
     # Una base de prueba o un equipo sin el servicio: ninguna copia llegaría nunca.
     monkeypatch.delenv(archivo_web.VARIABLE_DATOS, raising=False)

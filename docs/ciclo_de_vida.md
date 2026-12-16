@@ -110,6 +110,14 @@ ellos no saldría nunca y una rectificación que llegara por uno de ellos no se 
 el plazo la versión sale y la copia se sigue pidiendo cada semana. La espera solo está activa
 donde hay servicio de copias (el servidor y sus ensayos).
 
+La copia que falta no retiene la versión que corrige una publicada que hoy no cumple la regla (el
+desmentido o la descartada sin base, o una localidad como objetivo:
+`validaciones.errores_negacion` y `errores_objetivo` sobre la versión publicada): esperarla
+dejaría el error en la web hasta un día más. EODI-2026-01089 siguió «desmentido» por el alcalde la
+tarde del 16 de diciembre de 2026, con la versión corregida y traducida esperando la copia del
+comunicado de mapn.ro, que Internet Archive no conseguía guardar. La traducción sí se espera
+siempre y la copia se sigue pidiendo (`Espera.publicada_no_cumple`).
+
 ### Ninguna ficha retenida más de una recogida
 
 Desde el 19 de noviembre de 2026 (EODI-2026-00844 llevaba 87 horas retenida), lo que el filtro de
