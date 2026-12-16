@@ -12,6 +12,13 @@
 //   GoatCounter: guarda «skipgc» = «t» en el almacenamiento local y deja de contar; otra vez, vuelve).
 // - Si el contador no responde, la web no se entera: el envío no se espera y los errores se callan.
 // - Sin conexión no se cuenta nada (la app abierta sin red no guarda visitas para después).
+// - Un navegador que dice ser otro no cuenta (desde el 16 de diciembre de 2026): el robot que
+//   recorría las fichas desde China, Singapur y Hong Kong se presentaba como un iPhone con Safari
+//   o como una tableta Android con un Chrome de 2021, y GoatCounter lo contaba como una persona.
+//   Un Chromium que dice ser Safari o un iPhone, un iPhone sin pantalla táctil o un Chrome cuyo
+//   número no es el de su propio motor lo maneja un programa: se envía con la misma marca que el
+//   navegador automático (153) y GoatCounter lo aparta. Solo se mira lo que el navegador dice de
+//   sí mismo, nunca de dónde viene.
 // - La app instalada (abierta desde su icono: display-mode standalone, o navigator.standalone en el
 //   iPhone) se distingue con la campaña «utm_source=app» en la primera página de cada apertura: en
 //   GoatCounter sale como procedencia «app». No es un dato nuevo de la persona ni una cookie.
@@ -48,7 +55,39 @@
     }
   }
 
-  // Los mismos indicios de navegador automático que count.js (GoatCounter los descarta).
+  // El navegador dice ser otro del que es (cabecera). Solo contradicciones seguras:
+  // - Safari y todos los navegadores del iPhone y del iPad (que usan su motor) no tienen
+  //   navigator.userAgentData: lo tiene Chromium;
+  // - un iPhone o un iPad tienen pantalla táctil;
+  // - el número de Chrome del agente es el de las marcas de su motor (userAgentData.brands), con
+  //   una versión de margen.
+  const disfrazado = () => {
+    try {
+      const agente = navigator.userAgent || "";
+      const datos = navigator.userAgentData;
+      const marcas = datos && Array.isArray(datos.brands) ? datos.brands : null;
+      const diceIos = /\b(?:iPhone|iPad|iPod)\b/.test(agente);
+      const diceSafari =
+        /Safari\//.test(agente) && !/(?:Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg|OPR|Android)/.test(agente);
+      if ((diceIos || diceSafari) && marcas) return true;
+      if (diceIos && navigator.maxTouchPoints === 0 && !("ontouchstart" in window)) return true;
+      const dicho = /(?:Chrome|Chromium)\/(\d+)/.exec(agente);
+      if (dicho && marcas) {
+        const reales = marcas
+          .filter((marca) => /Chrom/.test(String(marca.brand)))
+          .map((marca) => Number.parseInt(String(marca.version), 10))
+          .filter((numero) => numero > 0);
+        if (reales.length > 0 && reales.every((numero) => Math.abs(numero - Number(dicho[1])) > 1))
+          return true;
+      }
+    } catch {
+      // Un navegador que no deja mirar: no se juzga.
+    }
+    return false;
+  };
+
+  // Los mismos indicios de navegador automático que count.js (GoatCounter los descarta), y el
+  // navegador disfrazado.
   const automatico = () => {
     const w = window;
     if (w.callPhantom || w._phantom || w.phantom) return 150;
@@ -56,6 +95,7 @@
     if (document.__selenium_unwrapped || document.__webdriver_evaluate || document.__driver_evaluate)
       return 152;
     if (navigator.webdriver) return 153;
+    if (disfrazado()) return 153;
     return 0;
   };
 

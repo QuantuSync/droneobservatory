@@ -70,6 +70,33 @@ de pausa mediana (y 12, 10 y 10 páginas con 6, 12,5 y 3 s); quien lee de verdad
 España (Windows, Chrome 156, 1280 px) que vio 91 páginas el 9/12, deja como mucho 6 en un minuto y
 36,5 s de pausa mediana, y sigue contando.
 
+El robot que se hace pasar por un móvil (desde el 16 de diciembre de 2026): las reglas anteriores
+solo miraban las sesiones de ordenador, porque quien llega desde un móvil por un enlace de
+mensajería deja también una sola página sin referente, y el robot empezó el 30 de noviembre a
+presentarse como un iPhone o una tableta Android. Del 2 al 15/12 contaron como personas 92
+sesiones así desde China, Singapur y Hong Kong (120 con las de ordenador que quedaban bajo los
+umbrales), todas de una página, sin referente y de primera visita. Dos comportamientos lo delatan,
+ninguno el país:
+
+- **El navegador no puede ser el de ese sistema.** Safari lleva el número de su iOS, y el robot
+  dice Safari 27 en iOS 10.3, 11.0, 12.2, 14.4, 15.0, 16.0 o 17.5 (un iPhone con iOS 11 no pasa de
+  Safari 11; desde iOS 26 el agente deja el sistema en 18.x, que sí vale con Safari 26 o 27). Y un
+  Chrome de hace años (89 y 91 en Android a 800 px, 57, 116, 117…) cuando el de las personas va
+  por el 158: `VERSIONES_DE_RETRASO` versiones o más por detrás del Chrome más nuevo de la semana.
+  Una sesión de una página, sin referente y de primera visita con un navegador así es automática
+  (`navegador_imposible`): del 1/11 al 16/12, 133 sesiones, 112 desde China, Singapur y Hong Kong
+  y el resto desde EE. UU., México y Francia, las otras salidas del mismo robot.
+- **La misma página, a las pocas horas, con otra identidad.** El robot visita cada ficha tres o
+  cuatro veces en una o dos horas, cada vez con otro navegador, otro ancho y otro país
+  (/en/EODI-2025-00453 el 2/12: China a las 13:54, Singapur a las 14:15, China a las 14:39 y a las
+  15:03, Singapur a las 15:27). Una sesión de una página, sin referente y de primera visita que
+  abre la misma página que una sesión automática a menos de `HORAS_MISMA_PAGINA` horas va con
+  ellas (`acompanantes`), también de móvil y con un navegador corriente (Safari 27 en iOS 18.7),
+  y las que la abren a menos de ese tiempo de una de estas, también. Las portadas («/», «/en») no
+  cuentan: las abre directamente mucha gente. Ni una página que ese día abren más de
+  `MAX_DE_PASO_PAGINA` sesiones de paso: esa la está leyendo la gente (un enlace que corre por
+  mensajería llega sin referente), y una visita del robot no las aparta.
+
 Lo que se anota queda en `$SECRETOS/visitas.json`, que lee la vigilancia.
 
 Uso: python -m recogida.visitas pasada
@@ -238,6 +265,26 @@ PAUSA_RAFAGA_S = 2.0
 VENTANA_RAFAGA_S = 60
 # Lo que el resumen escribe en vez de la huella para las ráfagas.
 RAFAGA = "páginas a segundos unas de otras"
+# El robot que se hace pasar por un móvil (docstring). Versiones mayores que un Chrome tiene que
+# ir por detrás del más nuevo de la semana para ser de hace años (unos tres años y medio): del
+# 1/11 al 16/12 las personas van de Chrome 140 a 159; el robot dice 57, 89, 91, 116 y 117.
+VERSIONES_DE_RETRASO = 40
+# Sesiones de personas (con más de una página, con referente o de vuelta) que hacen falta con una
+# versión de Chrome para tomarla como la más nueva: un robot no la fija diciendo Chrome 999.
+MIN_SESIONES_VERSION = 3
+# Safari lleva el número de su iOS hasta iOS 18; desde iOS 26 el agente deja el sistema en 18.
+IOS_CONGELADO = 18
+SISTEMAS_DE_APPLE = frozenset({"iOS", "iPadOS"})
+# Horas alrededor de una sesión automática en las que otra visita suelta a la misma página va con
+# ella (el robot vuelve a los 20 minutos, a la hora o a las 3 horas), las páginas que no cuentan
+# para eso (las portadas) y las sesiones de paso que una página puede tener en el día para que
+# cuente: el robot deja de 3 a 5 por página; con más, la página la está leyendo la gente.
+HORAS_MISMA_PAGINA = 4
+PORTADAS = frozenset({"/", "/en", ""})
+MAX_DE_PASO_PAGINA = 6
+# Lo que el resumen escribe en vez de la huella para esas dos.
+IMPOSIBLE = "navegador que no puede ser el de ese sistema"
+MISMA_PAGINA = "la misma página a las pocas horas con otra identidad"
 
 
 # --- Utilidades -------------------------------------------------------------------------------
@@ -334,6 +381,10 @@ class Sesion:
     # Las páginas vistas en 60 s, como mucho, y la pausa mediana entre dos seguidas (en s).
     en_un_minuto: int = 1
     pausa_mediana: float | None = None
+    # La versión del sistema («18.7»), y la primera página de la sesión con su momento.
+    version_sistema: str = ""
+    ruta: str = ""
+    momento: datetime | None = None
 
     @property
     def movil(self) -> bool:
@@ -356,7 +407,12 @@ class Sesion:
     def suelta(self) -> bool:
         """De ordenador, de primera visita, una sola página y sin referente: lo que deja un robot
         que entra a una página y se va."""
-        return self.paginas == 1 and not self.ref and not self.movil and self.primera
+        return self.de_paso and not self.movil
+
+    @property
+    def de_paso(self) -> bool:
+        """De primera visita, una sola página y sin referente, desde un ordenador o un móvil."""
+        return self.paginas == 1 and not self.ref and self.primera
 
 
 def abrir_goatcounter(ruta: Path) -> sqlite3.Connection:
@@ -386,14 +442,18 @@ def sesiones_del_dia(conexion: sqlite3.Connection, dia: date) -> list[Sesion]:
     navegadores = _navegadores(conexion)
     ritmos = _ritmos(conexion, rango)
     sesiones = []
-    for clave, ref, esquema, lugar, sistema, ancho, navegador, primera in conexion.execute(
+    for (
+        clave, ref, esquema, lugar, sistema, ancho, navegador, primera, version, ruta, creado
+    ) in conexion.execute(
         "select h.session, r.ref, r.ref_scheme, h.location, coalesce(s.name, ''), h.width,"
-        " h.browser_id, h.first_visit from hits h join refs r using (ref_id)"
-        " left join systems s using (system_id)"
+        " h.browser_id, h.first_visit, coalesce(s.version, ''), coalesce(p.path, ''),"
+        " h.created_at from hits h join refs r using (ref_id)"
+        " left join systems s using (system_id) left join paths p using (path_id)"
         " where h.hit_id in (select min(hit_id) from hits"
         "   where created_at >= ? and created_at < ? group by session)",
         rango,
-    ):
+    ):  # fmt: skip
+        en_un_minuto, pausa_mediana = ritmos.get(clave, (1, None))
         sesiones.append(
             Sesion(
                 clave,
@@ -405,7 +465,11 @@ def sesiones_del_dia(conexion: sqlite3.Connection, dia: date) -> list[Sesion]:
                 navegadores.get(int(navegador or 0), ""),
                 None if ancho is None else int(ancho),
                 primera is None or bool(primera),
-                *ritmos.get(clave, (1, None)),
+                en_un_minuto,
+                pausa_mediana,
+                str(version or ""),
+                str(ruta or ""),
+                _instante(str(creado).replace(" ", "T")),
             )
         )
     return sesiones
@@ -493,26 +557,116 @@ def anchos_sueltos(
     return resultado
 
 
+def _version_mayor(texto: str) -> int | None:
+    """La versión mayor de «Chrome 148» o de «18.7»; None si no la lleva."""
+    ultima = texto.rsplit(" ", 1)[-1].split(".", 1)[0]
+    return int(ultima) if ultima.isdigit() else None
+
+
+def chrome_mas_nuevo(sesiones: Iterable[Sesion]) -> int | None:
+    """La versión de Chrome más nueva de las personas: la mayor que tienen `MIN_SESIONES_VERSION`
+    sesiones o más que no son de paso (varias páginas, con referente o de vuelta). Sin ninguna
+    así, la mayor que se repite ese número de veces entre todas; si tampoco, None."""
+    versiones: Counter[int] = Counter()
+    todas: Counter[int] = Counter()
+    for s in sesiones:
+        if _nombre_navegador(s.navegador) != "Chrome":
+            continue
+        version = _version_mayor(s.navegador)
+        if version is None:
+            continue
+        todas[version] += 1
+        if not s.de_paso:
+            versiones[version] += 1
+    for recuento in (versiones, todas):
+        vistas = [v for v, n in recuento.items() if n >= MIN_SESIONES_VERSION]
+        if vistas:
+            return max(vistas)
+    return None
+
+
+def navegador_imposible(sesion: Sesion, chrome_nuevo: int | None) -> bool:
+    """El navegador de la sesión no puede ser el de ese sistema, o es de hace años (docstring):
+    Safari con un número dos o más por encima del de su iOS (salvo el iOS 18.x que deja el agente
+    desde iOS 26), o un Chrome `VERSIONES_DE_RETRASO` versiones por detrás del más nuevo."""
+    nombre, version = _nombre_navegador(sesion.navegador), _version_mayor(sesion.navegador)
+    if version is None:
+        return False
+    if nombre == "Safari" and sesion.sistema in SISTEMAS_DE_APPLE:
+        sistema = _version_mayor(sesion.version_sistema)
+        return sistema is not None and sistema < IOS_CONGELADO and version - sistema >= 2
+    if nombre == "Chrome" and chrome_nuevo is not None:
+        return chrome_nuevo - version >= VERSIONES_DE_RETRASO
+    return False
+
+
+def acompanantes(sesiones: Iterable[Sesion], automaticas: Iterable[Sesion]) -> list[Sesion]:
+    """Las sesiones de paso (una página, sin referente, de primera visita; de ordenador o de
+    móvil) que abren la misma página que una sesión automática a menos de `HORAS_MISMA_PAGINA`
+    horas, o que otra de estas: el robot vuelve a cada ficha con otra identidad (docstring). No
+    cuentan las portadas ni las páginas con más de `MAX_DE_PASO_PAGINA` sesiones de paso."""
+    visitas_del_robot: dict[str, list[datetime]] = {}
+    ya = set()
+    for s in automaticas:
+        ya.add(id(s))
+        if s.ruta not in PORTADAS and s.momento is not None:
+            visitas_del_robot.setdefault(s.ruta, []).append(s.momento)
+    de_paso: dict[str, list[Sesion]] = {}
+    for s in sesiones:
+        if id(s) not in ya and s.de_paso and s.momento is not None and s.ruta in visitas_del_robot:
+            de_paso.setdefault(s.ruta, []).append(s)
+    margen = timedelta(hours=HORAS_MISMA_PAGINA)
+    resultado: list[Sesion] = []
+    for ruta, candidatas in de_paso.items():
+        del_robot = visitas_del_robot[ruta]
+        if len(candidatas) + len(del_robot) > MAX_DE_PASO_PAGINA:
+            continue
+        pendientes = sorted(candidatas, key=lambda s: s.momento or datetime.min)
+        while True:
+            cerca = [
+                s for s in pendientes
+                if s.momento is not None and any(abs(s.momento - m) <= margen for m in del_robot)
+            ]  # fmt: skip
+            if not cerca:
+                break
+            resultado += cerca
+            del_robot = [*del_robot, *(s.momento for s in cerca if s.momento is not None)]
+            vistas = {id(s) for s in cerca}
+            pendientes = [s for s in pendientes if id(s) not in vistas]
+    return resultado
+
+
 def de_personas(
     sesiones: list[Sesion], anteriores: Sequence[list[Sesion]] = ()
 ) -> tuple[list[Sesion], dict[tuple[str, str, str, str], int]]:
     """Las sesiones sin las del tráfico automático, y lo apartado: por huella repetida y, con la
     huella («», «», navegador, ANCHO_CAMBIANTE), las de ancho cambiante (con los días
-    `anteriores` de la semana, también las del robot despacio)."""
+    `anteriores` de la semana, también las del robot despacio); con RAFAGA, las ráfagas; con
+    IMPOSIBLE, las de un navegador que no puede ser el de su sistema; y con MISMA_PAGINA, las que
+    abren la misma página que una de las anteriores a las pocas horas."""
     huellas = huellas_automaticas(sesiones)
     cambiantes = anchos_sueltos(sesiones, anteriores)
     fuera = {id(s) for lista in cambiantes.values() for s in lista}
+    chrome_nuevo = chrome_mas_nuevo([*sesiones, *(s for dia in anteriores for s in dia)])
     quedan = []
+    automaticas = []
     rafagas: Counter[str] = Counter()
+    imposibles: Counter[str] = Counter()
     for s in sesiones:
-        if s.huella in huellas and s.paginas == 1 and not s.ref and not s.movil:
-            continue
-        if id(s) in fuera:
-            continue
-        if s.rafaga:
+        de_huella = s.huella in huellas and s.paginas == 1 and not s.ref and not s.movil
+        if de_huella or id(s) in fuera:
+            automaticas.append(s)
+        elif s.rafaga:
             rafagas[_nombre_navegador(s.navegador)] += 1
-            continue
-        quedan.append(s)
+            automaticas.append(s)
+        elif s.de_paso and navegador_imposible(s, chrome_nuevo):
+            imposibles[_nombre_navegador(s.navegador)] += 1
+            automaticas.append(s)
+        else:
+            quedan.append(s)
+    con_ellas = acompanantes(quedan, automaticas)
+    de_la_misma = {id(s) for s in con_ellas}
+    quedan = [s for s in quedan if id(s) not in de_la_misma]
     apartadas = dict(huellas)
     for navegador, lista in cambiantes.items():
         solo_aqui = sum(1 for s in lista if s.huella not in huellas)
@@ -520,6 +674,10 @@ def de_personas(
             apartadas[("", "", navegador, ANCHO_CAMBIANTE)] = solo_aqui
     for navegador, n in rafagas.items():
         apartadas[("", "", navegador, RAFAGA)] = n
+    for navegador, n in imposibles.items():
+        apartadas[("", "", navegador, IMPOSIBLE)] = n
+    for navegador, n in Counter(_nombre_navegador(s.navegador) for s in con_ellas).items():
+        apartadas[("", "", navegador, MISMA_PAGINA)] = n
     return quedan, apartadas
 
 
@@ -578,7 +736,7 @@ def visitas_del_dia(conexion: sqlite3.Connection, dia: date) -> Visitas:
         (
             (
                 f"{h[2] or 'navegador desconocido'}, {h[3]}"
-                if h[3] in (ANCHO_CAMBIANTE, RAFAGA)
+                if h[3] in (ANCHO_CAMBIANTE, RAFAGA, IMPOSIBLE, MISMA_PAGINA)
                 else ", ".join(
                     (
                         nombre_pais(h[0], nombres, str(ingles.get(h[0], ""))),

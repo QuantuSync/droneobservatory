@@ -298,6 +298,160 @@ def test_el_robot_de_ancho_cambiante_se_aparta_sin_mirar_el_pais(tmp_path: Path)
     otra.close()
 
 
+def _con_navegadores(
+    ruta: Path, visitas_: list[tuple[str, str, int, str, str, str, str, str, bool, str]]
+) -> None:
+    """Como `_con_navegador`, con cualquier navegador: (momento UTC, sesión, ancho, país, sistema,
+    versión del sistema, navegador «Safari 27.2», ruta, primera visita, referente)."""
+    conexion = sqlite3.connect(ruta)
+    for momento, sesion, ancho, pais, sistema, version, navegador, camino, primera, ref in visitas_:
+        nombre, numero = navegador.split(" ")
+        fila = conexion.execute(
+            "select browser_id from browsers where name = ? and version = ?", (nombre, numero)
+        ).fetchone()
+        navegador_id = int(fila[0]) if fila else int(
+            conexion.execute(
+                "insert into browsers (name, version) values (?, ?)", (nombre, numero)
+            ).lastrowid or 0
+        )  # fmt: skip
+        fila = conexion.execute(
+            "select system_id from systems where name = ? and version = ?", (sistema, version)
+        ).fetchone()
+        sistema_id = int(fila[0]) if fila else int(
+            conexion.execute(
+                "insert into systems (name, version) values (?, ?)", (sistema, version)
+            ).lastrowid or 0
+        )  # fmt: skip
+        ruta_id = _id(
+            conexion, "paths", "path", camino,
+            "insert into paths (site_id, path, title) values (1, ?, '')",
+        )  # fmt: skip
+        ref_id = _id(
+            conexion, "refs", "ref", ref,
+            f"insert into refs (ref, ref_scheme) values (?, '{'h' if ref else 'o'}')",
+        )  # fmt: skip
+        conexion.execute(
+            "insert into hits (site_id, path_id, ref_id, session, first_visit, browser_id,"
+            " system_id, width, location, created_at) values (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (ruta_id, ref_id, sesion.encode(), int(primera), navegador_id, sistema_id, ancho, pais,
+             momento),
+        )  # fmt: skip
+    conexion.commit()
+    conexion.close()
+
+
+def test_el_robot_que_se_hace_pasar_por_un_movil_se_aparta_sin_mirar_el_pais(
+    tmp_path: Path,
+) -> None:
+    """2 de diciembre de 2026: el robot de China, Singapur y Hong Kong se presenta como un iPhone
+    (Safari 27.2 en iOS 11.0, 12.2, 14.4, 17.5… y también en iOS 18.7) o como una tableta Android
+    con Chrome 89 o 91 a 800 px, y vuelve a cada ficha tres o cuatro veces en una o dos horas con
+    otra identidad. Las reglas de antes solo miraban las sesiones de ordenador: del 2 al 15/12
+    contaron como personas 92 sesiones así. Las horas y las fichas son las de ese día."""
+    f453, f094, f089 = "/en/EODI-2025-00453", "/EODI-2026-00094", "/EODI-2026-01089"
+    s27, c158 = "Safari 27.2", "Chrome 158"
+
+    def visita(
+        hora: str, sesion: str, ancho: int, pais: str, sistema: str, navegador: str, ruta: str,
+        ref: str = "",
+    ) -> tuple[str, str, int, str, str, str, str, str, bool, str]:  # fmt: skip
+        nombre, version = sistema.split(" ")
+        h, m, s = (int(x) for x in hora.split(":"))
+        momento = _segundos(DIA, h, m, s)
+        return (momento, sesion, ancho, pais, nombre, version, navegador, ruta, True, ref)
+
+    robot = [
+        # /en/EODI-2025-00453: cinco identidades en hora y media, una de ordenador.
+        visita("13:54:42", "r1", 430, "CN", "iOS 18.7", s27, f453),
+        visita("14:15:50", "r2", 414, "SG", "iOS 12.2", s27, f453),
+        visita("14:39:24", "r3", 375, "CN", "iOS 12.2", s27, f453),
+        visita("15:03:16", "r4", 1242, "CN", "macOS 10.15", "Chrome 148", f453),
+        visita("15:27:56", "r5", 430, "SG", "iOS 17.5", s27, f453),
+        # /EODI-2026-00094: un iPhone con iOS 14.4 y dos con el iOS 18.7 que tiene cualquiera.
+        visita("03:26:53", "r6", 375, "HK", "iOS 14.4", s27, f094),
+        visita("06:27:06", "r7", 393, "CN", "iOS 18.7", s27, f094),
+        visita("07:28:03", "r8", 440, "HK", "iOS 18.7", s27, f094),
+        # La tableta Android con un Chrome de 2021, desde China y desde México.
+        visita("18:02:00", "r9", 800, "CN", "Android 10", "Chrome 89", "/en/EODI-2026-00013"),
+        visita("18:20:00", "r10", 800, "MX", "Android 11", "Chrome 91", "/en/EODI-2025-00199"),
+    ]
+    personas = [
+        # Un iPhone de verdad desde China: iOS 18.7 con Safari 27.2, una página y sin referente
+        # (un enlace de mensajería), en una ficha que el robot no ha tocado.
+        visita("09:00:00", "p1", 393, "CN", "iOS 18.7", s27, f089),
+        # Lo mismo desde Rumanía, en la portada, mientras el robot pasa por otra ficha.
+        visita("14:20:00", "p2", 402, "RO", "iOS 18.7", s27, "/"),
+        # Un iPhone viejo de verdad: Safari 11 en iOS 11, que sí van juntos.
+        visita("10:00:00", "p3", 375, "DE", "iOS 11.0", "Safari 11.0", "/en" + f089),
+        # Android de verdad: Chrome 158 y 159 (el agente deja «Android 10»), con y sin referente.
+        visita(
+            "11:00:00", "p4", 360, "RO", "Android 10", c158, "/en/countries/ro", "www.google.com/"
+        ),
+        visita("11:01:00", "p4", 360, "RO", "Android 10", c158, "/en" + f089),
+        visita("12:00:00", "p5", 384, "ES", "Android 10", "Chrome 159", f089),
+        visita("12:05:00", "p6", 412, "PL", "Android 16", c158, "/en", "t.co/abc"),
+        visita("12:06:00", "p6", 412, "PL", "Android 16", c158, "/en/ukraine"),
+        visita(
+            "12:07:00", "p7", 1536, "FR", "Windows 10", c158, "/en/methodology", "www.bing.com/"
+        ),
+        # Quien lee la misma ficha que el robot horas después, o llegando desde un buscador.
+        visita("21:00:00", "p8", 390, "GB", "iOS 18.7", s27, f453),
+        visita("14:30:00", "p9", 390, "US", "iOS 18.7", s27, f453, "www.google.com/"),
+        # Un Chrome algo viejo pero no de hace años (140 con el más nuevo en 158).
+        visita("16:00:00", "p10", 1024, "US", "Android 10", "Chrome 140", "/en/alerts"),
+    ]
+    base = base_goatcounter(tmp_path / "goatcounter.sqlite3", [])
+    _con_navegadores(base, robot + personas)
+    conexion = visitas.abrir_goatcounter(base)
+    sesiones = visitas.sesiones_del_dia(conexion, DIA)
+    assert visitas.chrome_mas_nuevo(sesiones) == 158
+    v = visitas.visitas_del_dia(conexion, DIA)
+    # Las diez del robot fuera; las diez personas, con sus doce páginas, dentro.
+    assert v.automaticas == 10
+    assert (v.visitas, v.visitantes) == (12, 10)
+    assert dict(v.huellas) == {
+        f"Safari, {visitas.IMPOSIBLE}": 4,
+        f"Chrome, {visitas.IMPOSIBLE}": 2,
+        f"Safari, {visitas.MISMA_PAGINA}": 3,
+        f"Chrome, {visitas.MISMA_PAGINA}": 1,
+    }
+    # Por lo que hace, no por de dónde viene: la persona de China sigue contando.
+    paises = dict(v.paises)
+    assert paises["China"] == 1 and paises["Rumanía"] == 2
+    assert "Singapur" not in paises and "Hong Kong" not in paises and "México" not in paises
+    conexion.close()
+
+
+def test_el_navegador_que_no_puede_ser_el_de_ese_sistema() -> None:
+    def sesion(
+        sistema: str, version: str, navegador: str, paginas: int = 1, ref: str = ""
+    ) -> visitas.Sesion:
+        return visitas.Sesion("s", paginas, ref, "", "CN", sistema, navegador, 390, True, 1, None,
+                              version)  # fmt: skip
+
+    # Safari lleva el número de su iOS: 27 en iOS 11 a 17 no existe.
+    for version in ("10.3", "11.0", "12.2", "14.4", "15.0", "16.0", "17.5"):
+        assert visitas.navegador_imposible(sesion("iOS", version, "Safari 27"), 158)
+    # Desde iOS 26 el agente deja el sistema en 18.x: vale con Safari 26 y 27. Y cada Safari con
+    # su iOS, o con el anterior, también.
+    posibles = [
+        ("18.7", "Safari 27"), ("18.6", "Safari 26"), ("27.2", "Safari 27"), ("11.0", "Safari 11"),
+        ("17.5", "Safari 17"), ("16.0", "Safari 17"),
+    ]  # fmt: skip
+    for version, navegador in posibles:
+        assert not visitas.navegador_imposible(sesion("iOS", version, navegador), 158)
+    # Un Chrome de hace años frente al más nuevo de la semana; sin saber cuál es, no se juzga.
+    assert visitas.navegador_imposible(sesion("Android", "10", "Chrome 89"), 158)
+    assert visitas.navegador_imposible(sesion("Windows", "10", "Chrome 117"), 158)
+    assert not visitas.navegador_imposible(sesion("Android", "10", "Chrome 140"), 158)
+    assert not visitas.navegador_imposible(sesion("Android", "10", "Chrome 89"), None)
+    # Un robot no fija la versión más nueva diciendo Chrome 999: hace falta que la tengan varias
+    # sesiones que no son de paso.
+    personas = [sesion("Windows", "10", "Chrome 158", paginas=3) for _ in range(3)]
+    falsas = [sesion("Windows", "10", "Chrome 999") for _ in range(9)]
+    assert visitas.chrome_mas_nuevo(personas + falsas) == 158
+
+
 def test_el_robot_de_ancho_cambiante_que_va_despacio_se_aparta_mirando_la_semana(
     tmp_path: Path,
 ) -> None:
