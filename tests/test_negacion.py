@@ -636,6 +636,50 @@ def test_la_version_espera_y_sale_al_acabar_el_plazo(
     assert archivo_web.enlaces_pendientes(tmp_path) == {}
 
 
+def test_la_revision_de_una_ficha_que_espera_no_rompe_la_invariante(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Ensayo del 16/12/2026: EODI-2026-01089 seguía publicada en su versión anterior mientras la
+    # nueva, con el titular revisado, esperaba su traducción y su copia, y la invariante I3 (dato
+    # revisado distinto de su revisión) daba la recogida por fallida. Lo que espera no está roto.
+    from exportacion import publicar
+    from proceso import invariantes
+
+    monkeypatch.setattr(puerta, "marcadas", lambda *_: {})
+    almacen = Almacen.abrir()
+    with monkeypatch.context() as sin_regla:
+        sin_regla.setattr(decidir, "aplicar", lambda incidente, *_: incidente)
+        sin_regla.setattr(validaciones, "errores_negacion", lambda _: [])
+        sin_regla.setattr(validaciones, "errores_objetivo", lambda _: [])
+        sin_regla.setattr(decidir, "distinto_de_su_revision", lambda _: [])
+        almacen.guardar_incidente(_desmentida(), AHORA, VOCABULARIO_MODELOS)
+        # Publicada como estaba, antes de la revisión y sin esperar a nada (aún no había
+        # servicio de copias).
+        puerta.dar_pase(almacen, AHORA, [ID])
+        publicar.publicar(almacen, AHORA, tmp_path / "publicacion")
+    assert almacen.publicado()[ID]["estado"] == puerta.PUBLICADA
+    # Una hora después llega la regla y, con ella, la versión nueva con el titular revisado y las
+    # citas de Defensa leídas en digi24.ro; el servicio de copias existe y la versión espera las
+    # copias de esas fuentes nuevas.
+    monkeypatch.setenv(archivo_web.VARIABLE_DATOS, str(tmp_path / "archivo"))
+    despues = AHORA + timedelta(hours=1)
+    from recogida import revisados
+
+    citas = [c for c in revisados.cargar()["citas"] if c["incidente"] == ID]
+    nueva = revisados.con_citas(_desmentida(), citas)
+    almacen.guardar_incidente(nueva, despues, VOCABULARIO_MODELOS)
+    puerta.dar_pase(almacen, despues)
+    publicar.publicar(almacen, despues, tmp_path / "publicacion")
+    assert ID in (almacen.cursor(puerta.CURSOR_ESPERA) or {})["fichas"]
+    publicada = almacen.publicado_interno({ID})[ID]
+    assert publicada["estado"]["actual"] == "desmentido"
+    assert decidir.distinto_de_su_revision(publicada) == ["titulo"]
+    assert invariantes.comprobar(almacen, despues)[invariantes.I3] == []
+    # Sin la espera (pasado el plazo sale la versión nueva), la invariante vuelve a mirar.
+    almacen.guardar_cursor(puerta.CURSOR_ESPERA, {"fichas": {}})
+    assert invariantes.comprobar(almacen, despues)[invariantes.I3] == [f"{ID} titulo"]
+
+
 def test_sin_servicio_de_copias_nada_espera(monkeypatch: pytest.MonkeyPatch) -> None:
     # Una base de prueba o un equipo sin el servicio: ninguna copia llegaría nunca.
     monkeypatch.delenv(archivo_web.VARIABLE_DATOS, raising=False)

@@ -310,10 +310,13 @@ def comprobar(almacen: Any, ahora: datetime) -> dict[str, list[str]]:
     # de recogidas ya comprobadas, o de antes de que existiera la comprobación.
     desde = ahora.strftime("%Y-%m-%dT%H:%M:%SZ")
     internos = almacen.publicado_interno(publicadas)
+    # La ficha cuya versión nueva espera su traducción o su copia archivada (puerta.Espera, con
+    # plazo) sale aún en la anterior: la revisión que trae la nueva no está rota, está esperando.
+    esperan = set((almacen.cursor(puerta.CURSOR_ESPERA) or {}).get("fichas") or {})
     return {
         I1: sin_pase(filas, pase.vistos),
         I2: sin_direccion(filas, base),
-        I3: revisados_distintos(internos, publicadas),
+        I3: revisados_distintos(internos, publicadas - esperan),
         I4: versiones_iguales(almacen.cambios_desde(desde)),
         I5: sorted(
             f"{i} {', '.join(distintos)}"
