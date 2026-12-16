@@ -250,7 +250,7 @@ def test_descartes_con_su_motivo() -> None:
     almacen = poblado()
     desmentido = ejemplos.incidente_minimo()
     desmentido["id"] = "EODI-2025-00003"
-    desmentido["fuentes"].append(ejemplos.fuente("F9", "A", es_autoridad=True))
+    desmentido["fuentes"].append(ejemplos.autoridad_que_niega("F9"))
     desmentido["estado"]["actual"] = "desmentido"
     desmentido["estado"]["historial"].append(
         {"estado": "desmentido", "fecha": ejemplos.instante("2025-11-05T10:00Z"), "fuente_id": "F9"}

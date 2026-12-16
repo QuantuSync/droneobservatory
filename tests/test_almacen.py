@@ -42,8 +42,10 @@ def test_cada_cambio_queda_en_el_historial(almacen: Almacen) -> None:
     documento = ejemplos.incidente_minimo()
     guardar(almacen, documento)
     guardar(almacen, documento)  # sin cambios: no añade historial
+    # Desmiente quien puede: una autoridad competente (proceso/negacion.py).
+    documento["fuentes"].append(ejemplos.autoridad_que_niega("F9"))
     documento["estado"]["historial"].append(
-        {"estado": "desmentido", "fecha": instante("2025-11-05T10:00Z"), "fuente_id": "F1"}
+        {"estado": "desmentido", "fecha": instante("2025-11-05T10:00Z"), "fuente_id": "F9"}
     )
     documento["estado"]["actual"] = "desmentido"
     documento["control"]["motivo_desmentido"] = "La autoridad aclara que eran aves"

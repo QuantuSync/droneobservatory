@@ -383,4 +383,9 @@ def test_las_cuatro_fichas_tienen_su_cita_revisada() -> None:
     for ficha in ("EODI-2025-00192", "EODI-2025-00371", "EODI-2026-00278", "EODI-2026-00362"):
         cita = citas[ficha]
         assert declaraciones.reconoce_suceso(cita["frase"], cita["declaracion"]["autoridad"])
-    assert "EODI-2026-00937" not in citas
+    # EODI-2026-00937 (Sigonella) tiene su cita desde el 16 de diciembre de 2026: quien gestiona la
+    # instalación afectada, aunque sea de otro país, cuenta lo ocurrido en ella (la Marina de
+    # Estados Unidos; proceso/negacion.gestiona, tests/test_negacion.py).
+    assert declaraciones.reconoce_suceso(
+        citas["EODI-2026-00937"]["frase"], citas["EODI-2026-00937"]["declaracion"]["autoridad"]
+    )
