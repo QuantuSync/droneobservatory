@@ -381,6 +381,33 @@ def test_el_cerrojo_no_guarda_el_desmentido_del_alcalde(monkeypatch: pytest.Monk
     assert not almacen.controles(protegido.PREFIJO_FALLO)
 
 
+def test_la_revision_vuelve_a_guardar_lo_que_ya_no_cumple_la_regla(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Una ficha guardada antes de la regla que nada vuelve a guardar se quedaba con lo de antes,
+    # que no valida y no se publica: en el ensayo del 16/12/2026, EODI-2025-00314 («Kiel» de
+    # objetivo), 2026-00489, 00677 y 00777. La revisión de cada recogida la vuelve a guardar.
+    from recogida import revisados
+
+    almacen = Almacen.abrir()
+    with monkeypatch.context() as sin_regla:
+        sin_regla.setattr(decidir, "aplicar", lambda incidente, *_: incidente)
+        sin_regla.setattr(validaciones, "errores_negacion", lambda _: [])
+        sin_regla.setattr(validaciones, "errores_objetivo", lambda _: [])
+        almacen.guardar_incidente(_desmentida(), AHORA, VOCABULARIO_MODELOS)
+    guardada = almacen.incidente(ID)
+    assert guardada is not None and revisados.fuera_de_la_regla(guardada)
+    monkeypatch.setattr(revisados, "cargar", lambda *_: {})
+    hechos = revisados.corregir(almacen, AHORA + timedelta(hours=1), VOCABULARIO_MODELOS)
+    assert hechos.sin_base == [ID] and hechos.sin_guardar == []
+    actual = almacen.incidente(ID)
+    assert actual is not None and not revisados.fuera_de_la_regla(actual)
+    assert actual["estado"]["actual"] == "confirmado" and "objetivo" not in actual
+    # Y la siguiente recogida ya no tiene nada que volver a guardar.
+    otra = revisados.corregir(almacen, AHORA + timedelta(hours=2), VOCABULARIO_MODELOS)
+    assert otra.sin_base == []
+
+
 def test_el_desmentido_de_la_competente_sigue_valiendo() -> None:
     # La noticia del alcalde sola, si quien niega el suceso es el Ministerio de Defensa y sin
     # frase provisional: el desmentido vale como siempre.
