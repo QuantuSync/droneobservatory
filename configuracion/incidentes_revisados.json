@@ -9218,6 +9218,14 @@
         "es": "Deshecho: la retirada del 24 de noviembre de 2026 («ninguna frase da la fecha») fue un fallo de lectura: el día lo escribe la nota tras el principio que leía el filtro. monitoruldegalati.ro (https://monitoruldegalati.ro/stirea-zilei/alerta-aeriana-in-galati-avioane-f-16-survoleaza-orasul-dupa-o-posibila-incursiune-de-drone.html): «Locuitorii din Galaţi au primit, marţi, la ora 14:53, un mesaj RO-ALERT de tip „Extreme Alert”, prin care sunt avertizaţi cu privire la o posibilă incursiune de drone.»",
         "en": "Undone: the 24 November 2026 withdrawal («no sentence gives the date») was a reading failure: the article writes the day after the beginning the filter read. monitoruldegalati.ro (https://monitoruldegalati.ro/stirea-zilei/alerta-aeriana-in-galati-avioane-f-16-survoleaza-orasul-dupa-o-posibila-incursiune-de-drone.html): «Locuitorii din Galaţi au primit, marţi, la ora 14:53, un mesaj RO-ALERT de tip „Extreme Alert”, prin care sunt avertizaţi cu privire la o posibilă incursiune de drone.»"
       }
+    },
+    {
+      "revisado_el": "2026-12-16",
+      "incidente": "EODI-2026-00220",
+      "motivo": {
+        "es": "Deshecho: la retirada del 14 de octubre de 2026 («pais: sin país del suceso») no la decidió nadie: fue la validación de la ficha recién separada, la misma noche que retiró otras cuatro. El suceso es de Letonia y ninguna otra ficha lo cuenta. baltictimes.com (https://baltictimes.com/vilnius-riga-tartu-tallinn_train_delayed_due_to_drone_threat): «The Vilnius-Riga-Tartu-Tallinn train is delayed on Tuesday as a drone threat alert has halted rail traffic in northern Latvia.»",
+        "en": "Undone: nobody decided the withdrawal of 14 October 2026 («pais: sin país del suceso»): it was the validation of the record just after it was split, on the same night that withdrew four others. The event is in Latvia and no other record covers it. baltictimes.com (https://baltictimes.com/vilnius-riga-tartu-tallinn_train_delayed_due_to_drone_threat): «The Vilnius-Riga-Tartu-Tallinn train is delayed on Tuesday as a drone threat alert has halted rail traffic in northern Latvia.»"
+      }
     }
   ],
   "quitar_fuentes": [
@@ -9565,6 +9573,11 @@
     },
     {
       "incidente": "EODI-2026-00072",
+      "conserva_parte": 1,
+      "conserva_motivo": {
+        "es": "La dirección de EODI-2026-00072 es la del dron que derribaron los cazas de la OTAN sobre Lituania la noche del 14 al 15 de septiembre de 2026 (EODI-2026-00179): se publicó como «Dron derriba NATO sobre Lituania tras cerrar el aeropuerto de Vilnius», con el día 14. Llevaba a EODI-2026-00007, el cierre del aeropuerto de Vilna del 13 por lo que resultó ser una bandada de pájaros. Revisado el 16 de diciembre de 2026.",
+        "en": "The address of EODI-2026-00072 is that of the drone shot down by NATO fighters over Lithuania on the night of 14 to 15 September 2026 (EODI-2026-00179): it was published as «Dron derriba NATO sobre Lituania tras cerrar el aeropuerto de Vilnius», dated the 14th. It led to EODI-2026-00007, the closure of Vilnius airport on the 13th over what turned out to be a flock of birds. Reviewed on 16 December 2026."
+      },
       "motivo": {
         "es": "juntaba dos sucesos distintos: el cierre del aeropuerto de Vilna del domingo 13 de septiembre de 2026 por un posible dron que resultó ser una bandada de pájaros (sot.com.al, humanevents.com) y el derribo de un dron llegado de Bielorrusia por cazas de la OTAN la noche del 14 al 15 cerca de Pratk\u016bnai (delo.si, klix.ba)",
         "en": "it merged two different events: the closure of Vilnius airport on Sunday 13 September 2026 over a possible drone that turned out to be a flock of birds (sot.com.al, humanevents.com) and the shoot-down by NATO fighters of a drone that came from Belarus on the night of 14 to 15 September near Pratk\u016bnai (delo.si, klix.ba)"
@@ -10193,6 +10206,11 @@
     },
     {
       "incidente": "EODI-2025-00274",
+      "conserva_parte": 0,
+      "conserva_motivo": {
+        "es": "La dirección de EODI-2025-00274 es la de los drones rusos que entraron en Polonia la noche del 9 al 10 de septiembre de 2025 (EODI-2025-00295): se publicó como «Dron ruso viola el espacio aéreo de Polonia durante ataque a Ucrania», en Polonia; el 13, el día que llevaba, Polonia solo hizo despegar sus aviones y no entró ningún dron. Tras separarse, la validación la retiró el 13 de octubre de 2026 sin que nadie lo decidiera («pais: sin país del suceso») y su dirección daba «no existe». Revisado el 16 de diciembre de 2026.",
+        "en": "The address of EODI-2025-00274 is that of the Russian drones that entered Poland on the night of 9 to 10 September 2025 (EODI-2025-00295): it was published as «Dron ruso viola el espacio aéreo de Polonia durante ataque a Ucrania», in Poland; on the 13th, the date it carried, Poland only scrambled its aircraft and no drone entered. After it was split, validation withdrew it on 13 October 2026 without anyone deciding so («pais: sin país del suceso») and its address returned «not found». Reviewed on 16 December 2026."
+      },
       "motivo": {
         "es": "Juntaba reacciones a la incursión en Polonia del 9-10 de septiembre, el despegue preventivo de aviones polacos del 13 y el dron que entró en Rumanía el 13.",
         "en": "Merged reactions to the 9-10 September incursion into Poland, Poland's precautionary scramble on the 13th and the drone that entered Romania on the 13th."
@@ -10203,7 +10221,7 @@
           "fecha": "2025-09-10",
           "pais": "PL",
           "descripcion": "Incursión de drones rusos en Polonia la noche del 9 al 10 de septiembre de 2025 (reacciones internacionales)",
-          "coincide_con": null,
+          "coincide_con": "EODI-2025-00295",
           "fuentes": [
             "gdelt-18231b8f24cc133d",
             "gdelt-a23cb0770d5c8933"
@@ -10421,6 +10439,11 @@
     },
     {
       "incidente": "EODI-2025-00307",
+      "conserva_parte": 1,
+      "conserva_motivo": {
+        "es": "La dirección de EODI-2025-00307 es la de los drones sobre instalaciones militares danesas de finales de septiembre de 2025 (EODI-2025-00309, «Drones sobre objetivos militares daneses durante dos noches consecutivas»): se publicó como «Avistamientos de drones sobre bases militares danesas». Tras separarse, la validación la retiró el 13 de octubre de 2026 sin que nadie lo decidiera («pais: sin país del suceso») y su dirección daba «no existe». Revisado el 16 de diciembre de 2026.",
+        "en": "The address of EODI-2025-00307 is that of the drones over Danish military facilities in late September 2025 (EODI-2025-00309, «Drones sobre objetivos militares daneses durante dos noches consecutivas»): it was published as «Avistamientos de drones sobre bases militares danesas». After it was split, validation withdrew it on 13 October 2026 without anyone deciding so («pais: sin país del suceso») and its address returned «not found». Reviewed on 16 December 2026."
+      },
       "motivo": {
         "es": "Juntaba los drones sobre Skrydstrup y el Regimiento de Dragones de Jutlandia (noche del 25 al 26 de septiembre de 2025) con los nuevos drones sobre bases danesas de la noche del 27 al 28.",
         "en": "It merged the drones over Skrydstrup and the Jutland Dragoon Regiment (night of 25-26 September 2025) with the new drones over Danish bases on the night of 27-28 September."
@@ -11064,6 +11087,11 @@
     },
     {
       "incidente": "EODI-2026-00182",
+      "conserva_parte": 0,
+      "conserva_motivo": {
+        "es": "La dirección de EODI-2026-00182 es la del dron que derribaron los cazas de la OTAN cerca de Pratkūnai la noche del 14 al 15 de septiembre de 2026 (EODI-2026-00179): se publicó como «Cazas de la OTAN derriban un dron en el espacio aéreo de Lituania». Tras separarse, la validación la retiró la noche del 13 al 14 de octubre de 2026 sin que nadie lo decidiera («pais: sin país del suceso») y su dirección daba «no existe». Revisado el 16 de diciembre de 2026.",
+        "en": "The address of EODI-2026-00182 is that of the drone shot down by NATO fighters near Pratkūnai on the night of 14 to 15 September 2026 (EODI-2026-00179): it was published as «Cazas de la OTAN derriban un dron en el espacio aéreo de Lituania». After it was split, validation withdrew it on the night of 13 to 14 October 2026 without anyone deciding so («pais: sin país del suceso») and its address returned «not found». Reviewed on 16 December 2026."
+      },
       "motivo": {
         "es": "Juntaba el derribo del dron sobre Lituania con el ataque ruso a un tren en Ucrania y un dron pescado en el Báltico frente a Polonia",
         "en": "It merged the drone shot down over Lithuania with the Russian drone strike on a train in Ukraine and a drone fished out of the Baltic off Poland"
@@ -11135,6 +11163,11 @@
     },
     {
       "incidente": "EODI-2026-00185",
+      "conserva_parte": 0,
+      "conserva_motivo": {
+        "es": "La dirección de EODI-2026-00185 es la del dron sobre Lituania del 20 de mayo de 2026 (EODI-2026-00057): se publicó como «Dron ruso derribado en el espacio aéreo de Lituania», con el día 20. Tras separarse, la validación la retiró la noche del 13 al 14 de octubre de 2026 sin que nadie lo decidiera («pais: sin país del suceso») y su dirección daba «no existe». Revisado el 16 de diciembre de 2026.",
+        "en": "The address of EODI-2026-00185 is that of the drone over Lithuania on 20 May 2026 (EODI-2026-00057): it was published as «Dron ruso derribado en el espacio aéreo de Lituania», dated the 20th. After it was split, validation withdrew it on the night of 13 to 14 October 2026 without anyone deciding so («pais: sin país del suceso») and its address returned «not found». Reviewed on 16 December 2026."
+      },
       "motivo": {
         "es": "junta el dron caído en Lituania el 20 de mayo con el derribo sobre Estonia del 19, el dron en Letonia del 21 y una declaración política",
         "en": "merges the drone that crashed in Lithuania on 20 May with the shoot-down over Estonia on 19 May, the drone in Latvia on 21 May and a political statement"
@@ -11145,7 +11178,7 @@
           "fecha": "2026-05-20",
           "pais": "LT",
           "descripcion": "Dron ruso estrellado en el espacio aéreo de Lituania, miércoles 20 de mayo de 2026",
-          "coincide_con": null,
+          "coincide_con": "EODI-2026-00057",
           "fuentes": [
             "gdelt-c196f321c5825f78"
           ]
@@ -11392,6 +11425,11 @@
     },
     {
       "incidente": "EODI-2026-00218",
+      "conserva_parte": 0,
+      "conserva_motivo": {
+        "es": "La dirección de EODI-2026-00218 es la del dron que se estrelló en Tulcea la madrugada del 20 de agosto de 2026 (EODI-2026-00111): se publicó como «Dron se estrella en Rumanía tras entrar en su espacio aéreo», con el día 20 y en Rumanía. Llevaba a EODI-2026-00140, el dron derribado sobre Letonia el 14 de agosto. Revisado el 16 de diciembre de 2026.",
+        "en": "The address of EODI-2026-00218 is that of the drone that crashed in Tulcea in the early hours of 20 August 2026 (EODI-2026-00111): it was published as «Dron se estrella en Rumanía tras entrar en su espacio aéreo», dated the 20th and in Romania. It led to EODI-2026-00140, the drone shot down over Latvia on 14 August. Reviewed on 16 December 2026."
+      },
       "motivo": {
         "es": "Junta el dron estrellado en Tulcea (20 ago 2026) con el dron derribado sobre Letonia el 14 ago",
         "en": "Mixes the drone that crashed in Tulcea (20 Aug 2026) with the drone shot down over Latvia on 14 Aug"
@@ -11402,7 +11440,7 @@
           "fecha": "2026-08-20",
           "pais": "RO",
           "descripcion": "Dron entra en Rumanía y se estrella en zona deshabitada de Tulcea, madrugada del 20 ago 2026",
-          "coincide_con": null,
+          "coincide_con": "EODI-2026-00111",
           "fuentes": [
             "gdelt-fd05e71640dfd771",
             "gdelt-fd05e71640dfd771-declaracion-1",

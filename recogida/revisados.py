@@ -1721,7 +1721,9 @@ def trasladar_identificador(
     separación no une nada en esta pasada (unir sus partes juntaría dos sucesos)."""
     id_ = str(revision["incidente"])
     documento = almacen.incidente(id_)
-    if documento is None or "fusionado_en" not in documento or "retirado" in documento:
+    if documento is not None and "retirado" in documento:
+        return _redirigir_retirada(almacen, revision, documento, ahora, modelos)
+    if documento is None or "fusionado_en" not in documento:
         return True
     parte = revision["partes"][conservada(revision)]
     actual = _vivo(almacen, id_)
@@ -1745,6 +1747,49 @@ def trasladar_identificador(
     )  # fmt: skip
     registro.info("%s pasa de %s a %s, la ficha de la parte que conserva su identificador",
                   id_, actual["id"], destino["id"])  # fmt: skip
+    return True
+
+
+def _redirigir_retirada(
+    almacen: Almacen, revision: Documento, documento: Documento, ahora: datetime,
+    modelos: frozenset[str],
+) -> bool:  # fmt: skip
+    """La ficha separada que quedó retirada sin que nadie lo decidiera pasa a redirigir a la ficha
+    de su suceso, si la revisión dice con qué parte se queda su dirección (`conserva_parte`) y esa
+    parte es el suceso de una ficha viva (`coincide_con`). No recibe ni da fuentes: solo deja de
+    dar «no existe».
+
+    La noche del 13 al 14 de octubre de 2026 las separaciones dejaron varias fichas publicadas con
+    una sola fuente o sin país, y la validación las retiró («pais: sin país del suceso»): EODI-
+    2026-00185 (el dron de Lituania del 20 de mayo de 2026, hoy EODI-2026-00057), EODI-2026-00182,
+    EODI-2025-00274 y EODI-2025-00307 daban 404 el 16 de diciembre de 2026. Ninguna dirección
+    publicada puede llevar a «no existe». Sin `conserva_parte` en la revisión, o si la retirada
+    fue una decisión («retirar»), la ficha se queda como está. Devuelve siempre True: no impide
+    las uniones de las demás partes."""
+    id_ = str(revision["incidente"])
+    if revision.get("conserva_parte") is None or "fusionado_en" in documento:
+        return True
+    if any(str(r.get("incidente")) == id_ for r in cargar().get("retirar", [])):
+        return True
+    parte = revision["partes"][int(revision["conserva_parte"])]
+    destino = _vivo(almacen, str(parte["coincide_con"])) if parte.get("coincide_con") else None
+    if destino is None or str(destino["id"]) == id_:
+        return True
+    fundido = {k: v for k, v in documento.items() if k not in ("retirado", "episodio")}
+    fundido["fusionado_en"] = destino["id"]
+    try:
+        almacen.guardar_incidente(fundido, ahora, modelos)
+    except DocumentoInvalido as error:
+        registro.warning("%s, retirada, sin redirigir a %s: %s", id_, destino["id"], error)
+        return True
+    motivo = (revision.get("conserva_motivo") or revision["motivo"])["es"]
+    almacen.registrar_fusion(
+        ahora.strftime("%Y-%m-%dT%H:%MZ"), id_, str(destino["id"]),
+        suceso.PREFIJO_REVISADA + motivo, [],
+        incidentes.instantanea(almacen, destino, documento),
+    )  # fmt: skip
+    registro.info("%s, retirada sin decisión, redirige a %s, la ficha de su suceso",
+                  id_, destino["id"])  # fmt: skip
     return True
 
 
