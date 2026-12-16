@@ -273,10 +273,51 @@ def errores_presencia(documento: Documento) -> list[Error]:
                   "suceso a un dron y la presencia no está confirmada")]  # fmt: skip
 
 
+def errores_negacion(documento: Documento) -> list[Error]:
+    """Desmentir un suceso o descartar un dron exige la autoridad competente (o quien gestiona la
+    instalación afectada) y una frase que no sea provisional: la regla única de
+    proceso/negacion.py, que aplican la extracción, `decidir` y, por esta validación, el cerrojo
+    (proceso/protegido.py, `GRUPOS`). EODI-2026-01089: «Până în acest moment, nicio dronă nu a
+    intrat pe teritoriul țării noastre», el alcalde de Baia Mare."""
+    from proceso import decidir, negacion
+
+    errores: list[Error] = []
+    if not isinstance(_dict(documento.get("estado")).get("historial"), list):
+        return errores
+    motivo = negacion.desmentido_sin_base(documento)
+    if motivo is not None:
+        por_que = negacion.MOTIVOS[motivo]["es"]
+        errores.append(Error("estado", f"desmentido sin base ({motivo}): {por_que}"))
+    if "tiempo" in documento and "fuentes" in documento and decidir.descartada_sin_base(documento):
+        errores.append(
+            Error(
+                "presencia_dron",
+                "descartada sin que lo diga la autoridad competente, o con una frase provisional",
+            )
+        )
+    return errores
+
+
+def errores_objetivo(documento: Documento) -> list[Error]:
+    """Una localidad no es un objetivo: solo lo es una instalación concreta con nombre
+    (`decidir.objetivo_sin_instalacion`, la misma regla que decide y que audita AP)."""
+    from proceso import decidir
+
+    if not isinstance(documento.get("objetivo"), dict) or not isinstance(
+        documento.get("lugar"), dict
+    ):
+        return []
+    if decidir.objetivo_sin_instalacion(documento):
+        nombre = documento["objetivo"].get("nombre")
+        return [Error("objetivo", f"«{nombre}» es un lugar, no una instalación concreta")]
+    return []
+
+
 def errores_incidente(documento: Documento, vocabulario_modelos: frozenset[str]) -> list[Error]:
     from proceso import rectificaciones
 
     errores: list[Error] = [*errores_ubicacion(documento), *errores_presencia(documento)]
+    errores += [*errores_negacion(documento), *errores_objetivo(documento)]
     errores += [Error("presencia_historial", e) for e in rectificaciones.errores(documento)]
 
     tiempo = _dict(documento.get("tiempo"))

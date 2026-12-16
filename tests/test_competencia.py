@@ -136,11 +136,19 @@ def test_si_lo_niega_la_competente_el_desmentido_vale() -> None:
     ]
     resultado = declaraciones.aplicar_fuentes(_bruselas(), pares)
     assert resultado["estado"]["actual"] == "desmentido"
-    # Y un gobierno que niega no es un aeropuerto: el desmentido de siempre.
-    gobierno = declaraciones.aplicar_fuentes(
-        _bruselas(), _pares(_noticia(), categoria_niega="gobierno")
-    )
-    assert gobierno["estado"]["actual"] == "desmentido"
+    # Y si lo niega el Ministerio de Defensa, que no es un aeropuerto: el desmentido de siempre.
+    pares = _pares(_noticia(), categoria_niega="ministerio")
+    pares[1][0]["autoridad"] = "Ministerie van Defensie"
+    pares[1] = (pares[1][0], declaraciones.fuente(pares[1][0], _noticia(), 2))
+    defensa = declaraciones.aplicar_fuentes(_bruselas(), pares)
+    assert defensa["estado"]["actual"] == "desmentido"
+    # Un político no desmiente (proceso/negacion.py): ni entra el paso.
+    pares = _pares(_noticia(), categoria_niega="gobierno")
+    pares[1][0]["autoridad"] = "Burgemeester van Zaventem"
+    pares[1] = (pares[1][0], declaraciones.fuente(pares[1][0], _noticia(), 2))
+    alcalde = declaraciones.aplicar_fuentes(_bruselas(), pares)
+    assert alcalde["estado"]["actual"] == "confirmado"
+    assert [p["estado"] for p in alcalde["estado"]["historial"]] == ["notificado", "confirmado"]
 
 
 def _bruselas_desmentido() -> dict[str, Any]:

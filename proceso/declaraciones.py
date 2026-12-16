@@ -22,7 +22,10 @@ literal, que tiene que estar en el texto enviado) se registra como fuente
 - sin_drones: presencia_dron descartada. niega_incidente: desmentido, salvo que lo niegue una
   autoridad que no es competente sobre el espacio aéreo ni la investigación (el gestor del
   aeropuerto) y lo haya confirmado una que sí lo es (el control aéreo): entonces prevalece la
-  competente y la negación queda en el historial (proceso/competencia.py).
+  competente y la negación queda en el historial (proceso/competencia.py). Ninguna de las dos
+  vale con una frase provisional («hasta este momento») ni de quien no es la autoridad competente
+  o el gestor de la instalación afectada (un alcalde, un político): proceso/negacion.py, desde
+  el 16 de diciembre de 2026 (EODI-2026-01089, Baia Mare).
 - autoria: atribuido, solo si una autoridad competente (gobierno, ministerio, fuerzas armadas,
   fiscalía o policía) lo afirma con sus propias palabras, sin duda ni investigación, y nombra a
   quien se atribuye (un Estado o una persona; proceso/atribucion.py), con su tipo y su país.
@@ -50,7 +53,7 @@ from pathlib import Path
 from typing import Any
 
 from esquema import Documento
-from proceso import atribucion, competencia
+from proceso import atribucion, competencia, negacion
 from proceso.credibilidad import Credibilidad
 from proceso.estados import Estado, TransicionNoPermitida, transitar
 from proceso.noticias import normalizar, solo_dron
@@ -1468,8 +1471,19 @@ def _aplicar_nuevas(
             confirmar_presencia(resultado, origen["id"], expresa=True)
         elif confirma_dron(declaracion, contexto):
             por_frase.append(origen)
-        if afirma == "sin_drones":
+        # Desmentir o descartar: solo la autoridad competente (o quien gestiona la instalación)
+        # y nunca con una frase provisional (proceso/negacion.py, EODI-2026-01089).
+        sin_base = afirma in ("sin_drones", "niega_incidente") and negacion.por_que_no_vale(
+            str(declaracion.get("frase", "")), str(declaracion.get("autoridad", "")),
+            resultado, declaracion.get("categoria"),
+        )  # fmt: skip
+        if afirma == "sin_drones" and not sin_base:
             resultado["presencia_dron"] = "descartada"
+            # Quién lo descarta queda en la ficha, como quién lo confirma: la regla
+            # (decidir.decidir_presencia) lo lee de esta afirmación.
+            descarta = {**afirmacion_presencia(origen["id"]), "valor": "descartada"}
+            if descarta not in resultado.get("afirmaciones", []):
+                resultado["afirmaciones"] = [*resultado.get("afirmaciones", []), descarta]
         elif afirma == "niega_incidente" and not niega(str(declaracion.get("frase", ""))):
             # No niega nada (solo el peligro, o la atribución): no es un desmentido.
             pass
@@ -1479,6 +1493,10 @@ def _aplicar_nuevas(
             # Lo niega quien no es competente y lo confirmó quien sí: sigue confirmado, con la
             # negación en el historial.
             resultado = anotado
+        elif sin_base:
+            # Una frase provisional, o quien no es la autoridad competente: ni desmiente ni
+            # descarta.
+            pass
         elif afirma == "niega_incidente":
             _transitar(resultado, Estado.DESMENTIDO, origen)
             if resultado["estado"]["actual"] == Estado.DESMENTIDO:

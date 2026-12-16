@@ -998,6 +998,48 @@ Con ellos se decide el valor correcto de la referencia (y el que debe dar la fic
   está a 147. Solo cuando la regla no puede, una revisión de `datos` con el campo `zona` y la cita
   de una fuente de la ficha.
 
+### Desmentir y descartar (desde el 16 de diciembre de 2026)
+
+`proceso/negacion.py`, con sus listas en `configuracion/negacion.json`. Una sola regla para la
+extracción (`declaraciones._aplicar_nuevas`), el sitio que decide (`decidir`, y con él el cerrojo),
+la validación (`validaciones.errores_negacion`) y la auditoría (AN):
+
+- **Una frase provisional nunca desmiente un suceso ni descarta un dron.** «Hasta ahora», «por el
+  momento», «până în acest moment», «so far», «bisher», «na razie», «à ce stade» y sus
+  equivalentes en las lenguas del observatorio (`negacion.provisional`): dicen lo que se sabía en
+  ese momento, no lo que pasó.
+- **Desmentir o descartar exige la autoridad competente**: Defensa, las Fuerzas Armadas, la
+  Policía (y quien dirige su investigación), Protección Civil o la autoridad de aviación y de
+  navegación aérea; en Rumanía, el MApN o el IGSU (`negacion.competente`). **O quien gestiona la
+  instalación afectada, aunque sea de otro país** (`negacion.gestiona`): la Marina de EE. UU. en
+  Sigonella (EODI-2026-00937), la USAF en Lakenheath (EODI-2026-00821), la fuerza de la OTAN en
+  Geilenkirchen (EODI-2025-00225), el gestor de un aeropuerto en el suyo. Un alcalde, un concejal
+  o un político no basta, lo llame como lo llame el extractor.
+- El desmentido guardado que no cumple la regla deja de valer: si una autoridad competente de la
+  ficha cuenta el suceso, queda confirmado con su paso y su motivo detrás del desmentido, que
+  sigue en el historial (`competencia.corregir_desmentido`); si no, la ficha vuelve al estado de
+  antes del desmentido. La presencia «descartada» solo sale de la afirmación de una autoridad que
+  puede descartar, o de la noticia que la cita (`negacion.quien_descarta`): la decisión lleva la
+  fuente de esa autoridad, y con ella el cambio publicado dice quién lo descarta y con qué frase.
+
+Caso: EODI-2026-01089 (Baia Mare, 15 de diciembre de 2026). El alcalde dijo «Până în acest moment,
+nicio dronă nu a intrat pe teritoriul țării noastre» y la ficha salió desmentida; una hora
+después llegó la nota con la declaración del Ministerio de Defensa («A fost identificat un balon
+meteorologic»), el cerrojo retuvo el desmentido como dicho por una autoridad y la auditoría P
+dejó la ficha doce recogidas en su versión anterior.
+
+### Una localidad no es un objetivo (desde el 16 de diciembre de 2026)
+
+Solo es objetivo una instalación concreta con nombre: una central, una base, un aeropuerto, un
+puerto, una cárcel, una embajada. El objetivo sin código OACI cuyo nombre no lleva nada de
+instalación y es el de la localidad, el sitio o la región de la ficha, el de una zona («exclusive
+economic zone») o el de una localidad o una región de su país queda vacío
+(`incidentes.objetivo_es_un_lugar`, `decidir.objetivo_sin_instalacion`; la validación
+`errores_objetivo` y la auditoría AO usan la misma función). La misma EODI-2026-01089 salió con
+«Baia Mare» como objetivo de categoría «energía»: el candidato se agrupó junto a la subestación
+eléctrica de la ciudad, que en el mapa lleva su nombre. Una revisión a mano del objetivo manda
+(EODI-2026-00334: «USA's ambassade i København», no «Copenhagen»).
+
 ## El cerrojo de lo decidido (desde el 1 de noviembre de 2026)
 
 Lo decidido en una ficha se comprueba en un solo sitio, al guardarla: [`docs/cerrojo.md`](cerrojo.md).

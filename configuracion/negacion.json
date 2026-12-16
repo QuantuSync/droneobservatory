@@ -1,0 +1,169 @@
+{
+  "descripcion": "Quién puede desmentir un suceso o descartar un dron, y con qué frase (proceso/negacion.py; docs/control_fichas.md, «Desmentir y descartar»). Dos condiciones, las mismas para la extracción, el cerrojo, la validación y las auditorías. Primera: la frase no es provisional («hasta ahora», «por el momento», «până în acest moment»): lo que se sabe en un momento no cierra nada. Segunda: lo dice la autoridad competente (Defensa, las Fuerzas Armadas, la Policía y quien dirige su investigación, Protección Civil o la autoridad de aviación y de navegación aérea; en Rumanía, el MApN o el IGSU) o quien gestiona la instalación afectada, aunque sea de otro país (la Marina de EE. UU. en Sigonella, la USAF en Lakenheath). Un alcalde, un concejal o un político no basta. Caso: EODI-2026-01089, Baia Mare, 15/12/2026: el alcalde dijo «Până în acest moment, nicio dronă nu a intrat pe teritoriul țării noastre» y la ficha salió desmentida. Expresiones regulares sin distinguir mayúsculas; las provisionales y los políticos se buscan como palabras enteras, los nombres de las autoridades desde el principio de una palabra (las siglas en mayúsculas, enteras y tal cual).",
+  "provisionales": {
+    "es_ca_gl": [
+      "hasta (?:ahora|la fecha|el momento|este momento|el presente)", "por (?:el|lo) (?:momento|pronto)", "por ahora", "de momento",
+      "en est(?:e|os) (?:preciso )?momentos?", "a esta hora", "a estas horas", "todav[ií]a no", "a[uú]n no",
+      "fins (?:ara|al moment|a aquest moment)", "ara per ara", "encara no", "en aquest moment",
+      "ata (?:agora|o momento)", "polo momento", "a[ií]nda non"
+    ],
+    "en": [
+      "so far", "thus far", "as yet", "as of (?:now|this moment|yet|today|tonight|this (?:morning|afternoon|evening|hour))",
+      "at this (?:stage|time|point|moment|hour)", "at present", "at the (?:present|current) (?:time|moment)", "at the moment",
+      "for now", "for the (?:time being|moment)", "until now", "up (?:to|until) (?:now|this point)", "to date",
+      "(?:not|n't|no|none|nothing|never)\\s+(?:\\w+\\s+){0,5}yet", "yet to", "currently", "initial(?:ly)? (?:indications|findings|information)",
+      "preliminary"
+    ],
+    "ro": [
+      "p[âa]n[ăa] (?:[îi]n|la) (?:acest|prezentul) moment", "p[âa]n[ăa] acum", "p[âa]n[ăa] [îi]n prezent", "p[âa]n[ăa] la (?:aceast[ăa]|această) or[ăa]",
+      "deocamdat[ăa]", "[îi]n (?:acest|prezent(?:ul)?) moment", "la (?:acest|momentul) (?:moment|actual)", "la aceast[ăa] or[ăa]",
+      "momentan", "pentru moment", "[îi]nc[ăa] nu", "din primele informa[țţt]ii", "[îi]n prezent"
+    ],
+    "de": [
+      "bisher", "bislang", "derzeit", "zurzeit", "zur zeit", "momentan", "im moment", "aktuell", "bis jetzt", "bis dato",
+      "zum (?:jetzigen|gegenw[äa]rtigen|aktuellen) zeitpunkt", "nach (?:derzeitigem|aktuellem|bisherigem|jetzigem) (?:stand|kenntnisstand|erkenntnisstand)",
+      "nach (?:bisherigen|ersten|derzeitigen) erkenntnissen", "noch (?:nicht|kein\\w*)", "vorerst", "vorl[äa]ufig", "stand jetzt"
+    ],
+    "fr": [
+      "[àa] ce stade", "pour l['’]instant", "pour le moment", "jusqu['’][àa] pr[ée]sent", "jusqu['’]ici", "jusqu['’][àa] maintenant",
+      "[àa] l['’]heure actuelle", "[àa] l['’]heure qu['’]il est", "[àa] cette heure", "pas encore", "en l['’][ée]tat", "actuellement",
+      "pour l['’]heure", "selon les premiers [ée]l[ée]ments"
+    ],
+    "it": [
+      "finora", "fino (?:ad ora|a questo momento|ad adesso)", "sinora", "per ora", "per il momento", "al momento", "allo stato(?: attuale)?",
+      "a questo punto", "in questo momento", "non ancora", "attualmente", "ad oggi", "dai primi accertamenti"
+    ],
+    "pt": [
+      "at[ée] agora", "at[ée] (?:ao|o|este) momento", "at[ée] (?:à|a) data", "por enquanto", "por ora", "neste momento", "ainda n[ãa]o",
+      "para j[áa]", "atualmente"
+    ],
+    "nl": [
+      "tot nu toe", "tot dusver", "tot op heden", "vooralsnog", "voorlopig", "op dit moment", "momenteel", "nog (?:niet|geen)",
+      "voorshands", "voor nu", "op dit ogenblik"
+    ],
+    "da_no_sv_is": [
+      "indtil videre", "forel[øo]big", "p[åa] nuv[æa]rende tidspunkt", "lige nu", "endnu ikke", "for nuv[æa]rende", "hidtil",
+      "s[åa] langt", "forel[øo]pig", "f[øo]rebels", "per n[åa]", "enn s[åa] lenge", "p[åa] n[åa]v[æa]rende tidspunkt", "enn[åa] ikke", "hittil",
+      "hittills", "[äa]n s[åa] l[äa]nge", "i nul[äa]get", "f[öo]r n[äa]rvarande", "[äa]nnu inte", "tills vidare", "i dagsl[äa]get", "just nu",
+      "enn sem komi[ðd] er", "hinga[ðd] til", "a[ðd] svo st[öo]ddu", "ekki enn"
+    ],
+    "fi_et": [
+      "toistaiseksi", "t[äa]h[äa]n menness[äa]", "t[äa]ss[äa] vaiheessa", "t[äa]ll[äa] hetkell[äa]", "ei viel[äa]", "viel[äa] ei",
+      "seni", "esialgu", "praegu", "praeguse seisuga", "hetkel", "veel ei", "ei ole veel"
+    ],
+    "lv_lt": [
+      "l[īi]dz [šs]im", "pagaid[āa]m", "[šs]obr[īi]d", "patlaban", "v[ēe]l nav", "v[ēe]l ne",
+      "kol kas", "iki [šs]iol", "[šs]iuo metu", "[šs]iuo momentu", "dar ne", "dar n[ėe]ra"
+    ],
+    "pl_cs_sk": [
+      "na razie", "jak dot[ąa]d", "dotychczas", "do tej pory", "na ten moment", "na chwil[ęe] obecn[ąa]", "w tej chwili", "p[óo]ki co",
+      "jeszcze nie", "obecnie", "na t[ęe] chwil[ęe]",
+      "zat[íi]m", "prozat[íi]m", "dosud", "doposud", "v tuto chv[íi]li", "v sou[čc]asn[ée] dob[ěe]", "je[šs]t[ěe] ne",
+      "zatia[ľl]", "doteraz", "doposia[ľl]", "v tejto chv[íi]li", "v s[úu][čc]asnosti", "e[šs]te nie"
+    ],
+    "sl_hr_bs_sr": [
+      "zaenkrat", "za zdaj", "doslej", "do zdaj", "v tem trenutku", "trenutno", "[šs]e ne", "[šs]e ni",
+      "zasad", "za sada", "zasada", "dosad", "do sada", "u ovom trenutku", "trenuta[čc]no", "jo[šs] ne", "jo[šs] nije", "jo[šs] uvijek", "jo[šs] uvek",
+      "за сада", "засад", "до сада", "досад", "у овом тренутку", "тренутно", "још не", "још није", "још увек"
+    ],
+    "bg_mk": [
+      "засега", "досега", "към (?:този )?момента", "до (?:този )?момента", "на този етап", "все още не", "все още няма", "към този час",
+      "во моментов", "во овој момент", "с[èе] уште не", "с[èе] уште нема", "до овој момент"
+    ],
+    "ru_uk": [
+      "пока что", "пока не", "пока нет", "на (?:данный|текущий|этот) момент", "до сих пор", "в настоящее время", "на (?:этот|данный) час",
+      "ещ[её] не", "по предварительн\\w+ (?:данным|информации)", "к настоящему времени",
+      "наразі", "поки що", "поки не", "станом на (?:зараз|цю годину|цей час)", "на (?:цей|даний) момент", "досі", "ще не", "за попередн\\w+ (?:даними|інформацією)"
+    ],
+    "el": [
+      "μέχρι στιγμής", "προς το παρόν", "μέχρι τώρα", "έως τώρα", "ως τώρα", "ώς τώρα", "αυτή τη στιγμή", "σε αυτό το στάδιο",
+      "ακόμη δεν", "ακόμα δεν", "δεν (?:\\w+\\s+){0,4}ακόμ[ηα]", "επί του παρόντος", "μέχρι αυτή τη στιγμή", "έως αυτή τη στιγμή"
+    ],
+    "hu_tr_sq": [
+      "egyel[őo]re", "eddig", "jelenleg", "ez id[áa]ig", "mostan[áa]ig", "m[ée]g nem", "m[ée]g nincs", "jelen pillanatban",
+      "[şs]u ana kadar", "[şs]imdilik", "[şs]u an i[çc]in", "[şs]u anda", "hen[üu]z", "bug[üu]ne kadar", "[şs]u a[şs]amada", "[şs]u ana dek",
+      "deri tani", "p[ëe]r momentin", "tani p[ëe]r tani", "deri m[ëe] tani", "ende nuk", "n[ëe] k[ëe]t[ëe] faz[ëe]", "aktualisht", "ende s['’]"
+    ]
+  },
+  "competentes": {
+    "defensa": [
+      "Defen[cs]e", "Defensa", "Difesa", "Défense", "Defesa", "Verteidigung", "Defensie", "Forsvar", "Försvar", "Puolustus", "Obron", "Obran",
+      "Apărării", "Apararii", "MApN", "Отбран", "Оборон", "Одбран", "Άμυνας", "Αμυνας", "Honvéd", "Kaitseminist", "Kaitsevä", "Aizsardzīb",
+      "Krašto apsaug", "Savunma", "Mbrojtj", "MOD", "(?-i:MoD)(?!\\w)", "ΓΕΕΘΑ", "GEETHA", "ΓΕΑ", "Stat(?:ul)? Major", "Estado Mayor", "General Staff",
+      "Generalstab", "État-major", "Etat-major", "Stato Maggiore", "Sztab Generalny", "Генерал\\w* щаб", "Генеральн\\w+ штаб", "Γενικό Επιτελείο",
+      "Generalštab", "Генералштаб", "Vezérkar", "Genelkurmay"
+    ],
+    "fuerzas_armadas": [
+      "Armed Forces", "Fuerzas Armadas", "Forces armées", "Forze Armate", "Forças Armadas", "Streitkräfte", "Bundeswehr", "Luftwaffe",
+      "Bundesheer", "Krijgsmacht", "Luchtmacht", "Forsvaret", "Luftforsvaret", "Försvarsmakten", "Flygvapnet", "Puolustusvoimat", "Ilmavoimat",
+      "Wojsk", "Siły Zbrojne", "Sił Zbrojnych", "Dowództw", "Armád", "Army", "Armée", "Ejército", "Esercito", "Exército", "Aeronautica Militare",
+      "Air Force", "Air Command", "Fuerza Aérea", "Ejército del Aire", "Força Aérea", "Forțele Aeriene", "Forțele Armate", "Forțele Navale",
+      "Forţele Aeriene", "Armata", "Въоръжен", "Военновъздушн", "ВВС", "Воен", "Військ", "Повітрян\\w+ сил", "Збройн", "Oružan", "Vojsk", "Војск",
+      "Kariuomen", "Bruņot", "Õhuvägi", "Honvédség", "Silahlı Kuvvetler", "Hava Kuvvetleri", "Forcat e Armatosura", "Ένοπλ", "Πολεμική Αεροπορία",
+      "NATO", "OTAN", "SHAPE", "AIRCOM", "Navy", "Naval", "Marina Militare", "Armada", "Marine nationale", "Royal Air Force", "RAF", "USAF", "USAFE",
+      "Fighter Wing", "Air Base Wing", "Air Refueling Wing", "Flygflottilj", "Airborne Early Warning", "Garnizoan", "Garrison", "Kommando",
+      "Carabinieri", "Koninklijke Marechaussee"
+    ],
+    "policia": [
+      "Polic", "Politi", "Poliți", "Poliţi", "Polizi", "Polizei", "Polis(?!h)", "Poliis", "Pólicia", "Polícia", "Rendőr", "Lögregl", "Полиц", "Поліц", "Милиц", "МВР", "MVR", "MUP",
+      "МУП", "МВД", "МВС", "Αστυνομ", "ΕΛ\\.?ΑΣ", "Gendarm", "Jandarm", "Żandarm", "Zandarm", "Жандарм", "Guardia Civil", "Guardia di Finanza",
+      "Garda", "Marechaussee", "Mossos", "Ertzaintza", "PSP", "GNR", "PSNI", "Border Guard", "Border Police", "Straż Graniczn", "Straży Graniczn",
+      "Poliția de Frontieră", "Poliţia de Frontieră", "Grenzschutz", "Bundespolizei", "Landeskriminalamt", "LKA", "BKA", "Kriminalpolizei",
+      "Pohraničn", "Гранична полиция", "Прикордонн", "Пограничн", "Valstybės sienos apsaug", "Robežsardz", "Rajavartio", "Kustbevakning",
+      "Coast Guard", "Guardia Costiera", "Guardacostas", "Kustwacht", "Λιμενικό", "Interior", "Intérieur", "Interno", "Innenminist", "Inneres",
+      "Afacerilor Interne", "MAI", "MSWiA", "Spraw Wewnętrznych", "Home Office", "Inrikes", "Sisäminist", "Sisäasiain", "Vidaus reikalų",
+      "Iekšlietu", "Siseminist", "Belügy", "Вътрешн", "Внутренн", "Внутрішн", "Unutarnj", "Unutrašnj", "Унутрашњ", "Notranje", "Vnitra",
+      "Vnútra", "Emniyet", "İçişleri", "Εσωτερικών", "Προστασίας του Πολίτη", "Punëve të Brendshme", "Binnenlandse Zaken", "Justitie en Veiligheid",
+      "Justis", "Parquet", "Parket", "Staatsanwalt", "Fiscal", "Prokurat", "Прокурат", "Procura", "Prosecutor", "Anklagemyndighed", "Åklagar",
+      "Syyttäjä", "Εισαγγελ", "Ügyészség", "Savcılı", "Prokuror", "Openbaar Ministerie", "Ministério Público", "Tužil", "Тужил", "Státní zastupitelství"
+    ],
+    "proteccion_civil": [
+      "Protección Civil", "Proteccion Civil", "Protecció Civil", "Protezione Civile", "Protection civile", "Sécurité civile", "Proteção Civil",
+      "Protecção Civil", "Civil Protection", "Civil Defen[cs]e", "Civil Contingencies", "IGSU", "ISU", "DSU", "Situații de Urgență",
+      "Situaţii de Urgenţă", "Situatii de Urgenta", "Emergency", "Emergencias", "Emergències", "Urgence", "Krisenstab", "Katastrophenschutz",
+      "Bevölkerungsschutz", "BBK", "THW", "Feuerwehr", "Fire (?:and Rescue )?(?:Service|Brigade|Department)", "Rescue Service", "Bomberos", "Bombers",
+      "Bombeiros", "Pompier", "SDIS", "Vigili del Fuoco", "Brandweer", "Veiligheidsregio", "Crisiscentrum", "Crisis (?:Management )?Cent(?:re|er)",
+      "Centre de crise", "NCCN", "Krizių valdymo", "NKVC", "PAGD", "Priešgaisrin", "Ugniagesi", "Krīzes vadīb", "VUGD", "Glābšanas", "Päästeamet",
+      "Pelastus", "Räddningstjänst", "MSB", "Beredskab", "DSB", "Brannvesen", "Brann- og redning", "Straż Pożarn", "Straży Pożarn", "RCB",
+      "Rządowe Centrum Bezpieczeństwa", "Hasič", "HZS", "Katasztrófavédel", "ГДПБЗН", "Пожарн", "МЧС", "ДСНС", "Надзвичайн", "Чрезвычайн",
+      "Πολιτική\\w* Προστασία\\w*", "Πυροσβεστ", "AFAD", "İtfaiye", "Emergjencave Civile", "Civiln\\w+ zaštit", "Civiln\\w+ zaščit", "Цивилн\\w+ заштит",
+      "Гражданска защита", "Ванредн\\w+ ситуациј", "Vanredn\\w+ situacij", "Préfecture", "Prefecture", "Prefettura", "Prefectura", "Prefectur",
+      "Subdelegación del Gobierno", "Delegación del Gobierno", "Länsstyrelsen", "Statsforvalteren", "Wojewod", "Urząd Wojewódzki"
+    ],
+    "aviacion": [
+      "Aviation Authority", "Aviación Civil", "Aviació Civil", "Aviation civile", "Aviazione Civile", "Aviação Civil", "Civil Aviation",
+      "Aeronautic", "Aeronáutic", "Aeronàutic", "Aeronautică", "AAC", "CAA", "IAA", "ENAC", "ANAC", "AESA", "DGAC", "DSAC", "DGTA", "Luftfahrt",
+      "Luchtvaart", "ILT", "Luftfart", "Lotnictwa Cywilnego", "ULC", "Traficom", "Transportstyrelsen", "Trafikstyrelsen", "Samgöngustof",
+      "Transpordiamet", "Lennuamet", "Civilās aviācijas", "Transporto kompetencijų", "Civilnog zrakoplovstva", "Цивилног ваздухопловства",
+      "Civilno letalstvo", "Úřad pro civilní letectví", "Dopravný úrad", "Légügyi", "Въздухоплавателна", "ГВА", "Авиаци", "Авіаці",
+      "Πολιτικής Αεροπορίας", "ΥΠΑ", "ΑΠΑ", "Sivil Havacılık", "SHGM", "Aviacionit Civil", "Air Traffic", "Air Navigation", "Flugsicherung",
+      "Luchtverkeersleiding", "Navegación Aérea", "Navigation aérienne", "Controlul? (?:Traficului )?Aerian", "Airprox", "Air Accident",
+      "Unfalluntersuchung", "Havarikommis", "Onderzoeksraad", "EASA", "Eurocontrol"
+    ]
+  },
+  "politicos": [
+    "alcalde(?:sa)?", "alcaldía", "batle(?:ssa)?", "ayuntamiento", "ajuntament", "concej\\w+", "regidor\\w*", "(?<!estado )(?<!sargento )mayor(?! general)", "mayoress", "lord mayor",
+    "city council\\w*", "town council\\w*", "council(?:l)?or\\w*", "city hall", "town hall", "municipality", "municipal council", "maire", "mairie",
+    "adjoint\\w* au maire", "conseill\\w+ municipal\\w*", "bourgmestre", "échevin\\w*", "bürgermeister\\w*", "oberbürgermeister\\w*", "landrat",
+    "landrätin", "stadtrat", "stadträtin", "gemeinderat", "rathaus", "burgemeester", "wethouder", "raadslid", "gemeenteraad", "sindac\\w+",
+    "assessor\\w+", "consigliere comunale", "comune di", "primar(?:ul|ului)?", "primăria", "primaria", "primăriei", "viceprimar\\w*",
+    "consilier\\w* (?:local|județean|judetean)\\w*", "consiliul (?:local|județean|judetean)", "presidente da câmara", "câmara municipal", "vereador\\w*",
+    "burmistrz\\w*", "prezydent\\w* miasta", "wójt\\w*", "radn\\w+", "urząd miasta", "urząd gminy", "polgármester\\w*", "starost\\w+", "primátor\\w*",
+    "hejtman\\w*", "župan\\w*", "gradonačelni\\w+", "градоначелни\\w+", "načelni\\w+ općine", "borgmester\\w*", "ordfører\\w*", "borgmästare\\w*",
+    "kommunalråd\\w*", "kommunstyrelse\\w*", "pormestari\\w*", "kaupunginjohtaja\\w*", "linnapea\\w*", "vallavanem\\w*", "meras", "mero", "merė",
+    "savivaldyb\\w+", "mērs", "mēra", "domes priekšsēdētāj\\w+", "pašvaldīb\\w+", "кмет\\w*", "мэр\\w*", "мер міста", "міськ\\w+ голов\\w+",
+    "общин\\w+", "δήμαρχ\\w+", "δήμος", "αντιδήμαρχ\\w+", "περιφερειάρχ\\w+", "belediye\\w*", "kryetar\\w* i? ?bashkis\\w*", "bashkia",
+    "diputad\\w+", "deputat\\w*", "député\\w*", "deputad\\w+", "abgeordnet\\w+", "parlamentar\\w*", "parlementari\\w+", "kamerlid", "poseł", "posłank\\w+",
+    "poslan\\w+", "депутат\\w*", "народн\\w+ представител\\w*", "βουλευτ\\w+", "milletvekil\\w+", "MP", "MEP", "MdB", "MdL", "TD", "senator\\w*",
+    "senador\\w*", "sénat\\w+", "eurodiputad\\w+", "europarlamentar\\w*", "eurodeput\\w+", "partid\\w*", "partei\\w*", "partij", "political party",
+    "candidat\\w+", "opposition", "oposición", "opoziți\\w+"
+  ],
+  "militares_del_objetivo": "Quien gestiona la instalación afectada también puede desmentir o descartar, aunque sea de otro país: la autoridad cuyo nombre lleva el de la instalación, o las fuerzas armadas (de cualquier país) cuando el objetivo es una base militar, o el gestor de un aeropuerto o de un puerto cuando el objetivo es el suyo.",
+  "palabras_de_instalacion": [
+    "airport", "aeropuerto", "aéroport", "aeroporto", "aeroport", "aeroportul", "flughafen", "lufthavn", "luchthaven", "lotnisko", "flygplats",
+    "lentoasema", "letiště", "letisko", "repülőtér", "lidosta", "lennujaam", "air", "base", "aérea", "aérienne", "aerea", "naval", "navale", "station",
+    "raf", "nas", "militar", "military", "militaire", "militare", "international", "internacional", "port", "puerto", "porto", "harbour", "haven",
+    "havn", "hamn", "central", "centrale", "nuclear", "nucléaire", "kernkraftwerk", "kerncentrale", "power", "plant", "the", "and", "von", "van",
+    "der", "del", "des", "dos", "das", "nato", "otan", "camp", "fort", "fliegerhorst", "kaserne", "caserne", "cuartel", "standort"
+  ]
+}

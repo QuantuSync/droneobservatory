@@ -132,13 +132,24 @@ def test_transicion_no_permitida_desde_desmentido() -> None:
 
 def test_desmentido_exige_motivo_y_sigue_siendo_valido_con_el() -> None:
     documento = ejemplos.incidente_minimo()
+    # Lo desmiente la policía: una autoridad competente, con una frase que no es provisional.
+    policia = ejemplos.fuente("F2", "B", es_autoridad=True)
+    policia["medio"] = "Københavns Politi (declaración oficial citada en Medio F1)"
+    policia["frase_origen"] = "Det var fugle og ikke en drone"
+    documento["fuentes"].append(policia)
     documento["estado"]["historial"].append(
-        {"estado": "desmentido", "fecha": instante("2025-11-05T10:00Z"), "fuente_id": "F1"}
+        {"estado": "desmentido", "fecha": instante("2025-11-05T10:00Z"), "fuente_id": "F2"}
     )
     documento["estado"]["actual"] = "desmentido"
     assert "desmentido sin motivo" in mensajes(validar(documento))
     documento["control"]["motivo_desmentido"] = "La autoridad aclara que eran aves"
     assert validar(documento) == []
+    # El mismo desmentido, de un alcalde o con una frase provisional, no valida.
+    policia["medio"] = "Københavns overborgmester (declaración oficial citada en Medio F1)"
+    assert "desmentido sin base (no_competente)" in mensajes(validar(documento))
+    policia["medio"] = "Københavns Politi (declaración oficial citada en Medio F1)"
+    policia["frase_origen"] = "Indtil videre er der ikke fundet nogen drone"
+    assert "desmentido sin base (provisional)" in mensajes(validar(documento))
 
 
 def _desmentir_y_revertir(revierte: Documento) -> Documento:

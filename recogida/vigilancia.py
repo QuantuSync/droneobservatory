@@ -80,7 +80,7 @@ Problemas (cada uno con su frase):
   o la ha dejado fuera si nunca se publicó), o su versión de ahora no pasa la validación
   («sin_entrada»): la frase lleva la ficha, la comprobación y lo que cambia, datos de fichas ya
   publicadas. Sigue abierta mientras una ficha sustituida hoy o ayer salga en la auditoría de la
-  presencia o del titular (AB, AD, AJ, AM), aunque ya se publique en su versión de ahora;
+  presencia o del titular (AB, AD, AJ, AM, AN), aunque ya se publique en su versión de ahora;
 - **guardian**: el guardián del sistema (recogida/guardian.py) no ha podido arreglar algo (un
   dispositivo de /dev, /tmp, sshd, el disco por encima del 90 % tras limpiar, o dos recogidas
   seguidas que fallan por el sistema con el reinicio de último recurso ya gastado en 6 horas);
@@ -348,7 +348,7 @@ def problemas_del_control(estado: dict[str, Any]) -> list[dict[str, str]]:
 SIN_ENTRADA = "sin_entrada"
 # Las comprobaciones de la auditoría que dicen que la presencia o el titular publicados no son lo
 # que dicen sus fuentes (proceso/auditoria_fichas.py).
-AUDITORIA_PRESENCIA = ("AB", "AD", "AJ", "AM")
+AUDITORIA_PRESENCIA = ("AB", "AD", "AJ", "AM", "AN")
 
 
 def sustituidas_aun_marcadas(estado: dict[str, Any]) -> list[str]:

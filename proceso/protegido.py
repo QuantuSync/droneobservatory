@@ -914,6 +914,9 @@ def _errores_de_presencia(documento: Documento) -> list[str]:
     historial de rectificaciones que acaba en la presencia (rectificaciones.errores) y la presencia
     confirmada solo con el suceso confirmado (decidir.SIN_SUCESO_CONFIRMADO)."""
     errores = [e.mensaje for e in validaciones.errores_presencia(documento)]
+    # El desmentido o la descartada que no dice la autoridad competente, o que sale de una frase
+    # provisional (proceso/negacion.py): lo guardado así no cumple la regla y pasa lo que decide.
+    errores += [e.mensaje for e in validaciones.errores_negacion(documento)]
     errores += rectificaciones.errores(documento)
     if (
         documento.get("presencia_dron") == "confirmada"
@@ -925,8 +928,12 @@ def _errores_de_presencia(documento: Documento) -> list[str]:
 
 def _errores_de_tipo(documento: Documento) -> list[str]:
     """Lo que la validación pide juntos al tipo, al cierre, a los vuelos y a la instalación
-    (validaciones.errores_tipo: con una interrupción del aeropuerto, ese tipo)."""
-    return [e.mensaje for e in validaciones.errores_tipo(documento)]
+    (validaciones.errores_tipo: con una interrupción del aeropuerto, ese tipo), y a la instalación
+    sola: una localidad no es un objetivo (validaciones.errores_objetivo)."""
+    return [
+        e.mensaje
+        for e in (*validaciones.errores_tipo(documento), *validaciones.errores_objetivo(documento))
+    ]
 
 
 # Los datos protegidos que la validación juzga juntos, con lo que les pide. Retener uno solo de un

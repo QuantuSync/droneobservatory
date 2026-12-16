@@ -156,6 +156,15 @@ el resumen diario y, si alguno sube respecto al día anterior, el aviso de silen
   cuenta un suceso anterior. EODI-2026-01052 (30 de noviembre de 2026): el teletipo que contaba
   tarde los drones del 13 de noviembre en RAF Lakenheath (EODI-2026-00821) salió como suceso nuevo
   del 30.
+- **AN, desmentido o descartada sin base** (`negacion_sin_base`): el suceso está desmentido, o el
+  dron descartado, con una frase provisional («hasta este momento», «so far») o por quien no es la
+  autoridad competente ni gestiona la instalación afectada (un alcalde, un político):
+  proceso/negacion.py, la misma regla que aplican la extracción, `decidir`, la validación y el
+  cerrojo. EODI-2026-01089 (Baia Mare, 15 de diciembre de 2026): desmentida por el alcalde con
+  «Până în acest moment, nicio dronă nu a intrat pe teritoriul țării noastre».
+- **AO, objetivo que es un lugar** (`decidir.objetivo_sin_instalacion`): el objetivo de la ficha
+  lleva el nombre de una localidad, de una región o de una zona, y no el de una instalación
+  concreta (la misma EODI-2026-01089: «Baia Mare», de categoría «energía»).
 """
 
 import json
@@ -178,6 +187,7 @@ from proceso import (
     declaraciones,
     fechas,
     incidentes,
+    negacion,
     nombres_lugar,
     noticias,
     rectificaciones,
@@ -200,7 +210,7 @@ from proceso.ubicacion import CATEGORIA_LUGAR
 COMPROBACIONES = (
     "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R",
     "S", "T", "U", "V", "W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH",
-    "AJ", "AK", "AL", "AM",
+    "AJ", "AK", "AL", "AM", "AN", "AO",
 )  # fmt: skip
 NOMBRES = {
     "A": "cabecera de una palabra",
@@ -241,6 +251,8 @@ NOMBRES = {
     "AK": "el sitio de una ficha reciente con solo la fecha de la noticia",
     "AL": "fuente que no habla del suceso",
     "AM": "drones propios o autorizados sin la presencia descartada",
+    "AN": "desmentido o descartada con una frase provisional o sin autoridad competente",
+    "AO": "objetivo que es un lugar y no una instalación",
 }
 MIN_PALABRAS_CABECERA = 3
 # Lo que nombra una instalación en un titular (en español o en inglés, las dos versiones).
@@ -538,7 +550,7 @@ def _p(incidente: Documento) -> bool:
     if valor not in rectificaciones.RECTIFICADOS:
         return False
     pasos = rectificaciones.pasos_de_valor(incidente)
-    if not pasos and _cerrada_por_sus_drones(incidente):
+    if not pasos and _cerrada_por_su_autoridad(incidente):
         return False
     ultimo = pasos[-1] if pasos else {}
     quien = ultimo.get("quien") or {}
@@ -550,15 +562,29 @@ def _p(incidente: Documento) -> bool:
     )
 
 
-def _cerrada_por_sus_drones(incidente: Documento) -> bool:
+def _cerrada_por_su_autoridad(incidente: Documento) -> bool:
     """La descartada porque la autoridad dice que los drones eran suyos o estaban autorizados
     (decidir.DRONES_PROPIOS): su declaración ya dice quién la rebaja y cuándo (la fuente, con su
     fecha y el nombre de la autoridad). Sin esto, la puerta publicaba la versión anterior,
-    confirmada, de EODI-2026-01062 (Lillehammer) y de otras cinco (ensayo del 12/12/2026)."""
+    confirmada, de EODI-2026-01062 (Lillehammer) y de otras cinco (ensayo del 12/12/2026).
+
+    Y la descartada porque la autoridad competente dice con su declaración que era otra cosa
+    (decidir.DESCARTADA, con la fuente de esa autoridad: negacion.quien_descarta): también dice
+    quién y cuándo. EODI-2026-01089 (Baia Mare) llevaba doce recogidas en su versión anterior, la
+    desmentida por el alcalde, mientras la base tenía la declaración del Ministerio de Defensa («A
+    fost identificat un balon meteorologic»): la rebajada nunca llega al experto de las
+    rectificaciones, que no mira las fichas ya descartadas."""
     if incidente.get("presencia_dron") != rectificaciones.DESCARTADA:
         return False
     decision = decidir.decidir_presencia(incidente)
-    if decision.regla != decidir.DRONES_PROPIOS:
+    if decision.regla not in (decidir.DRONES_PROPIOS, decidir.DESCARTADA, "revision"):
+        return False
+    # La que descarta una autoridad con su declaración (también la de una cita revisada a mano:
+    # «Piloţii de pe aeronavele F-16 au raportat un balon meteorologic, a precizat MApN»).
+    if decision.regla != decidir.DRONES_PROPIOS and not any(
+        f.get("id") == decision.fuente_id and declaraciones.de_autoridad(f)
+        for f in incidente.get("fuentes", [])
+    ):
         return False
     vacia: Documento = {}
     fuente = next(
@@ -738,6 +764,15 @@ def propios_sin_descartar(incidente: Documento) -> bool:
     )
 
 
+def negacion_sin_base(incidente: Documento) -> bool:
+    """AN: el desmentido vigente, o la presencia descartada, no cumple la regla de
+    proceso/negacion.py (una frase provisional, o quien lo dice no es la autoridad competente ni
+    gestiona la instalación afectada)."""
+    return negacion.desmentido_sin_base(incidente) is not None or decidir.descartada_sin_base(
+        incidente
+    )
+
+
 def estado_sin_frase_que_reconozca(incidente: Documento) -> bool:
     """AC: estado confirmado o atribuido sin ninguna frase de autoridad que reconozca el suceso."""
     estado = incidente["estado"]
@@ -863,6 +898,8 @@ _REGLAS: dict[str, Callable[[Documento], bool]] = {
     "AJ": titular_distinto_de_la_presencia,
     "AL": fuente_que_no_habla_del_suceso,
     "AM": propios_sin_descartar,
+    "AN": negacion_sin_base,
+    "AO": decidir.objetivo_sin_instalacion,
 }  # fmt: skip
 
 
