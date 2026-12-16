@@ -21,6 +21,14 @@ Mientras tanto van en `avisos` como «en observación». Lo que estuvo y se fue 
 (`resueltos`, 8 días) para la sección SISTEMA del resumen diario privado (recogida/visitas.py), sin
 correo.
 
+Los reintentos no tapan un fallo que se repite (desde el 16 de diciembre de 2026): un mismo
+problema que aparece más de `MAX_VUELTAS` veces en `VENTANA_VUELTAS` (24 horas), aunque cada vez
+se arregle solo antes de llegar a incidencia, pasa a `problemas` como `repetido_<problema>` y ahí
+sigue hasta que en las últimas 24 horas no haya vuelto tantas veces. El 13 de diciembre de 2026 el
+almacén de Núremberg estuvo dos horas respondiendo 503 y 504 a ratos: la copia cifrada de la base
+de las 07:35 y la de las 08:35 no se guardaron, la copia de reserva de Helsinki falló 84 veces y
+las incidencias se abrieron y se cerraron solas en minutos; nada quedó abierto para mirarlo.
+
 Problemas (cada uno con su frase):
 
 - **publicación**: la última recogida que publicó (código 0 o 2) terminó hace más de 3 horas;
@@ -146,6 +154,11 @@ RECOGIDAS_ANOTADAS = 24
 UMBRAL_MEMORIA = 0.8
 # Tiempo que un problema tiene que seguir igual para no ser un fallo suelto que se arregla solo.
 GRACIA = timedelta(minutes=30)
+# Las veces que un mismo problema puede aparecer en la ventana sin ser un fallo que se repite: a la
+# siguiente es incidencia aunque se arregle solo cada vez (docstring).
+MAX_VUELTAS = 3
+VENTANA_VUELTAS = timedelta(hours=24)
+PREFIJO_REPETIDO = "repetido_"
 # Los que no se arreglan solos esperando, o que ya llevan su propia espera (publicación, recogida).
 SIN_GRACIA = frozenset({
     "publicacion", "recogida", "visitas_privadas", "prueba_restauracion", "base_solo_disco",
@@ -692,13 +705,21 @@ def componer(
             base = copia_base()
         except (OSError, ValueError) as error:
             detalle.append(f"copias de la base sin listar: {error}")
-        if base is None or ahora - base > MAX_SIN_COPIA:
+            # Que el listado falle no dice que falte la copia: el 13/12/2026 el aviso decía «más
+            # de 2 horas sin copia» mientras el almacén respondía 503 al listar.
             problemas.append({
                 "id": "copia_base",
-                "frase": "La última copia cifrada de la base en el almacén es "
-                + (f"del {base:%Y-%m-%d %H:%M} UTC" if base else "desconocida")
-                + ": más de 2 horas sin copia.",
+                "frase": "Las copias cifradas de la base no se pueden listar: el almacén no "
+                "responde y no se sabe de cuándo es la última.",
             })  # fmt: skip
+        else:
+            if base is None or ahora - base > MAX_SIN_COPIA:
+                problemas.append({
+                    "id": "copia_base",
+                    "frase": "La última copia cifrada de la base en el almacén es "
+                    + (f"del {base:%Y-%m-%d %H:%M} UTC" if base else "desconocida")
+                    + ": más de 2 horas sin copia.",
+                })  # fmt: skip
     archivo = ultima_copia_archivo(datos_seguimiento)
     if archivo is None or ahora - archivo > MAX_SIN_COPIA_ARCHIVO:
         horas = MAX_SIN_COPIA_ARCHIVO / timedelta(hours=1)
@@ -871,7 +892,39 @@ def persistentes(
         })  # fmt: skip
     memoria["abiertos"] = abiertos
     memoria["resueltos"] = resueltos
+    firmes += repetidos(abiertos, resueltos, ahora, {p["id"] for p in firmes})
     return firmes, observacion
+
+
+def repetidos(
+    abiertos: dict[str, Any], resueltos: list[dict[str, Any]], ahora: datetime, firmes: set[str]
+) -> list[dict[str, str]]:
+    """Los problemas que han aparecido más de `MAX_VUELTAS` veces en `VENTANA_VUELTAS` (las veces
+    que se arreglaron solos en ese tiempo y, si está abierto, la de ahora): cada uno como
+    `repetido_<problema>`, firme sin espera, hasta que deje de repetirse. No el que ya es
+    incidencia por sí mismo ahora (`firmes`): ese ya está a la vista."""
+    veces: dict[str, int] = {}
+    frases: dict[str, str] = {}
+    for resuelto in resueltos:
+        hasta = _instante(resuelto.get("hasta"))
+        if hasta is not None and ahora - hasta <= VENTANA_VUELTAS:
+            id_ = str(resuelto.get("id"))
+            veces[id_] = veces.get(id_, 0) + 1
+            frases[id_] = str(resuelto.get("frase") or "")
+    for id_, entrada in abiertos.items():
+        veces[id_] = veces.get(id_, 0) + 1
+        frases[id_] = str(entrada.get("frase") or "")
+    horas = VENTANA_VUELTAS / timedelta(hours=1)
+    return [
+        {
+            "id": f"{PREFIJO_REPETIDO}{id_}",
+            "frase": f"Un fallo que se repite: «{id_}» ha aparecido {n} veces en las últimas "
+            f"{horas:.0f} horas y se ha arreglado solo cada vez (los reintentos lo tapan). La "
+            f"última: {frases[id_]}",
+        }
+        for id_, n in sorted(veces.items())
+        if n > MAX_VUELTAS and id_ not in firmes
+    ]
 
 
 def _escribir(ruta: Path, datos: dict[str, Any]) -> None:
