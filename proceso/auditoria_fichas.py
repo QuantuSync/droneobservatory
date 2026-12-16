@@ -692,6 +692,9 @@ def fuentes_de_otro_pais(incidente: Documento) -> dict[str, list[str]]:
         pais = autoridades.pais_escrito(nombre)
         if pais is None or pais == pais_ficha:
             continue
+        if negacion.gestiona(nombre, incidente):
+            # Quien gestiona la instalación afectada habla de ella aunque sea de otro país.
+            continue
         suyas = [frases.get(i, "") for i in propias.get(nombre, [])] or list(frases.values())
         if not any(atribucion.menciona(frase, pais) for frase in suyas if frase):
             malas[nombre] = list(propias.get(nombre, []))

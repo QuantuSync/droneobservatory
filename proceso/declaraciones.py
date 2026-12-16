@@ -39,7 +39,10 @@ aplica.
 Una autoridad habla de su país: una declaración de una autoridad de otro país no
 cambia el incidente (el gobierno letón que dice que en Letonia no entró ningún dron
 no desmiente el derribo en Estonia). Las fichas anteriores no traen el país de la
-autoridad: sus declaraciones valen como antes.
+autoridad: sus declaraciones valen como antes. Salvo quien gestiona la instalación
+afectada (`negacion.gestiona`, desde el 16 de diciembre de 2026): la Marina de EE. UU.
+habla de su base de Sigonella aunque esté en Italia (EODI-2026-00937), y la USAF de la
+suya de Lakenheath (EODI-2026-00821).
 """
 
 import contextlib
@@ -1388,6 +1391,19 @@ def _transitar(incidente: Documento, destino: Estado, origen: Documento) -> None
         )
 
 
+def habla_de_lo_suyo(declaracion: dict[str, Any], incidente: Documento) -> bool:
+    """La autoridad que declara es del país del suceso (o no dice de cuál es), o gestiona la
+    instalación afectada aunque sea de otro país (`negacion.gestiona`): la Marina de EE. UU. en
+    Sigonella, la USAF en Lakenheath, la fuerza de la OTAN en Geilenkirchen. La de otro país que no
+    gestiona nada no cambia el incidente."""
+    pais = str(declaracion.get("pais") or "").strip().upper()
+    if not pais or pais == incidente["lugar"]["pais"]:
+        return True
+    return negacion.gestiona(
+        str(declaracion.get("autoridad") or ""), incidente, declaracion.get("categoria")
+    )
+
+
 def aplicar(
     incidente: Documento, declaraciones: Sequence[dict[str, Any]], enviadas: Sequence[str]
 ) -> Documento:
@@ -1397,10 +1413,9 @@ def aplicar(
     nuevas: list[tuple[dict[str, Any], Documento]] = []
     for numero, declaracion in enumerate(declaraciones, 1):
         noticia = por_enlace.get(enviadas[declaracion["fuente"] - 1])
-        pais = str(declaracion.get("pais") or "").strip().upper()
         if noticia is None:
             continue
-        if pais and pais != resultado["lugar"]["pais"]:
+        if not habla_de_lo_suyo(declaracion, resultado):
             continue
         nuevas.append((declaracion, fuente(declaracion, noticia, numero)))
     return _aplicar_nuevas(resultado, nuevas, por_enlace)
@@ -1423,8 +1438,7 @@ def aplicar_fuentes(
     nuevas = [
         (declaracion, fuente) for declaracion, fuente in pares
         if (fuente["id"] not in tiene or (declaracion["afirma"] == "autoria" and sin_autoria))
-        and str(declaracion.get("pais") or resultado["lugar"]["pais"]).strip().upper()
-        == resultado["lugar"]["pais"]
+        and habla_de_lo_suyo(declaracion, resultado)
     ]  # fmt: skip
     return _aplicar_nuevas(resultado, nuevas, por_enlace)
 

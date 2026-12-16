@@ -102,7 +102,8 @@
       "Kariuomen", "Bruņot", "Õhuvägi", "Honvédség", "Silahlı Kuvvetler", "Hava Kuvvetleri", "Forcat e Armatosura", "Ένοπλ", "Πολεμική Αεροπορία",
       "NATO", "OTAN", "SHAPE", "AIRCOM", "Navy", "Naval", "Marina Militare", "Armada", "Marine nationale", "Royal Air Force", "RAF", "USAF", "USAFE",
       "Fighter Wing", "Air Base Wing", "Air Refueling Wing", "Flygflottilj", "Airborne Early Warning", "Garnizoan", "Garrison", "Kommando",
-      "Carabinieri", "Koninklijke Marechaussee"
+      "Carabinieri", "Koninklijke Marechaussee", "Marina de EE", "Marina de (?:los )?Estados Unidos",
+      "Marina estadounidense", "Marina degli Stati Uniti", "Marine Corps", "Fuerza Aérea de"
     ],
     "policia": [
       "Polic", "Politi", "Poliți", "Poliţi", "Polizi", "Polizei", "Polis(?!h)", "Poliis", "Pólicia", "Polícia", "Rendőr", "Lögregl", "Полиц", "Поліц", "Милиц", "МВР", "MVR", "MUP",
