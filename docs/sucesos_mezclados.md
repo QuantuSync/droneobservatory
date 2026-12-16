@@ -283,3 +283,30 @@ cita y un dron, el inicio de las 19:20 hora alemana y el titular revisados), y E
 la noche del 15 al 16 de octubre de 2026 en Moldavia, por «The five drones entered Moldovan
 airspace over a little more than 17 hours on Thursday and Friday» (freemalaysiatoday.com), que
 suma el dron que cayó el viernes en Dondușeni, con ficha propia: se revisa el inicio con su cita.
+
+## A qué ficha lleva la dirección de una separada (16 de diciembre de 2026)
+
+Al separar, el identificador se queda con una parte y, si esa parte es el suceso de otra ficha, la
+separada se une a ella y su dirección redirige allí. Por defecto es la parte más temprana; con
+`conserva_parte` la revisión dice otra (EODI-2026-01002, 27 de noviembre de 2026). Repasadas todas
+las separaciones antiguas contra el titular con que se publicó cada una, dos llevaban al suceso
+equivocado y cinco daban «no existe»:
+
+| Dirección | Se publicó como | Llevaba a | Lleva a |
+|---|---|---|---|
+| EODI-2026-00072 | «Dron derriba NATO sobre Lituania tras cerrar el aeropuerto de Vilnius» (14 de septiembre de 2026) | EODI-2026-00007, el cierre del día 13 por una bandada de pájaros | EODI-2026-00179, el derribo |
+| EODI-2026-00218 | «Dron se estrella en Rumanía tras entrar en su espacio aéreo» (20 de agosto de 2026) | EODI-2026-00140, el dron derribado sobre Letonia el 14 | EODI-2026-00111, Tulcea |
+| EODI-2026-00185 | «Dron ruso derribado en el espacio aéreo de Lituania» (20 de mayo de 2026) | «no existe» | EODI-2026-00057 |
+| EODI-2026-00182 | «Cazas de la OTAN derriban un dron en el espacio aéreo de Lituania» | «no existe» | EODI-2026-00179 |
+| EODI-2025-00274 | «Dron ruso viola el espacio aéreo de Polonia durante ataque a Ucrania» | «no existe» | EODI-2025-00295 |
+| EODI-2025-00307 | «Avistamientos de drones sobre bases militares danesas» | «no existe» | EODI-2025-00309 |
+| EODI-2026-00220 | la alerta de drones que paró los trenes en el norte de Letonia | «no existe» | vuelve a publicarse (`reponer`): ninguna otra ficha cuenta su suceso |
+
+Las cinco que daban «no existe» las retiró la validación la noche del 13 al 14 de octubre de 2026
+(«pais: sin país del suceso»), recién separadas y sin que nadie lo decidiera. Una dirección
+publicada no puede dar «no existe»: desde hoy, la separada que quedó retirada sin una decisión
+(`retirar`) redirige a la ficha de su suceso si la revisión dice con qué parte se queda su
+dirección (`conserva_parte`) y esa parte es el suceso de una ficha viva (`coincide_con`). No da ni
+recibe fuentes (`recogida/revisados._redirigir_retirada`, `tests/test_separar_conserva.py`). Sin
+`conserva_parte`, o con una retirada decidida, no se toca: EODI-2025-00322 sigue retirada con su
+explicación.

@@ -102,6 +102,14 @@ letón; la web solo enseñaba el historial del estado.
   la web (nunca el motivo interno), la frase de una fuente pública, su medio y su enlace. Un cambio
   que ya cuenta una rectificación oficial (`presencia_historial`, con quién lo declara) la web no
   lo repite.
+- **El paso que da una revisión a mano cita la frase de esa revisión** (desde el 16 de diciembre
+  de 2026). Si la presencia cambió en un guardado anterior al que añadió la fuente revisada, el
+  paso quedaba con la frase que había entonces: en EODI-2026-01057 (Roskilde), el paso del 12 de
+  diciembre citaba la frase de la denuncia y no la del parte de la policía, «De to var i
+  besiddelse af drone.» («Los dos tenían un dron.»). Al publicar, el paso cuya regla es la
+  revisión toma la fuente de la cita revisada que afirma ese valor, con su frase, su traducción y
+  su enlace (`cambios_presencia.con_su_revision`, `decidir.presencia_revisada_con_cita`). Solo
+  cambia la cita: ni la fecha ni el valor del paso.
 - **Compatibilidad.** Solo se añade un campo: ningún campo de los JSON, el GeoJSON ni el CSV
   cambia de nombre ni desaparece (`tests/test_cambios_presencia.py` compara la lista de campos
   públicos con la del esquema 1.20.0, `tests/fixtures/campos_publicos_1_20_0.json`). El CSV no
