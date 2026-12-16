@@ -4938,6 +4938,44 @@
         "categoria": "fuerzas_armadas",
         "afirma": "drones"
       }
+    },
+    {
+      "revisado_el": "2026-12-16",
+      "incidente": "EODI-2026-00622",
+      "enlace": "https://gaceta.es/espana/marruecos-mira-ahora-ahora-a-melilla-y-eleva-la-tension-con-drones-junto-al-aeropuerto-de-la-ciudad-que-obligan-a-paralizar-el-trafico-aereo-20260925-0854/",
+      "medio": "gaceta.es",
+      "fecha": "2026-09-25",
+      "idioma": "es",
+      "frase": "Fuentes de la Guardia Civil han confirmado los incidentes y apuntan a que el dron podría corresponder a uno de los modelos de gran tamaño",
+      "comprobada": {
+        "fecha": "2026-12-16",
+        "en": "https://web.archive.org/web/20261019094745/https://gaceta.es/espana/marruecos-mira-ahora-ahora-a-melilla-y-eleva-la-tension-con-drones-junto-al-aeropuerto-de-la-ciudad-que-obligan-a-paralizar-el-trafico-aereo-20260925-0854/ (copia archivada del 19 de octubre de 2026; del primer suceso, el de esta ficha, dice además: «un dron fue localizado en la senda de aproximación a la pista 33 del aeropuerto de Melilla. […] La Guardia Civil confirmó entonces su presencia y alertó a la torre de control»; lo que la frase deja abierto es el modelo, no el dron)"
+      },
+      "declaracion": {
+        "autoridad": "Guardia Civil",
+        "pais": "ES",
+        "categoria": "policia",
+        "afirma": "drones"
+      }
+    },
+    {
+      "revisado_el": "2026-12-16",
+      "incidente": "EODI-2026-00668",
+      "enlace": "https://inewsgr.com/441/synechizoun-oi-tourkikes-voltes-sto-aigaio-machitika-kataskopeftiko-kai-drones-ston-elliniko-enaerio-choro.htm",
+      "medio": "inewsgr.com",
+      "fecha": "2026-10-22",
+      "idioma": "el",
+      "frase": "οι επτά αποδόθηκαν στα τουρκικά μη επανδρωμένα αεροσκάφη, σύμφωνα με το ΓΕΕΘΑ",
+      "comprobada": {
+        "fecha": "2026-12-16",
+        "en": "https://inewsgr.com/441/synechizoun-oi-tourkikes-voltes-sto-aigaio-machitika-kataskopeftiko-kai-drones-ston-elliniko-enaerio-choro.htm (original, leído el 16 de diciembre de 2026: «Από τις δέκα συνολικά παραβάσεις των Κανόνων Εναέριας Κυκλοφορίας, οι επτά αποδόθηκαν στα τουρκικά μη επανδρωμένα αεροσκάφη, σύμφωνα με το ΓΕΕΘΑ»; geetha.mil.gr responde 403)"
+      },
+      "declaracion": {
+        "autoridad": "ΓΕΕΘΑ",
+        "pais": "GR",
+        "categoria": "fuerzas_armadas",
+        "afirma": "drones"
+      }
     }
   ],
   "titulares": [
