@@ -399,12 +399,26 @@ class Espera:
 
     def motivos(self, id_: str, entrada: Documento, publicada: Documento | None) -> list[str]:
         """Por qué espera la versión de esa ficha (vacío si no le falta nada o se acabó el
-        plazo). Los enlaces sin copia se apuntan para pedirla aunque el plazo haya pasado."""
+        plazo). Los enlaces sin copia se apuntan para pedirla aunque el plazo haya pasado.
+
+        La copia que falta no retiene la versión que corrige una publicada que hoy no cumple la
+        regla (`publicada_no_cumple`): esperar la copia dejaría en la web, hasta un día más, el
+        desmentido o la descartada sin base o la localidad como objetivo que la versión nueva
+        quita. EODI-2026-01089 (Baia Mare) siguió «desmentido» por el alcalde toda la tarde del 16
+        de diciembre de 2026, con la versión corregida y traducida esperando la copia del
+        comunicado de mapn.ro, que Internet Archive no conseguía guardar (520). La copia se sigue
+        pidiendo; la traducción sí se espera siempre."""
         falta = faltas(entrada, publicada) if self.activa else {}
         if not falta:
             return []
         sin_copia = _sin_copia(entrada)
         self.enlaces.update({e: sin_copia.get(e, "") for e in falta.get(SIN_COPIA, [])})
+        if set(falta) == {SIN_COPIA} and publicada is not None and self.publicada_no_cumple(id_):
+            registro.info(
+                "%s sale sin esperar la copia de %d enlaces: su versión publicada no cumple la "
+                "regla", id_, len(falta[SIN_COPIA]),
+            )  # fmt: skip
+            return []
         desde = self.anterior.get(id_) or _iso(self.ahora)
         self.vigente[id_] = desde
         try:
@@ -417,6 +431,25 @@ class Espera:
             )
             return []
         return sorted(falta)
+
+    def publicada_no_cumple(self, id_: str) -> bool:
+        """Si la versión publicada de la ficha (su documento interno) no cumple hoy la regla de
+        quién desmiente o descarta ni la del objetivo (validaciones.errores_negacion y
+        errores_objetivo, las mismas del cerrojo y de las auditorías AN y AO)."""
+        from proceso import validaciones
+
+        try:
+            interno = self.almacen.publicado_interno([id_]).get(id_)
+            return bool(
+                interno
+                and (
+                    validaciones.errores_negacion(interno) or validaciones.errores_objetivo(interno)
+                )
+            )
+        except Exception as error:
+            # Sin poder comprobarlo, la versión espera su copia como las demás.
+            registro.warning("versión publicada de %s sin comprobar: %s", id_, str(error)[:200])
+            return False
 
     def anotar(self) -> None:
         """Guarda quién espera desde cuándo (solo si cambia) y deja los enlaces al servicio de
