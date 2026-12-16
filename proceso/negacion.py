@@ -171,16 +171,26 @@ def gestiona(
     de la instalación («NATO Airborne Early Warning & Control Force Geilenkirchen», «NAS
     Sigonella»), son unas fuerzas armadas y el objetivo es una base militar (la Marina de EE. UU.
     en Sigonella, la USAF en Lakenheath), o es el gestor de un aeropuerto y el objetivo es un
-    aeropuerto. Sin instalación afectada, nadie la gestiona."""
+    aeropuerto. Sin instalación afectada, nadie la gestiona. La policía, un ministerio o la
+    aviación civil no gestionan la instalación por llevar el nombre de su ciudad."""
     objetivo = (incidente or {}).get("objetivo") or {}
     if not objetivo.get("nombre") or politico(nombre):
         return False
+    # El nombre de la instalación en el de quien declara, si no es un organismo público de los
+    # competentes: la policía de Copenhague lleva el nombre de la ciudad, como su aeropuerto, y no
+    # lo gestiona.
     propias = _nombres_del_objetivo(incidente or {})
-    if propias & set(normalizar(str(nombre or "")).split()):
+    es_organismo = _competentes().search(str(nombre or "")) is not None
+    militar = categoria == "fuerzas_armadas" or _militares().search(str(nombre or "")) is not None
+    if (militar or not es_organismo) and propias & set(normalizar(str(nombre or "")).split()):
+        # También la unidad militar que lleva el nombre de la instalación («Naval Air Station
+        # Sigonella», «NATO Airborne Early Warning & Control Force Geilenkirchen»).
         return True
     escrito = " ".join([str(objetivo.get("nombre")), *_escritos_del_objetivo(incidente or {})])
-    militar = objetivo.get("categoria") in CATEGORIAS_MILITARES or _BASE_MILITAR.search(escrito)
-    if militar and (categoria == "fuerzas_armadas" or _militares().search(str(nombre or ""))):
+    de_militares = objetivo.get("categoria") in CATEGORIAS_MILITARES or _BASE_MILITAR.search(
+        escrito
+    )
+    if de_militares and militar:
         return True
     if objetivo.get("categoria") == "aeropuerto":
         return competencia.cede(str(nombre or ""), categoria)

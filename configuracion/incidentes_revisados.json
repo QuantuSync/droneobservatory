@@ -4919,6 +4919,25 @@
         "fecha": "2026-12-16",
         "en": "https://www.g4media.ro/seara-sub-alerta-un-balon-meteorologic-a-pus-in-miscare-avioanele-f-16-din-transilvania-pana-in-oltenia-mapn-infirma-prabusirea-unei-drone-in-maramures-explicatie-pentru-zgomotele-din-ploiesti-a.html (original, crónica de G4Media del 15 de diciembre de 2026: «Alerta, pornită inițial din Maramureș și Cluj, a fost extinsă succesiv în județele Hunedoara, Alba, Sibiu, Gorj, Mehedinți și Dolj»; copia en web.archive.org del 16 de diciembre)"
       }
+    },
+    {
+      "revisado_el": "2026-12-16",
+      "incidente": "EODI-2026-00937",
+      "enlace": "https://stripes.com/branches/navy/2026-11-23/drones-sigonella-iran-sicily-navy-23552110.html",
+      "medio": "stripes.com",
+      "fecha": "2026-11-23",
+      "idioma": "en",
+      "frase": "The UAS [unmanned aircraft systems] were actively monitored and did not impact base residents or critical infrastructure",
+      "comprobada": {
+        "fecha": "2026-12-16",
+        "en": "https://stripes.com/branches/navy/2026-11-23/drones-sigonella-iran-sicily-navy-23552110.html (original, Stars and Stripes, 23 de noviembre de 2026: «The drones were detected late Friday near Naval Air Station Sigonella on the Italian island of Sicily, Cmdr. Laura Stegherr, a U.S. Naval Forces Europe-Africa spokeswoman, said in a statement»)"
+      },
+      "declaracion": {
+        "autoridad": "U.S. Naval Forces Europe-Africa",
+        "pais": "US",
+        "categoria": "fuerzas_armadas",
+        "afirma": "drones"
+      }
     }
   ],
   "titulares": [
@@ -14905,6 +14924,19 @@
       "enlace": "https://ilgazzettino.it/esteri/guerra_ucraina_russia_diretta_oggi_18_settembre_2026-9770957.html",
       "pais": "DK",
       "motivo": "la instalación es la embajada de Estados Unidos en Copenhague, cuya zona cerró la policía; la ficha llevaba como objetivo «Copenhagen», que es la ciudad y no una instalación (la cita es la del conjunto de referencia)"
+    },
+    {
+      "revisado_el": "2026-12-16",
+      "incidente": "EODI-2026-00937",
+      "campo": "drones",
+      "valor": {
+        "min": 3,
+        "max": 3
+      },
+      "cita": "Three drones spotted near a strategic Navy air hub in Italy",
+      "enlace": "https://stripes.com/branches/navy/2026-11-23/drones-sigonella-iran-sicily-navy-23552110.html",
+      "pais": "IT",
+      "motivo": "la Marina de EE. UU., que gestiona la base, cuenta tres drones (la frase de Stars and Stripes acaba «… did not harm military personnel or damage facilities, the Navy said Monday»); la ficha tenía uno, el que la prensa italiana situó sobre la pista («un drone non autorizzato è stato avvistato sopra la pista», zazoom.it)"
     }
   ]
 }

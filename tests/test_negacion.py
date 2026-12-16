@@ -196,6 +196,75 @@ def test_quien_gestiona_la_instalacion_afectada_puede_negar(
     assert negacion.por_que_no_vale("There was no drone", autoridad, ficha) is None
 
 
+SIGONELLA = "The UAS [unmanned aircraft systems] were actively monitored and did not impact base residents or critical infrastructure"
+
+
+def _sigonella(con_base: bool = True) -> tuple[Documento, list[str]]:
+    """EODI-2026-00937 como estaba: notificada, con la noticia de Stars and Stripes y, si se pide,
+    la base de Sigonella como instalación afectada."""
+    ficha = _recien_extraida(CASO["desmentida"]["fuentes"][0])
+    noticia = ficha["fuentes"][0]
+    noticia.update(
+        medio="stripes.com", idioma="en",
+        enlace="https://stripes.com/branches/navy/2026-11-23/drones-sigonella-iran-sicily-navy-23552110.html",
+        frase_origen="near Naval Air Station Sigonella on the Italian island of Sicily",
+    )  # fmt: skip
+    ficha["lugar"] = {"pais": "IT", "nivel": "instalacion", "suceso": "Base aerea di Sigonella"}
+    if con_base:
+        ficha["objetivo"] = {
+            "categoria": "aeropuerto",
+            "nombre": "Base aerea di Sigonella",
+            "oaci": "LICZ",
+        }
+    return ficha, [noticia["enlace"]]
+
+
+def test_la_marina_de_eeuu_habla_de_su_base_de_sigonella() -> None:
+    # EODI-2026-00937 (20/11/2026): la frase es de la Marina de EE. UU., autoridad de otro país
+    # que el del lugar (Italia), y la extracción la descartaba. Gestiona la base: vale.
+    de_la_marina = [{
+        "afirma": "drones", "autoridad": "U.S. Naval Forces Europe-Africa", "pais": "US",
+        "categoria": "fuerzas_armadas", "frase": SIGONELLA, "fuente": 1,
+    }]  # fmt: skip
+    ficha, enviadas = _sigonella()
+    assert declaraciones.habla_de_lo_suyo(de_la_marina[0], ficha)
+    resultado = decidir.aplicar(declaraciones.aplicar(ficha, de_la_marina, enviadas))
+    assert resultado["estado"]["actual"] == "confirmado"
+    assert resultado["presencia_dron"] == "confirmada"
+    # La auditoría Y (autoridad de otro país sin frase que lo nombre) tampoco la señala.
+    assert auditoria_fichas.autoridades_de_otro_pais(resultado) == []
+    # Sin la base como instalación afectada, la autoridad de otro país sigue sin cambiar nada: ni
+    # la Marina de EE. UU. sobre un pueblo de Sicilia, ni otro gobierno sobre la base.
+    sin_base, enviadas = _sigonella(con_base=False)
+    assert not declaraciones.habla_de_lo_suyo(de_la_marina[0], sin_base)
+    igual = declaraciones.aplicar(sin_base, de_la_marina, enviadas)
+    assert igual["estado"]["actual"] == "notificado" and igual["presencia_dron"] == "no_confirmada"
+    de_otro_gobierno = [{**de_la_marina[0], "autoridad": "Gobierno de Letonia", "pais": "LV",
+                         "categoria": "gobierno"}]  # fmt: skip
+    ficha, enviadas = _sigonella()
+    assert not declaraciones.habla_de_lo_suyo(de_otro_gobierno[0], ficha)
+    assert (
+        declaraciones.aplicar(ficha, de_otro_gobierno, enviadas)["estado"]["actual"] == "notificado"
+    )
+
+
+def test_la_usaf_en_lakenheath_habla_pero_no_afirma_el_dron() -> None:
+    # EODI-2026-00821 (13/11/2026): la USAF gestiona RAF Lakenheath y su declaración vale, pero
+    # solo dice que respondió a una sospecha: el suceso queda confirmado y el dron, sin confirmar.
+    ficha, enviadas = _sigonella()
+    ficha["lugar"] = {"pais": "GB", "nivel": "instalacion", "suceso": "RAF Lakenheath"}
+    ficha["objetivo"] = {"categoria": "aeropuerto", "nombre": "RAF Lakenheath", "oaci": "EGUL"}
+    de_la_usaf = [{
+        "afirma": "incidente", "autoridad": "US Air Force", "pais": "US",
+        "categoria": "fuerzas_armadas", "fuente": 1,
+        "frase": "US Air Force personnel at the RAF Lakenheath base in Britain responded to \"suspected unauthorised drone activity\" on Friday evening",
+    }]  # fmt: skip
+    assert declaraciones.habla_de_lo_suyo(de_la_usaf[0], ficha)
+    resultado = decidir.aplicar(declaraciones.aplicar(ficha, de_la_usaf, enviadas))
+    assert resultado["estado"]["actual"] == "confirmado"
+    assert resultado["presencia_dron"] == "no_confirmada"
+
+
 def test_sin_instalacion_afectada_el_gestor_no_basta() -> None:
     # El gestor de un aeropuerto no puede negar lo que pasa fuera de él, ni un alcalde gestiona
     # la base de su pueblo.
@@ -205,6 +274,13 @@ def test_sin_instalacion_afectada_el_gestor_no_basta() -> None:
     )
     base = _con_objetivo("base_militar", "NATO Air Base Geilenkirchen", "DE")
     assert not negacion.puede_negar("Bürgermeister von Geilenkirchen", base)
+    # La policía de una ciudad lleva su nombre, como el aeropuerto, y no lo gestiona: la de otro
+    # país sigue sin cambiar el incidente.
+    kastrup = _con_objetivo("aeropuerto", "Københavns Lufthavn", "DK", oaci="EKCH")
+    assert not negacion.gestiona("Københavns Politi", kastrup)
+    assert negacion.gestiona("Københavns Lufthavne", kastrup)
+    sueca = {"autoridad": "Københavns Politi", "pais": "SE", "categoria": "policia"}
+    assert not declaraciones.habla_de_lo_suyo(sueca, kastrup)
 
 
 # --- La extracción ----------------------------------------------------------------------------
