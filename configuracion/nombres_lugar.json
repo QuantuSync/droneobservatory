@@ -2339,6 +2339,14 @@
       "es": "Cuartel de los Dragones de Jutlandia, Holstebro",
       "en": "Jutland Dragoons barracks, Holstebro"
     },
+    "USA's ambassade i København": {
+      "es": "Embajada de Estados Unidos en Copenhague",
+      "en": "United States Embassy in Copenhagen",
+      "sitio": {
+        "es": "Copenhague",
+        "en": "Copenhagen"
+      }
+    },
     "Centro Penitenciario Sevilla I": {
       "es": "Centro penitenciario Sevilla I",
       "en": "Sevilla I prison",
