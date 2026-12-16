@@ -251,7 +251,6 @@ def test_la_retirada_por_decision_o_sin_conserva_parte_se_queda_retirada(
     [
         # Llevaban a la ficha de otra parte (el fallo de 01002).
         ("EODI-2026-00072", "EODI-2026-00179"),
-        ("EODI-2026-00218", "EODI-2026-00111"),
         # Retiradas la noche del 13 al 14 de octubre de 2026: daban «no existe».
         ("EODI-2026-00185", "EODI-2026-00057"),
         ("EODI-2026-00182", "EODI-2026-00179"),
@@ -273,3 +272,50 @@ def test_la_alerta_de_los_trenes_de_letonia_vuelve_a_publicarse() -> None:
     # EODI-2026-00220, retirada aquella noche, no tiene otra ficha de su suceso: se repone.
     datos = json.loads((RAIZ / "configuracion" / "incidentes_revisados.json").read_text("utf-8"))
     assert "EODI-2026-00220" in {r["incidente"] for r in datos["reponer"]}
+
+
+def test_ninguna_parte_coincide_con_una_ficha_que_redirige_a_otra() -> None:
+    """`coincide_con` nombra la ficha viva del suceso. La separación de EODI-2026-00130 daba por
+    ficha del dron de Lituania a EODI-2026-00185, retirada; al redirigirla a EODI-2026-00057, la
+    unión de esa parte quería darle la vuelta (00057 dentro de 00185) en cada pasada: ensayo del
+    16 de diciembre de 2026."""
+    datos = json.loads((RAIZ / "configuracion" / "incidentes_revisados.json").read_text("utf-8"))
+    redirigen = {
+        r["incidente"]: r["partes"][revisados.conservada(r)].get("coincide_con")
+        for r in datos["separar"]
+        if r.get("conserva_parte") is not None
+    }
+    mal = [
+        (r["incidente"], p["coincide_con"])
+        for r in datos["separar"]
+        for p in r["partes"]
+        if p.get("coincide_con") in redirigen and redirigen[p["coincide_con"]]
+    ]
+    assert mal == []
+
+
+def test_00218_sigue_con_la_union_revisada_que_dice_cual_es_su_suceso() -> None:
+    """EODI-2026-00218 no cambia: una unión revisada el 11 de noviembre de 2026 dice que son las
+    noticias del 20 de agosto con la conclusión del ejército letón y que su suceso es el de
+    EODI-2026-00140. Llevar su dirección a Tulcea juntaba las dos fichas en cada pasada."""
+    datos = json.loads((RAIZ / "configuracion" / "incidentes_revisados.json").read_text("utf-8"))
+    revision = next(r for r in datos["separar"] if r["incidente"] == "EODI-2026-00218")
+    assert "conserva_parte" not in revision
+    union = next(u for u in datos["unir"] if "EODI-2026-00218" in u["registros"])
+    assert union["conserva"] == "EODI-2026-00140"
+
+
+def test_con_la_direccion_en_otra_parte_las_fichas_siguen_relacionadas(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # La parte que tenía la dirección se queda sin registro propio: su ficha es la de su suceso
+    # y sigue relacionada con la de la otra parte (EODI-2026-00007 y EODI-2026-00179, de 00072).
+    almacen = Almacen.abrir()
+    _polonia(almacen)
+    _con_revision(monkeypatch, _revision(1))
+    revisados.separar(almacen, AHORA + timedelta(days=15), MODELOS)
+    rusa = almacen.incidente("EODI-2026-00903")
+    chelm = almacen.incidente("EODI-2026-00984")
+    assert rusa is not None and chelm is not None
+    assert "EODI-2026-00984" in {r["id"] for r in rusa.get("relacionados", [])}
+    assert "EODI-2026-00903" in {r["id"] for r in chelm.get("relacionados", [])}

@@ -1940,6 +1940,15 @@ def separar(
                 documento = _vivo(almacen, propio)
                 if documento is not None and documento["id"] not in vivos:
                     vivos.append(documento["id"])
+        if revision.get("conserva_parte") is not None:
+            # Con la dirección llevada a otra parte (`conserva_parte`), la parte que la tenía se
+            # queda sin registro propio: su ficha es la de su suceso (`coincide_con`) y sigue
+            # relacionada con las demás (EODI-2026-00007 y EODI-2026-00179, las dos de 00072).
+            for parte in revision["partes"]:
+                if parte.get("es_suceso", True) and parte.get("coincide_con"):
+                    documento = _vivo(almacen, str(parte["coincide_con"]))
+                    if documento is not None and documento["id"] not in vivos:
+                        vivos.append(documento["id"])
         nota = {"es": revision["motivo"]["es"], "en": revision["motivo"]["en"]}
         for uno in vivos:
             for otro in vivos:

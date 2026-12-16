@@ -168,7 +168,6 @@ separan 43:
 | EODI-2026-00203 | junta el dron que explota junto a Hîrbovăț al amanecer con un segundo dron que cruza Transnistria hasta Arionești y provoca el cierre del espacio aéreo | 2026-09-30T02:43Z (suceso, 19 fuentes); 2026-09-30 (suceso, 13 fuentes) |
 | EODI-2026-00204 | Juntaba el derribo del dron sobre Letonia con un dron estrellado en Rumanía y artículos de la guerra en Ucrania | 2026-08-14 (suceso, ya en EODI-2026-00219, 11 fuentes); 2026-08-14 (suceso, 1 fuentes); 2026-08-14 (no es un suceso, 2 fuentes) |
 | EODI-2026-00217 | Junta los derribos rumanos de drones de varios días de finales de julio con noticias sin suceso (producción de drones en EE. UU., Ucrania como aliado, jefe del Ejército checo) | 2026-07-26 (suceso, ya en EODI-2026-00316, 3 fuentes); 2026-07-27 (no es un suceso, 5 fuentes); 2026-07-27 (no es un suceso, 1 fuentes); 2026-07-28 (no es un suceso, 1 fuentes) |
-| EODI-2026-00218 | Junta el dron estrellado en Tulcea (20 ago 2026) con el dron derribado sobre Letonia el 14 ago | 2026-08-20 (suceso, 12 fuentes); 2026-08-14 (suceso, ya en EODI-2026-00310, 5 fuentes) |
 | EODI-2026-00220 | Juntaba la alerta por drones que paró los trenes en Letonia con una acusación política rusa sin suceso | 2026-05-19 (suceso, 1 fuentes); 2026-05-19 (no es un suceso, 1 fuentes) |
 | EODI-2026-00224 | Mezclaba el dron Shahed que cruzó Moldavia el 8 de septiembre con artículos sobre el plan de Ucrania de legalizar la pornografía para financiar drones. | 2026-09-08T13:20Z (suceso, 28 fuentes); 2026-09-09 (no es un suceso, 2 fuentes) |
 | EODI-2026-00225 | Juntaba el derribo de un dron en Rumanía por un F-18 español (16 de agosto de 2026) con artículos del ataque ucraniano con cientos de drones sobre Moscú. | 2026-08-16 (suceso, 4 fuentes); 2026-08-16 (no es un suceso, 3 fuentes) |
@@ -289,7 +288,7 @@ suma el dron que cayó el viernes en Dondușeni, con ficha propia: se revisa el 
 Al separar, el identificador se queda con una parte y, si esa parte es el suceso de otra ficha, la
 separada se une a ella y su dirección redirige allí. Por defecto es la parte más temprana; con
 `conserva_parte` la revisión dice otra (EODI-2026-01002, 27 de noviembre de 2026). Repasadas todas
-las separaciones antiguas contra el titular con que se publicó cada una, dos llevaban al suceso
+las separaciones antiguas contra el titular con que se publicó cada una, una llevaba al suceso
 equivocado y cinco daban «no existe»:
 
 | Dirección | Se publicó como | Llevaba a | Lleva a |
@@ -310,3 +309,14 @@ dirección (`conserva_parte`) y esa parte es el suceso de una ficha viva (`coinc
 recibe fuentes (`recogida/revisados._redirigir_retirada`, `tests/test_separar_conserva.py`). Sin
 `conserva_parte`, o con una retirada decidida, no se toca: EODI-2025-00322 sigue retirada con su
 explicación.
+
+EODI-2026-00218 no cambia: se publicó con el dron que se estrelló en Tulcea, pero una unión
+revisada el 11 de noviembre de 2026 dice que lo que quedó en ella son las noticias con la
+conclusión de las Fuerzas Armadas letonas y que su suceso es el de EODI-2026-00140. Llevar su
+dirección a la ficha de Tulcea hacía que esa unión juntara las dos fichas en cada pasada (ensayo
+de este día): la decisión revisada manda.
+
+`coincide_con` nombra siempre la ficha viva de ese suceso: la separación de EODI-2026-00130 daba
+por ficha de la alerta de Lituania a EODI-2026-00185 y ahora, a EODI-2026-00057. Y con la dirección
+llevada a otra parte, la ficha de la parte que la tenía sigue relacionada con las demás
+(EODI-2026-00007 y EODI-2026-00179).

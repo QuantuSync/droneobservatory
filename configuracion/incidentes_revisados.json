@@ -11031,7 +11031,7 @@
           "fecha": "2026-05-20",
           "pais": "LT",
           "descripcion": "Dron detectado en Lituania; los dirigentes lituanos son llevados a un lugar seguro, 20 de mayo de 2026",
-          "coincide_con": "EODI-2026-00185",
+          "coincide_con": "EODI-2026-00057",
           "fuentes": [
             "gdelt-cd6bb6052787dc97"
           ]
@@ -11463,11 +11463,6 @@
     },
     {
       "incidente": "EODI-2026-00218",
-      "conserva_parte": 0,
-      "conserva_motivo": {
-        "es": "La dirección de EODI-2026-00218 es la del dron que se estrelló en Tulcea la madrugada del 20 de agosto de 2026 (EODI-2026-00111): se publicó como «Dron se estrella en Rumanía tras entrar en su espacio aéreo», con el día 20 y en Rumanía. Llevaba a EODI-2026-00140, el dron derribado sobre Letonia el 14 de agosto. Revisado el 16 de diciembre de 2026.",
-        "en": "The address of EODI-2026-00218 is that of the drone that crashed in Tulcea in the early hours of 20 August 2026 (EODI-2026-00111): it was published as «Dron se estrella en Rumanía tras entrar en su espacio aéreo», dated the 20th and in Romania. It led to EODI-2026-00140, the drone shot down over Latvia on 14 August. Reviewed on 16 December 2026."
-      },
       "motivo": {
         "es": "Junta el dron estrellado en Tulcea (20 ago 2026) con el dron derribado sobre Letonia el 14 ago",
         "en": "Mixes the drone that crashed in Tulcea (20 Aug 2026) with the drone shot down over Latvia on 14 Aug"
@@ -11478,7 +11473,7 @@
           "fecha": "2026-08-20",
           "pais": "RO",
           "descripcion": "Dron entra en Rumanía y se estrella en zona deshabitada de Tulcea, madrugada del 20 ago 2026",
-          "coincide_con": "EODI-2026-00111",
+          "coincide_con": null,
           "fuentes": [
             "gdelt-fd05e71640dfd771",
             "gdelt-fd05e71640dfd771-declaracion-1",
