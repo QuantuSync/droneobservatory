@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 
 from almacen.base import Almacen
+from proceso import extraccion, protegido
 from recogida import revisados
 from tests.test_sucesos_mezclados import MODELOS, _fuente, _incidente
 
@@ -151,3 +152,124 @@ def test_una_separacion_nueva_dice_con_que_parte_se_queda() -> None:
         and r["partes"][revisados.conservada(r)].get("coincide_con")
     ]  # fmt: skip
     assert sin_decir == []
+
+
+# --- La separada que quedó retirada sin que nadie lo decidiera ---------------------------------
+
+RETIRADA = "EODI-2026-00185"
+SUYA = "EODI-2026-00057"
+
+
+def _lituania(almacen: Almacen, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    """Como estaba el 16 de diciembre de 2026: EODI-2026-00185 (el dron de Lituania del 20 de mayo
+    de 2026), separada el 13 de octubre y retirada esa noche por la validación («pais: sin país
+    del suceso»); el suceso lo cuenta EODI-2026-00057. Su dirección daba «no existe»."""
+    for id_, fuentes, inicio in (
+        (SUYA, [_fuente("l1", "https://a.lt/dronas", "2026-05-20T10:00:00Z", "dronas")],
+         "2026-05-20T00:00Z"),
+        ("EODI-2026-00130", [_fuente("e1", "https://b.ee/droon", "2026-05-19T10:00:00Z",
+                                     "droon")], "2026-05-19T00:00Z"),
+        (RETIRADA, [_fuente("v1", "https://voiceofvienna.org/x", "2026-05-21T08:30:00Z",
+                            "NATO intercepts drone")], "2026-05-21T00:00Z"),
+    ):  # fmt: skip
+        almacen.guardar_incidente(_incidente(id_, fuentes, inicio), AHORA, MODELOS)
+    # La retirada de aquella noche es anterior al cerrojo, que hoy no la dejaría pasar.
+    with monkeypatch.context() as entonces:
+        entonces.setattr(protegido, "modo", lambda ruta=None: protegido.OBSERVAR)
+        assert extraccion.retirar(almacen, RETIRADA, "pais: sin país del suceso", AHORA, MODELOS)
+    almacen.guardar_cursor(revisados.CURSOR_SEPARAR + RETIRADA, {
+        "fecha": "2026-10-13T20:17Z", "fuentes_conservadas": ["v1"],
+        "partes": [{"candidato": "CAND-NINGUNO-1", "vueltos": []},
+                   {"candidato": "CAND-NINGUNO-2", "vueltos": []}],
+    })  # fmt: skip
+    return {
+        "incidente": RETIRADA,
+        "conserva_parte": 0,
+        "conserva_motivo": {
+            "es": "Su dirección es la del dron del 20 de mayo", "en": "Its address",
+        },
+        "motivo": MOTIVO,
+        "partes": [
+            {"es_suceso": True, "fecha": "2026-05-20", "pais": "LT", "descripcion": "dron en LT",
+             "coincide_con": SUYA, "fuentes": ["x"]},
+            {"es_suceso": True, "fecha": "2026-05-19", "pais": "EE", "descripcion": "derribo",
+             "coincide_con": "EODI-2026-00130", "fuentes": ["v1"]},
+        ],
+    }  # fmt: skip
+
+
+def test_la_separada_retirada_sin_decision_redirige_a_la_ficha_de_su_suceso(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    almacen = Almacen.abrir()
+    revision = _lituania(almacen, monkeypatch)
+    retirada = almacen.incidente(RETIRADA)
+    assert retirada is not None and "retirado" in retirada
+    _con_revision(monkeypatch, revision)
+    despues = AHORA + timedelta(days=19)
+    revisados.unir_coincidentes(almacen, despues, MODELOS)
+    ahora = almacen.incidente(RETIRADA)
+    assert ahora is not None and "retirado" not in ahora
+    # Redirige a la ficha de su suceso, no a la del derribo de Estonia (la parte más temprana).
+    assert ahora["fusionado_en"] == SUYA
+    vigentes = [f for f in almacen.fusiones() if f["absorbido"] == RETIRADA and not f["revertida"]]
+    assert [f["destino"] for f in vigentes] == [SUYA]
+    assert vigentes[0]["motivo"].endswith("Su dirección es la del dron del 20 de mayo")
+    # No da ni recibe fuentes: las dos fichas siguen como estaban.
+    suya, estonia = almacen.incidente(SUYA), almacen.incidente("EODI-2026-00130")
+    assert suya is not None and {f["id"] for f in suya["fuentes"]} == {"l1"}
+    assert estonia is not None and "fusionado_en" not in estonia
+    assert {f["id"] for f in estonia["fuentes"]} == {"e1"}
+    # Otra pasada no cambia nada.
+    revisados.unir_coincidentes(almacen, despues + timedelta(hours=1), MODELOS)
+    assert almacen.incidente(RETIRADA)["fusionado_en"] == SUYA  # type: ignore[index]
+    assert len([f for f in almacen.fusiones() if f["absorbido"] == RETIRADA]) == 1
+
+
+def test_la_retirada_por_decision_o_sin_conserva_parte_se_queda_retirada(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # Sin `conserva_parte`, la revisión no dice adónde lleva: no se toca.
+    almacen = Almacen.abrir()
+    revision = _lituania(almacen, monkeypatch)
+    revision.pop("conserva_parte")
+    _con_revision(monkeypatch, revision)
+    revisados.unir_coincidentes(almacen, AHORA + timedelta(days=19), MODELOS)
+    assert "retirado" in almacen.incidente(RETIRADA)  # type: ignore[operator]
+    # Y la que retiró una decisión a mano («retirar») tampoco vuelve.
+    almacen = Almacen.abrir()
+    revision = _lituania(almacen, monkeypatch)
+    monkeypatch.setattr(revisados, "cargar", lambda *a, **k: {
+        "separar": [revision], "retirar": [{"incidente": RETIRADA, "motivo": MOTIVO}],
+    })  # fmt: skip
+    revisados.unir_coincidentes(almacen, AHORA + timedelta(days=19), MODELOS)
+    assert "retirado" in almacen.incidente(RETIRADA)  # type: ignore[operator]
+
+
+@pytest.mark.parametrize(
+    ("separada", "suceso"),
+    [
+        # Llevaban a la ficha de otra parte (el fallo de 01002).
+        ("EODI-2026-00072", "EODI-2026-00179"),
+        ("EODI-2026-00218", "EODI-2026-00111"),
+        # Retiradas la noche del 13 al 14 de octubre de 2026: daban «no existe».
+        ("EODI-2026-00185", "EODI-2026-00057"),
+        ("EODI-2026-00182", "EODI-2026-00179"),
+        ("EODI-2025-00274", "EODI-2025-00295"),
+        ("EODI-2025-00307", "EODI-2025-00309"),
+    ],
+)
+def test_las_separaciones_antiguas_dicen_adonde_lleva_su_direccion(
+    separada: str, suceso: str
+) -> None:
+    datos = json.loads((RAIZ / "configuracion" / "incidentes_revisados.json").read_text("utf-8"))
+    revision = next(r for r in datos["separar"] if r["incidente"] == separada)
+    assert revision["conserva_parte"] is not None
+    assert revision["conserva_motivo"]["es"] and revision["conserva_motivo"]["en"]
+    assert revision["partes"][revisados.conservada(revision)]["coincide_con"] == suceso
+
+
+def test_la_alerta_de_los_trenes_de_letonia_vuelve_a_publicarse() -> None:
+    # EODI-2026-00220, retirada aquella noche, no tiene otra ficha de su suceso: se repone.
+    datos = json.loads((RAIZ / "configuracion" / "incidentes_revisados.json").read_text("utf-8"))
+    assert "EODI-2026-00220" in {r["incidente"] for r in datos["reponer"]}

@@ -354,7 +354,11 @@ def test_un_suceso_antiguo_no_se_avisa() -> None:
 def test_la_configuracion_de_vilna() -> None:
     revision = next(r for r in revisados.cargar()["separar"] if r["incidente"] == "EODI-2026-00072")
     cierre, derribo = revision["partes"]
-    assert revisados.conservada(revision) == 0
+    # La dirección de 00072 se queda con el derribo (desde el 16 de diciembre de 2026): se publicó
+    # como «Dron derriba NATO sobre Lituania…», y con la parte más temprana llevaba al cierre del
+    # aeropuerto por una bandada de pájaros (tests/test_separar_conserva.py).
+    assert revisados.conservada(revision) == 1
+    assert revisados.conservada({**revision, "conserva_parte": None}) == 0
     assert cierre["coincide_con"] == "EODI-2026-00007"
     assert derribo["coincide_con"] == "EODI-2026-00179"
     assert set(cierre["fuentes"]) == {"gdelt-6c91f3d8c07ad7fa", "gdelt-cafe5ba5a861a635"}
