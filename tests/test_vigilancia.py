@@ -7,6 +7,7 @@ import os
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -447,6 +448,87 @@ def test_un_fallo_que_se_arregla_antes_de_la_espera_no_llega_a_incidencia(
     assert salud["problemas"] == []
     memoria = json.loads((secretos / "vigilancia.json").read_text(encoding="utf-8"))
     assert [(r["id"], r["incidencia"]) for r in memoria["resueltos"]] == [("seguimiento", False)]
+
+
+def test_un_fallo_que_vuelve_una_y_otra_vez_queda_como_incidencia_aunque_se_arregle(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """13 de diciembre de 2026: el almacén de Núremberg respondió 503 y 504 a ratos durante dos
+    horas. Cada problema se abría y se arreglaba solo antes de los 30 minutos, así que nada llegó
+    a incidencia por sí mismo, y las que abrió el vigía de fuera se cerraron solas en minutos.
+    Un mismo fallo que vuelve más de 3 veces en 24 horas queda abierto aunque se recupere."""
+    monkeypatch.setattr(vigilancia, "GRACIA", timedelta(minutes=30))
+    secretos, datos = preparar(tmp_path, AHORA, AHORA)
+
+    def pasada(momento: datetime, falla: bool) -> dict[str, Any]:
+        # Todo lo demás, al día en cada pasada: solo falla (o no) el servicio de las alertas.
+        for nombre, clave in (("seguimiento.json", "ultima_recepcion"), ("replica.json", "ultima"),
+                              ("alertas.json", "ultima_respuesta")):  # fmt: skip
+            (secretos / nombre).write_text(json.dumps({clave: _iso(momento)}), encoding="utf-8")
+        (datos / "copias" / "2026-10-07.json").write_text(
+            json.dumps({"objetos": {"neptun/x.gz": {"copiado": _iso(momento)}}}), encoding="utf-8"
+        )
+        sistema = Sistema(0, momento, [], alertas="failed" if falla else "active")
+        salud, _ = vigilancia.componer(momento, secretos, datos, tmp_path, sistema, lambda: momento)
+        return salud
+
+    def problemas(salud: dict[str, Any]) -> set[str]:
+        # Sin el disco del equipo que pasa la prueba, que no es de este caso.
+        return {p["id"] for p in salud["problemas"]} - {"disco"}
+
+    # Tres veces falla y se arregla a los 5 minutos: fallos sueltos, en observación y resueltos.
+    momento = AHORA
+    for _ in range(vigilancia.MAX_VUELTAS):
+        salud = pasada(momento, falla=True)
+        assert problemas(salud) == set()
+        assert "observacion_alertas" in {a["id"] for a in salud["avisos"]}
+        assert problemas(pasada(momento + timedelta(minutes=5), falla=False)) == set()
+        momento += timedelta(minutes=20)
+    # La cuarta vez en el día ya no es un fallo suelto: incidencia, sin esperar la media hora.
+    salud = pasada(momento, falla=True)
+    assert problemas(salud) == {"repetido_alertas"}
+    [repetido] = [p for p in salud["problemas"] if p["id"] == "repetido_alertas"]
+    assert "4 veces" in repetido["frase"] and "24 horas" in repetido["frase"]
+    # Se arregla otra vez, y la incidencia sigue abierta: eso es lo que los reintentos tapaban.
+    momento += timedelta(minutes=5)
+    assert problemas(pasada(momento, falla=False)) == {"repetido_alertas"}
+    assert problemas(pasada(momento + timedelta(hours=12), falla=False)) == {"repetido_alertas"}
+    # A las 24 horas sin repetirse se cierra sola, como las demás.
+    assert problemas(pasada(momento + timedelta(hours=24, minutes=10), falla=False)) == set()
+
+
+def test_el_fallo_que_ya_es_incidencia_no_sale_ademas_como_repetido() -> None:
+    ahora = AHORA
+    resueltos = [
+        {"id": "reserva", "frase": "x", "hasta": _iso(ahora - timedelta(hours=h))}
+        for h in (1, 2, 3)
+    ]
+    abiertos = {"reserva": {"desde": _iso(ahora), "frase": "La copia de reserva no está al día."}}
+    # Abierto y con tres vueltas antes: la cuarta. Si ya es firme por sí mismo, basta con ese.
+    assert vigilancia.repetidos(abiertos, resueltos, ahora, {"reserva"}) == []
+    [repetido] = vigilancia.repetidos(abiertos, resueltos, ahora, set())
+    assert repetido["id"] == "repetido_reserva"
+    assert repetido["frase"].endswith("La copia de reserva no está al día.")
+    # Lo de hace más de 24 horas no cuenta.
+    viejos = [{**r, "hasta": _iso(ahora - timedelta(hours=30))} for r in resueltos]
+    assert vigilancia.repetidos(abiertos, viejos, ahora, set()) == []
+
+
+def test_si_el_almacen_no_deja_listar_las_copias_no_se_dice_que_falten(tmp_path: Path) -> None:
+    # 13/12/2026: «La última copia cifrada… es desconocida: más de 2 horas sin copia» mientras el
+    # almacén respondía 503 al listado; las copias de las 05:35 y las 06:36 estaban hechas.
+    secretos, datos = preparar(tmp_path, AHORA, AHORA)
+    (secretos / "base_modo").write_text("disco\n", encoding="utf-8")
+
+    def sin_listar() -> datetime:
+        raise OSError("listado base/: GET 503")
+
+    sistema = Sistema(0, AHORA - timedelta(minutes=10), [])
+    salud, detalle = vigilancia.componer(AHORA, secretos, datos, tmp_path, sistema, sin_listar)
+    frases = [a["frase"] for a in (*salud["avisos"], *salud["problemas"]) if "copia" in a["id"]]
+    assert any("no se pueden listar" in f for f in frases)
+    assert not any("más de 2 horas sin copia" in f for f in frases)
+    assert any("GET 503" in linea for linea in detalle)
 
 
 def test_memoria_solo_avisa_por_la_propia() -> None:
