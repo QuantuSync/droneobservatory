@@ -363,7 +363,7 @@ def presencia_sin_quien(
     valor = ficha.get("presencia_dron")
     if valor not in rectificaciones.RECTIFICADOS or ficha.get("presencia_historial"):
         return None
-    if not auditoria_fichas.presencia_rebajada_sin_cierre(ficha):
+    if not auditoria_fichas.presencia_sin_paso(ficha):
         return None
     nuevo = copy.deepcopy(ficha)
     autoridad = _autoridad_de_la_presencia(ficha, texto_de, traducidas)

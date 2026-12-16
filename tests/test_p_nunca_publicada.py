@@ -75,7 +75,10 @@ def test_00847_tal_como_estaba_la_marca_la_p() -> None:
     ficha = _ficha()
     assert ficha["presencia_dron"] == rectificaciones.DESCARTADA
     assert "presencia_historial" not in ficha
-    assert _p(ficha)
+    # Sin el paso que dice quién y cuándo: la coherencia se lo escribe. La letra P ya no frena la
+    # que descarta la autoridad competente con su declaración (desde el 16 de diciembre de 2026,
+    # EODI-2026-01089), pero el paso se sigue escribiendo.
+    assert auditoria_fichas.presencia_sin_paso(ficha)
 
 
 def test_la_autoridad_con_su_frase_literal_da_el_paso_del_historial() -> None:

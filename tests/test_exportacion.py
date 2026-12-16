@@ -112,7 +112,7 @@ def test_fuentes_internas_no_se_publican() -> None:
 
 def test_historial_no_cita_fuentes_internas() -> None:
     documento = ejemplos.incidente_minimo()
-    documento["fuentes"].append(ejemplos.fuente("F3", "E", publica=False))
+    documento["fuentes"].append(ejemplos.autoridad_que_niega("F3", publica=False))
     documento["estado"]["historial"].append(
         {"estado": "desmentido", "fecha": instante("2025-11-05T10:00Z"), "fuente_id": "F3"}
     )
@@ -126,8 +126,9 @@ def test_historial_no_cita_fuentes_internas() -> None:
 
 def test_desmentido_sigue_visible_con_su_motivo() -> None:
     documento = ejemplos.incidente_minimo()
+    documento["fuentes"].append(ejemplos.autoridad_que_niega("F9"))
     documento["estado"]["historial"].append(
-        {"estado": "desmentido", "fecha": instante("2025-11-05T10:00Z"), "fuente_id": "F1"}
+        {"estado": "desmentido", "fecha": instante("2025-11-05T10:00Z"), "fuente_id": "F9"}
     )
     documento["estado"]["actual"] = "desmentido"
     documento["control"]["motivo_desmentido"] = "Eran aves"

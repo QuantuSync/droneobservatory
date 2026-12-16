@@ -546,11 +546,23 @@ def _o(incidente: Documento) -> bool:
 
 def _p(incidente: Documento) -> bool:
     # La rebajada cuyo historial no dice quién la rebajó ni cuándo (proceso/rectificaciones).
+    return _sin_paso(incidente, (decidir.DRONES_PROPIOS, decidir.DESCARTADA, "revision"))
+
+
+def presencia_sin_paso(incidente: Documento) -> bool:
+    """La rebajada sin el paso del historial que dice quién la rebajó y cuándo, para la coherencia
+    de las fichas que nunca se han publicado (correccion.presencia_sin_quien): a esas el paso se
+    les escribe aunque la declaración de la autoridad ya baste para que la letra P no frene la
+    ficha publicada (EODI-2026-00847, Chișinău: la AAC dentro de la noticia)."""
+    return _sin_paso(incidente, (decidir.DRONES_PROPIOS,))
+
+
+def _sin_paso(incidente: Documento, cerradas: tuple[str, ...]) -> bool:
     valor = incidente.get("presencia_dron")
     if valor not in rectificaciones.RECTIFICADOS:
         return False
     pasos = rectificaciones.pasos_de_valor(incidente)
-    if not pasos and _cerrada_por_su_autoridad(incidente):
+    if not pasos and _cerrada_por_su_autoridad(incidente, cerradas):
         return False
     ultimo = pasos[-1] if pasos else {}
     quien = ultimo.get("quien") or {}
@@ -562,7 +574,7 @@ def _p(incidente: Documento) -> bool:
     )
 
 
-def _cerrada_por_su_autoridad(incidente: Documento) -> bool:
+def _cerrada_por_su_autoridad(incidente: Documento, reglas: tuple[str, ...]) -> bool:
     """La descartada porque la autoridad dice que los drones eran suyos o estaban autorizados
     (decidir.DRONES_PROPIOS): su declaración ya dice quién la rebaja y cuándo (la fuente, con su
     fecha y el nombre de la autoridad). Sin esto, la puerta publicaba la versión anterior,
@@ -577,7 +589,7 @@ def _cerrada_por_su_autoridad(incidente: Documento) -> bool:
     if incidente.get("presencia_dron") != rectificaciones.DESCARTADA:
         return False
     decision = decidir.decidir_presencia(incidente)
-    if decision.regla not in (decidir.DRONES_PROPIOS, decidir.DESCARTADA, "revision"):
+    if decision.regla not in reglas:
         return False
     # La que descarta una autoridad con su declaración (también la de una cita revisada a mano:
     # «Piloţii de pe aeronavele F-16 au raportat un balon meteorologic, a precizat MApN»).

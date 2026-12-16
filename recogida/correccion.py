@@ -295,7 +295,7 @@ def sin_publicar(ctx: control_fichas.Contexto, resumen: Resumen) -> None:
         if almacen.esta_publicada(id_) or protegido._fijado_a_mano(ficha, "presencia_dron"):
             continue
         try:
-            if not auditoria_fichas.presencia_rebajada_sin_cierre(ficha):
+            if not auditoria_fichas.presencia_sin_paso(ficha):
                 continue
             if traducciones is None:
                 traducciones = almacen.traducciones()

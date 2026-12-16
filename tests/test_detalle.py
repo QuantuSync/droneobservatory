@@ -353,7 +353,11 @@ def test_presencia_con_confianza_baja_no_se_confirma() -> None:
 @pytest.mark.usefixtures("cerrojo_en_observar")
 def test_un_desmentido_solo_lo_revierte_una_autoridad_igual_de_fiable() -> None:
     desmentido = heathrow()
-    autoridad = {**noticia("politi-1"), "fiabilidad": "A", "es_autoridad": True, "credibilidad": 1}
+    autoridad = {
+        **noticia("politi-1"), "fiabilidad": "A", "es_autoridad": True, "credibilidad": 1,
+        # Desmiente quien puede (proceso/negacion.py): la policía.
+        "medio": "Metropolitan Police (declaración oficial citada en medio.example)",
+    }  # fmt: skip
     desmentido["fuentes"].append(autoridad)
     desmentido["estado"] = {
         "actual": "desmentido",

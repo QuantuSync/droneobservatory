@@ -12,6 +12,18 @@ def instante(valor: str, precision: str = "minuto") -> Documento:
     return {"valor": valor, "precision": precision}
 
 
+def autoridad_que_niega(id_: str = "F9", *, publica: bool = True) -> Documento:
+    """La declaración de una autoridad que puede desmentir (proceso/negacion.py): las Fuerzas
+    Armadas danesas, con una frase que no es provisional."""
+    return {
+        **fuente(id_, "A" if publica else "E", publica=publica, es_autoridad=True),
+        "medio": f"Forsvaret (declaración oficial citada en Medio {id_})",
+        # Posterior al suceso de los ejemplos: una fuente anterior al suceso no entra en la ficha.
+        "fecha": instante("2025-11-05T09:00Z"),
+        "frase_origen": "Der var ingen droner, det var fugle",
+    }
+
+
 def fuente(
     id_: str = "F1",
     fiabilidad: str = "A",
