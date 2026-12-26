@@ -701,14 +701,23 @@ def heredadas(destino: Documento, absorbido: Documento) -> tuple[Documento, list
     aunque su frase no repita el sitio («O dronă a survolat spațiul aerian al țării»,
     EODI-2026-00360). El artículo se mira entero, con sus declaraciones: una frase de la autoridad
     que no repite el sitio («The Finnish Air Force detected and began tracking…»,
-    EODI-2026-01131) es del mismo suceso que el artículo que la cita."""
+    EODI-2026-01131) es del mismo suceso que el artículo que la cita.
+
+    Tampoco pasa la declaración que pone en boca de una autoridad una frase que no es suya: el
+    control la quita (control_fichas.sin_declaraciones_ajenas) y volvía en cada recogida
+    (EODI-2026-00144 y EODI-2026-00937, el 26 de diciembre de 2026, auditoría K)."""
+    from proceso import declaraciones
+
     absorbido = _con_su_numero(destino, absorbido)
     ids = {f["id"] for f in destino["fuentes"]}
     comprobadas = relevancia.comprobadas(str(destino.get("id", ""))) | relevancia.comprobadas(
         str(absorbido.get("id", ""))
     )
     # El sitio se compara solo si hace falta: casi siempre no falta ninguna fuente.
-    faltan = [f for f in absorbido["fuentes"] if f["id"] not in ids]
+    faltan = [
+        f for f in absorbido["fuentes"]
+        if f["id"] not in ids and not declaraciones.atribuida_a_quien_no_habla(f)
+    ]  # fmt: skip
     if not faltan:
         return absorbido, []
     mismo = relevancia.mismo_sitio(destino, absorbido)
