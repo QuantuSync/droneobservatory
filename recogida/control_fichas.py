@@ -77,6 +77,7 @@ from proceso import (
     lugar_preciso,
     no_es_suceso,
     presencia,
+    protegido,
     rectificaciones,
     suceso,
     validaciones,
@@ -561,13 +562,14 @@ def unir(
 def reaplicar_uniones(
     almacen: Almacen, decisiones: dict[str, Documento], ahora: datetime, modelos: frozenset[str]
 ) -> int:
-    """Las uniones del control siguen hechas: si el que queda se volvió a extraer y perdió las
-    fuentes del unido, las recupera. Devuelve cuántas rehace.
+    """Las uniones siguen hechas: las que decidió el control y no lo están se rehacen, y cada ficha
+    que queda recupera las fuentes de las unidas que perdió al volver a extraerse
+    (`recuperar_heredadas`). Devuelve cuántas rehace.
 
-    También las del repaso de entrada (recogida/repaso_entrada.py), que unen por `unir` con su
-    decisión en otro control: se leen de las fusiones anotadas. EODI-2026-00038 (28 de octubre de
-    2026): unida a EODI-2026-00048 a las 18:54, se volvió a extraer a las 21:22 y perdió sus fuentes
-    con la declaración del primer ministro de Luxemburgo (auditoría L)."""
+    Las del repaso de entrada (recogida/repaso_entrada.py) unen por `unir` con su decisión en otro
+    control: se leen de las fusiones anotadas. EODI-2026-00038 (28 de octubre de 2026): unida a
+    EODI-2026-00048 a las 18:54, se volvió a extraer a las 21:22 y perdió sus fuentes con la
+    declaración del primer ministro de Luxemburgo (auditoría L)."""
     pares: dict[tuple[str, str], str | None] = {}
     for decision in decisiones.values():
         if una_union(decision):
@@ -594,18 +596,63 @@ def reaplicar_uniones(
                     continue
                 if unir(almacen, conserva, propio, motivo, ahora, modelos) is not None:
                     rehechas += 1
-                continue
-            if une["fusionado_en"] != conserva_id:
-                continue
-            tiene = {f["id"] for f in conserva["fuentes"]}
-            if any(f["id"] not in tiene for f in propio.get("fuentes", [])):
-                nuevo, _ = incidentes.absorber(conserva, propio, ahora)
-                almacen.guardar_incidente(nuevo, ahora, modelos)
-                rehechas += 1
         except Exception as error:
             # Cada unión, aislada: una que no se puede rehacer no corta las demás ni el control.
             registro.warning("unión %s→%s sin rehacer: %s", une_id, conserva_id, repr(error)[:200])
-    return rehechas
+    return rehechas + recuperar_heredadas(almacen, ahora, modelos)
+
+
+def recuperar_heredadas(almacen: Almacen, ahora: datetime, modelos: frozenset[str]) -> int:
+    """Cada ficha que queda, con todo lo de las que tiene unidas, directas o encadenadas: volver a
+    extraerla la rehace solo con las noticias de su candidato y las heredadas se iban. Devuelve
+    cuántas fichas cambian.
+
+    Hasta el 26 de diciembre de 2026 solo lo hacían las uniones del control: las de la regla y las
+    revisadas a mano perdían sus fuentes en la primera reextracción (258 fuentes de 41 fichas
+    publicadas: 26 del cierre de Múnich del 30 de mayo, EODI-2026-00065; 47 de los siete drones de
+    Moldavia del 17 de noviembre, EODI-2026-00864). Lo que una revisión quitó o separó no vuelve
+    (Almacen.guardar_incidente, suceso.es_de_otra_parte), ni una declaración que el filtro dejó como
+    no oficial (extraccion.sin_oficiales_del_filtro)."""
+    from proceso.extraccion import sin_oficiales_del_filtro
+
+    enlaces = almacen.enlaces_de_fusion()
+    por_raiz: dict[str, list[str]] = {}
+    for id_ in sorted(enlaces):
+        por_raiz.setdefault(protegido.raiz_de(id_, enlaces), []).append(id_)
+    cambiadas = 0
+    for raiz, unidas in por_raiz.items():
+        try:
+            queda = almacen.incidente(raiz)
+            if queda is None or not incidentes.activo(queda):
+                continue
+            nuevo, aportan = queda, {}
+            for id_ in unidas:
+                unida = almacen.incidente(id_)
+                if unida is None or "retirado" in unida:
+                    continue
+                propio = {k: v for k, v in unida.items() if k != "fusionado_en"}
+                propio["fuentes"] = [
+                    f for f in propio["fuentes"] if not suceso.es_de_otra_parte(f, queda)
+                ]
+                if not incidentes.heredadas(nuevo, propio)[1]:
+                    continue
+                nuevo, aportadas = incidentes.absorber(nuevo, propio, ahora)
+                # La unión directa de la raíz por la que llegan: al deshacerla se van con ella.
+                rama = id_
+                while enlaces[rama] != raiz:
+                    rama = enlaces[rama]
+                aportan.setdefault(rama, []).extend(aportadas)
+            if not aportan:
+                continue
+            nuevo = sin_oficiales_del_filtro(almacen, nuevo, queda)
+            if almacen.guardar_incidente(nuevo, ahora, modelos):
+                cambiadas += 1
+                for rama, aportadas in aportan.items():
+                    almacen.ampliar_fusion(rama, aportadas)
+        except Exception as error:
+            # Cada ficha, aislada, como las uniones.
+            registro.warning("%s sin recuperar lo heredado: %s", raiz, repr(error)[:200])
+    return cambiadas
 
 
 def una_union(decision: Documento) -> bool:
@@ -3334,7 +3381,7 @@ DIAS_AUDITORIA = 3
 def auditoria_del_dia(almacen: Almacen, ahora: datetime, anterior: Documento) -> Documento:
     """Los recuentos de la auditoría de las fichas vigentes, por día (el último de cada día) y los
     identificadores de ahora. Un fallo de la auditoría no para el control: queda lo de antes."""
-    from proceso import auditoria_fichas, protegido
+    from proceso import auditoria_fichas
 
     try:
         desde = (ahora - timedelta(hours=auditoria_fichas.HORAS_OSCILA)).strftime(
@@ -3368,7 +3415,6 @@ def cerrojo_del_dia(almacen: Almacen, ahora: datetime, auditoria: Documento) -> 
     vigilancia: los cambios retenidos de cada día («ficha dato»), los fallos del cerrojo en 24 horas
     y las fichas de las comprobaciones de protección de la auditoría."""
     from exportacion import puerta
-    from proceso import protegido
 
     desde = coste.dia(ahora - timedelta(days=DIAS_AUDITORIA))
     dias: dict[str, list[str]] = {}

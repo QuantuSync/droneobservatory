@@ -81,6 +81,7 @@ from urllib.parse import urlsplit
 
 from esquema import Documento
 from proceso import alertas_zona, autoridades, fechas, fronteras
+from proceso import hecho as clase_de_hecho
 from proceso.noticias import filtro, normalizar
 
 if TYPE_CHECKING:
@@ -93,6 +94,7 @@ MISMO, DISTINTOS, EXPERTO, AJENAS = "mismo", "distintos", "experto", "ajenas"
 # Las reglas firmes (el nombre que queda en las decisiones y en los registros).
 REGLA_REVISION = "revision"
 REGLA_PAISES = "paises_distintos"
+REGLA_TIPOS = "tipos_distintos"
 REGLA_RESUMEN = "resumen_de_la_misma_noche"
 REGLA_INCURSION = "misma_incursion_del_pais"
 REGLA_EXPERTO = "experto"
@@ -135,7 +137,9 @@ DEFINICION = (
     "noches distintas, «de nuevo», «otra vez», «un segundo ataque»), salvo la noche que cruza "
     "la medianoche; y, en la misma jornada y el mismo país, drones distintos en sitios u horas "
     "distintos que las fuentes cuentan por separado (otro dron horas después, otro aeropuerto, "
-    "otro barco). Una noticia que cuenta varios de esos (un balance de varias noches, un "
+    "otro barco); y, aunque coincidan el día y la zona, un ataque o impacto contra un barco, un "
+    "edificio o una instalación y una incursión en el espacio aéreo que no cuenta ese impacto. "
+    "Una noticia que cuenta varios de esos (un balance de varias noches, un "
     "resumen de dos países) no es un suceso nuevo: cada uno de los que cuenta es el suyo. La "
     "ficha hecha con una noticia así es del suceso de su país y de su jornada (el lugar y el día "
     "de la ficha), el mismo que el de otra ficha de ese país y esa jornada, aunque la noticia "
@@ -576,7 +580,7 @@ def fijar_automaticas(datos: dict[str, Any] | None) -> None:
         if isinstance(entradas, list):
             _automaticas[seccion] = [dict(e) for e in entradas if isinstance(e, dict)]
     for lector in (separaciones_distintas, pares_distintos, grupos_unidos_a_mano,
-                   partes_por_articulo, _fecha_revisada):  # fmt: skip
+                   partes_por_articulo, _articulos_que_no_son_suceso, _fecha_revisada):  # fmt: skip
         # Una prueba puede haber puesto otro lector en su lugar (sin caché).
         getattr(lector, "cache_clear", lambda: None)()
 
@@ -614,9 +618,15 @@ def grupos_unidos_a_mano(ruta: Path = REVISADOS) -> tuple[frozenset[str], ...]:
     return tuple(frozenset(g["registros"]) for g in datos.get("unir", []))
 
 
-def _articulo(fuente_id: str) -> str:
+MARCA_DECLARACION = "-declaracion-"
+
+
+def articulo_de(fuente_id: str) -> str:
     """El artículo de una fuente: una declaración citada en él («…-declaracion-2») es del mismo."""
-    return fuente_id.partition("-declaracion-")[0]
+    return fuente_id.partition(MARCA_DECLARACION)[0]
+
+
+_articulo = articulo_de
 
 
 @cache
@@ -636,6 +646,27 @@ def partes_por_articulo(ruta: Path = REVISADOS) -> dict[str, frozenset[tuple[str
             if len(partes) == 1:
                 por_articulo[articulo].add((revision["incidente"], next(iter(partes))))
     return {a: frozenset(p) for a, p in por_articulo.items()}
+
+
+@cache
+def _articulos_que_no_son_suceso(ruta: Path = REVISADOS) -> frozenset[str]:
+    """Los artículos que una separación dejó fuera de todo suceso (`es_suceso` falso) y ninguna
+    puso en una parte que lo es."""
+    fuera, dentro = set(), set()
+    for revision in revisiones(ruta).get("separar", []):
+        for parte in revision.get("partes", []):
+            destino = dentro if parte.get("es_suceso", True) else fuera
+            destino |= {_articulo(f) for f in parte.get("fuentes", [])}
+    return frozenset(fuera - dentro)
+
+
+def es_de_otra_parte(fuente: Documento, documento: Documento) -> bool:
+    """El artículo de la fuente es de otra parte de una separación revisada que la ficha (o de
+    ninguna: la revisión lo dejó fuera de todo suceso): la ficha no lo hereda de las que tiene
+    unidas."""
+    if _articulo(str(fuente.get("id", ""))) in _articulos_que_no_son_suceso():
+        return True
+    return de_partes_separadas({"fuentes": [fuente]}, documento)
 
 
 def partes_de_separacion(documento: Documento) -> frozenset[tuple[str, int]]:
@@ -1019,13 +1050,15 @@ def misma_incursion(a: Documento, b: Documento) -> bool:
 
 
 def separados(a: Documento, b: Documento) -> bool:
-    """Una revisión los separó o los dio por distintos (sucesos relacionados) o son cierres de
-    noches distintas: ni se unen solas ni se preguntan."""
+    """Una revisión los separó o los dio por distintos (sucesos relacionados), son cierres de
+    noches distintas o cuentan cosas de distinto tipo (un impacto y una incursión,
+    proceso/hecho.py): ni se unen solas ni se preguntan."""
     return (
         enlazados_como_relacionados(a, b)
         or separados_por_revision(a, b)
         or de_partes_separadas(a, b)
         or cierres_de_noches_distintas(a, b)
+        or clase_de_hecho.distintos(a, b) is not None
     )
 
 
@@ -1038,6 +1071,7 @@ def encajan(a: Documento, b: Documento) -> bool:
         not separados_por_revision(a, b)
         and not de_partes_separadas(a, b)
         and mismo_sitio(a, b)
+        and clase_de_hecho.distintos(a, b) is None
         and not cierres_de_noches_distintas(a, b)
         and not repite_un_cierre_anterior(primero, segundo)
         and misma_ventana(primero, segundo, estricta=True)
@@ -1081,6 +1115,9 @@ def veredicto(
     de_paises = paises_distintos(a, b, de_a, de_b)
     if de_paises is not None:
         return Veredicto(DISTINTOS, REGLA_PAISES, de_paises)
+    de_tipos = clase_de_hecho.distintos(a, b)
+    if de_tipos is not None:
+        return Veredicto(DISTINTOS, REGLA_TIPOS, de_tipos)
     de_la_noche = resumen_de_la_misma_noche(a, b)
     if de_la_noche is not None:
         return Veredicto(MISMO, REGLA_RESUMEN, de_la_noche)
@@ -1433,8 +1470,13 @@ def relato_de(ficha: Documento, otras: Iterable[Documento]) -> list[tuple[Docume
     shoot down») y EODI-2026-00888 (b92.net del 18/11, «tokom noći», el misil caído en Biržai),
     las tres de la noche del 10 al 11 de noviembre de 2026 en Lituania, EODI-2026-00792.
 
+    Un aviso a la población no es un relato (proceso/hecho.es_aviso): se da mientras pasa, así que
+    su suceso es del día de su nota. «The population of Tulcea received on Wednesday … a new
+    RO-ALERT» (EODI-2026-01154, 23 de diciembre de 2026) se unió a los drones del viernes 18
+    (EODI-2026-01093) porque las dos dicen Tulcea.
+
     Con varias anteriores posibles se dan todas (quien llama no une ninguna)."""
-    if not _activa(ficha) or not fecha_de_su_publicacion(ficha):
+    if not _activa(ficha) or not fecha_de_su_publicacion(ficha) or clase_de_hecho.es_aviso(ficha):
         return []
     propios = hechos(ficha)
     if not propios:
@@ -1524,7 +1566,7 @@ def mismo_suceso_posterior(registrado: Documento, nota: Documento) -> bool:
         regiones = [normalizar(str(d["lugar"].get("region", ""))) for d in (registrado, nota)]
         if all(regiones) and regiones[0] != regiones[1]:
             return False
-    if cierres_de_noches_distintas(registrado, nota):
+    if cierres_de_noches_distintas(registrado, nota) or clase_de_hecho.distintos(registrado, nota):
         return False
     # Se une sin preguntar: la misma jornada, no la de al lado (Lieja, los cierres del 8 y del 9
     # de noviembre de 2025).

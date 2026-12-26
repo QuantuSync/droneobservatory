@@ -935,17 +935,56 @@ def titulo_corregido(incidente: Documento) -> Documento:
     titulo = incidente.get("titulo") or {}
     pais = str((incidente.get("lugar") or {}).get("pais") or "") or None
     return {
-        i: _CATEGORIA_REPETIDA.sub(
-            lambda m: f"{m.group(1)} de",
-            _POSIBLE_REPETIDO.sub(
-                lambda m: m.group(0).split()[0],
-                corregir_texto(str(titulo[i]), _cambios(incidente, i), i, pais),
-            ),
+        i: sin_repetir(
+            corregir_texto(str(titulo[i]), _cambios(incidente, i), i, pais), i, incidente
         )
         if i in IDIOMAS and isinstance(titulo.get(i), str)
         else titulo.get(i)
         for i in titulo
     }
+
+
+# El nombre puesto en su sitio trae ya la categoría y la ciudad que el titular decía a su lado: «en
+# el aeropuerto Lotnisko Chopina de Varsovia» salía «en el aeropuerto aeropuerto de Varsovia-
+# Frédéric Chopin de Varsovia», y «Lotnisko Chopina airport in Warsaw», «Warsaw Chopin Airport
+# airport in Warsaw» (EODI-2026-01114, 20 de diciembre de 2026).
+_CATEGORIA_SEGUIDA = re.compile(
+    r"\b(aeropuerto|aeródromo|base|central|puerto|muelle|estación|terminal|prisión|refinería|"
+    r"airport|airfield|aerodrome|station|harbou?r|port|plant|prison|refinery|terminal|"
+    r"distrito|district|provincia|province|condado|county|región|region)\s+\1\b",
+    re.IGNORECASE,
+)
+
+
+def _sin_el_lugar_otra_vez(texto: str, idioma: str, lugares: Iterable[str]) -> str:
+    """El titular sin la ciudad puesta detrás de un nombre que ya la lleva («aeropuerto de
+    Varsovia-Frédéric Chopin de Varsovia», «Warsaw Chopin Airport in Warsaw»)."""
+    enlace = r"(?:de|en)" if idioma == "es" else r"(?:in|of|at)"
+    for lugar_ in lugares:
+        ciudad = re.escape(lugar_)
+        texto = re.sub(
+            rf"(\b{ciudad}\b(?:[ -][^\W\d_]\S*){{1,4}}?)\s+{enlace}\s+{ciudad}\b", r"\1", texto
+        )
+    return texto
+
+
+def _lugares_del_titular(incidente: Documento, idioma: str) -> list[str]:
+    """Los nombres de la localidad de la ficha, como los escribe esta versión y como los da la
+    fuente."""
+    lugar_ = incidente.get("lugar") or {}
+    escrito = lugar(lugar_.get("localidad"), str(lugar_.get("pais") or "")) or {}
+    formas = [escrito.get(idioma), nombre_base(str(lugar_.get("localidad") or ""))]
+    return [f for f in dict.fromkeys(formas) if f and len(f) >= 3]
+
+
+def sin_repetir(texto: str, idioma: str, incidente: Documento) -> str:
+    """El titular sin lo que repite un nombre al ponerlo en su sitio: la categoría («aeropuerto
+    aeropuerto de», «Airport airport», «aeropuerto del aeropuerto de»), «posible posible» y la
+    ciudad detrás de un nombre que ya la lleva."""
+    texto = _POSIBLE_REPETIDO.sub(lambda m: m.group(0).split()[0], texto)
+    texto = _CATEGORIA_REPETIDA.sub(lambda m: f"{m.group(1)} de", texto)
+    texto = _CATEGORIA_SEGUIDA.sub(lambda m: m.group(1), texto)
+    return _sin_el_lugar_otra_vez(texto, idioma, _lugares_del_titular(incidente, idioma))
 
 
 # --- Revisión de lo visible -----------------------------------------------------------------
@@ -957,6 +996,24 @@ def palabra_repetida(texto: str) -> str | None:
     «District district», «possible possible»."""
     encontrado = _REPETIDA.search(nfc(texto))
     return encontrado.group(1) if encontrado else None
+
+
+def titulo_repetido(titulo: str, incidente: Documento) -> str | None:
+    """Lo que repite un titular, o None: una palabra seguida de sí misma o la localidad de la
+    ficha dos veces, escrita como sea en cualquiera de los dos idiomas. Un titular así no se
+    publica (proceso/invariantes.py, I9). «Karlsruhe/Baden-Baden» es un nombre: el guion une."""
+    from proceso.noticias import normalizar
+
+    repetida = palabra_repetida(titulo)
+    if repetida is not None:
+        return repetida
+    texto = nfc(titulo)
+    for idioma in IDIOMAS:
+        for lugar_ in _lugares_del_titular(incidente, idioma):
+            nombre = re.escape(normalizar(lugar_))
+            if len(re.findall(rf"\b{nombre}\b", normalizar(texto))) > 1:
+                return lugar_
+    return None
 
 
 def problemas_texto(

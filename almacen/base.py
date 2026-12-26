@@ -2035,6 +2035,25 @@ class Almacen:
                  _json(instantanea) if instantanea is not None else None),
             )  # fmt: skip
 
+    def ampliar_fusion(self, absorbido: str, fuentes: Iterable[str]) -> None:
+        """Suma a la unión vigente de `absorbido` las fuentes que la ficha que queda ha vuelto a
+        recibir por ella: al deshacerla se van también (proceso/incidentes.revertir)."""
+        fila = self._conexion.execute(
+            "SELECT id, fuentes FROM fusiones WHERE absorbido = ? AND revertida = 0 "
+            "ORDER BY id DESC LIMIT 1",
+            (absorbido,),
+        ).fetchone()
+        if fila is None:
+            return
+        id_, antes = fila
+        ya = json.loads(antes)
+        nuevas = [f for f in fuentes if f not in ya]
+        if nuevas:
+            with self._conexion:
+                self._conexion.execute(
+                    "UPDATE fusiones SET fuentes = ? WHERE id = ?", (_json([*ya, *nuevas]), id_)
+                )
+
     def instantanea_de_fusion(self, absorbido: str) -> Documento | None:
         """La instantánea de la unión vigente de `absorbido`: la que guardó la unión o, en las
         anteriores al 10 de noviembre de 2026, la que se saca del historial de la ficha que queda

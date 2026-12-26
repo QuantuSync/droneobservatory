@@ -15,10 +15,12 @@ corren en la puerta de la publicación (cada recogida), en el ensayo y en la CI.
   definición da por el mismo suceso (proceso/suceso.del_mismo_suceso), y ninguna ficha con el
   pase del control parada por el candado de la publicación porque no se pudo unir a la suya
   (exportacion/puerta.candado).
+- I9: ningún titular publicado con una palabra repetida seguida ni con su localidad dos veces
+  (proceso/nombres_lugar.titulo_repetido).
 
-`de_ficha` es lo que la puerta mira de cada versión antes de dejarla entrar (I3); `comprobar` las
-mira todas sobre la base y lo publicado, sin escribir nada. `avisar` manda por el tema privado,
-una vez por ficha e invariante, lo que se rompe en producción."""
+`de_ficha` es lo que la puerta mira de cada versión antes de dejarla entrar (I3 e I9);
+`comprobar` las mira todas sobre la base y lo publicado, sin escribir nada. `avisar` manda por el
+tema privado, una vez por ficha e invariante, lo que se rompe en producción."""
 
 import contextlib
 import json
@@ -31,8 +33,8 @@ from esquema import Documento
 
 registro = logging.getLogger(__name__)
 
-I1, I2, I3, I4, I5, I6, I7, I8 = "I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8"
-TODAS = (I1, I2, I3, I4, I5, I6, I7, I8)
+I1, I2, I3, I4, I5, I6, I7, I8, I9 = "I1", "I2", "I3", "I4", "I5", "I6", "I7", "I8", "I9"
+TODAS = (I1, I2, I3, I4, I5, I6, I7, I8, I9)
 SIN_COMPROBAR = "invariantes"
 CURSOR = "invariantes"
 TITULO_AVISO = "EODI · Invariante rota"
@@ -44,10 +46,24 @@ MAX_IDS = 20
 
 
 def de_ficha(interno: Documento) -> list[str]:
-    """Las invariantes que rompe esta versión de la ficha y que la puerta no deja pasar: I3."""
+    """Las invariantes que rompe esta versión de la ficha y que la puerta no deja pasar: I3 e I9."""
     from proceso import decidir
 
-    return [I3] if decidir.distinto_de_su_revision(interno) else []
+    return [
+        *([I3] if decidir.distinto_de_su_revision(interno) else []),
+        *([I9] if titular_repetido(interno) else []),
+    ]
+
+
+def titular_repetido(interno: Documento) -> list[str]:
+    """I9: lo que repite el titular de la ficha tal como lo escribe la web, en cada idioma."""
+    from proceso import nombres_lugar
+
+    return [
+        f"{idioma} «{que}»"
+        for idioma, texto in nombres_lugar.titulo_corregido(interno).items()
+        if (que := nombres_lugar.titulo_repetido(str(texto or ""), interno)) is not None
+    ]
 
 
 def sin_fecha(documento: Documento) -> Documento:
@@ -326,6 +342,11 @@ def comprobar(almacen: Any, ahora: datetime) -> dict[str, list[str]]:
         I6: uniones_de_sucesos_distintos(almacen),
         I7: direcciones_a_otro_suceso(almacen, filas, base),
         I8: mismo_suceso_en_dos_fichas(almacen, filas, pase.vistos),
+        I9: sorted(
+            f"{i} {', '.join(repetidos)}"
+            for i in publicadas
+            if i in internos and (repetidos := titular_repetido(internos[i]))
+        ),
     }
 
 
@@ -343,6 +364,7 @@ def texto_aviso(invariante: str, que: str) -> str:
         I6: "unión de dos fichas que la definición da por sucesos distintos",
         I7: "dirección publicada que lleva a una ficha de otro suceso",
         I8: "el mismo suceso en dos fichas",
+        I9: "titular con una palabra o un lugar repetidos",
     }
     return f"{invariante} ({nombres.get(invariante, invariante)}): {que}"
 
