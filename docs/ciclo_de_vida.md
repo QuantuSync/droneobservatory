@@ -118,6 +118,22 @@ tarde del 16 de diciembre de 2026, con la versión corregida y traducida esperan
 comunicado de mapn.ro, que Internet Archive no conseguía guardar. La traducción sí se espera
 siempre y la copia se sigue pidiendo (`Espera.publicada_no_cumple`).
 
+Un enlace que cierra el paso a nuestro servidor (403) también se pide a Internet Archive, que lo lee
+desde los suyos: una vez por semana, detrás de los vivos, y como los demás si una ficha lo espera.
+Hasta el 26 de diciembre de 2026 no se pedía nunca (152 de los 254 enlaces publicados sin copia).
+Si el sitio tampoco responde a Internet Archive (códigos 520 a 527), falla ese enlace y la ronda
+sigue. No hay un segundo archivo: ese día archive.today no tenía copia de ninguno de 40 de esos
+enlaces y pide un CAPTCHA para guardar.
+
+### Ningún paso publicado se pierde
+
+El historial del estado que ya salió en la web solo crece (`proceso/historial_publicado.py`, desde
+el 26 de diciembre de 2026). Si la base quita un paso erróneo, la publicación lo conserva y añade
+otro que lo corrige, con su fecha, su motivo y su fuente. EODI-2026-01089 salió «desmentido» el 15
+de diciembre y el paso desapareció el 16. Los tres casos anteriores a la regla (01089, 00316 y
+00898) están en `configuracion/incidentes_revisados.json`, «historial_publicado». El historial de la
+presencia sale de una tabla que solo admite altas.
+
 ### Ninguna ficha retenida más de una recogida
 
 Desde el 19 de noviembre de 2026 (EODI-2026-00844 llevaba 87 horas retenida), lo que el filtro de

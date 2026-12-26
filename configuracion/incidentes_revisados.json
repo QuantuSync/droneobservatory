@@ -1,5 +1,5 @@
 {
-  "descripcion": "Correcciones revisadas a mano de incidentes concretos, que aplica recogida/revisados.py en la recogida horaria. «unir»: registros del mismo suceso que las reglas de fusión no juntan (noticias que vuelven semanas después, fechadas por su publicación); se funden en el que elige la regla de siempre (proceso/incidentes.destino_de) y la fusión lleva su motivo. «reextraer»: un incidente cuya ficha mezcló dos sucesos; su candidato se vuelve a extraer una vez. Si la ficha nueva vuelve a dar un lugar de «no_lugar» o una fecha anterior a «no_antes_de», el incidente se retira con el motivo: sus noticias siguen en el candidato y el suceso tiene otros registros. «separar»: un incidente que juntaba sucesos distintos (docs/sucesos_mezclados.md); cada fuente va al suceso del que habla (a los dos si cuenta los dos), el identificador se queda con el más temprano, los demás reciben uno nuevo por el camino normal de altas, lo que no es un suceso sale sin formar otro, la parte que ya tenía ficha se une a ella («coincide_con») y las fichas que quedan se enlazan como sucesos relacionados; con «distintos»: true, la regla de fusión no vuelve a juntar esas fichas y deshace la fusión que ya lo hizo. «distintos»: dos fichas que una revisión dio por sucesos distintos sin separar ninguna (docs/sucesos_mezclados.md); se enlazan como sucesos relacionados (con «separado_de» y el motivo), la unión que ya las juntó se deshace y ninguna unión automática (regla, control, filtro de entrada, repaso) las vuelve a juntar: queda como propuesta para revisar. «ubicaciones»: el lugar que da una autoridad; «otros_lugares» fija la lista entera, y vacía los quita. «reponer»: una ficha retirada porque no se sabía la fecha del suceso, cuya fecha da después otra fuente con una frase (en «datos», campo «inicio», con la cita): vuelve a publicarse una vez como nueva y pasa por el filtro de entrada.",
+  "descripcion": "Correcciones revisadas a mano de incidentes concretos, que aplica recogida/revisados.py en la recogida horaria. «unir»: registros del mismo suceso que las reglas de fusión no juntan (noticias que vuelven semanas después, fechadas por su publicación); se funden en el que elige la regla de siempre (proceso/incidentes.destino_de) y la fusión lleva su motivo. «reextraer»: un incidente cuya ficha mezcló dos sucesos; su candidato se vuelve a extraer una vez. Si la ficha nueva vuelve a dar un lugar de «no_lugar» o una fecha anterior a «no_antes_de», el incidente se retira con el motivo: sus noticias siguen en el candidato y el suceso tiene otros registros. «separar»: un incidente que juntaba sucesos distintos (docs/sucesos_mezclados.md); cada fuente va al suceso del que habla (a los dos si cuenta los dos), el identificador se queda con el más temprano, los demás reciben uno nuevo por el camino normal de altas, lo que no es un suceso sale sin formar otro, la parte que ya tenía ficha se une a ella («coincide_con») y las fichas que quedan se enlazan como sucesos relacionados; con «distintos»: true, la regla de fusión no vuelve a juntar esas fichas y deshace la fusión que ya lo hizo. «distintos»: dos fichas que una revisión dio por sucesos distintos sin separar ninguna (docs/sucesos_mezclados.md); se enlazan como sucesos relacionados (con «separado_de» y el motivo), la unión que ya las juntó se deshace y ninguna unión automática (regla, control, filtro de entrada, repaso) las vuelve a juntar: queda como propuesta para revisar. «ubicaciones»: el lugar que da una autoridad; «otros_lugares» fija la lista entera, y vacía los quita. «reponer»: una ficha retirada porque no se sabía la fecha del suceso, cuya fecha da después otra fuente con una frase (en «datos», campo «inicio», con la cita): vuelve a publicarse una vez como nueva y pasa por el filtro de entrada. «historial_publicado»: los pasos del estado que ya salieron en la web y se perdieron antes de la regla que lo impide (proceso/historial_publicado.py), con el que los corrige; se añaden solo al publicar.",
   "unir": [
     {
       "registros": [
@@ -5137,6 +5137,63 @@
         "pais": "FI",
         "categoria": "policia",
         "afirma": "sin_drones"
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-00484",
+      "enlace": "https://www.onalert.gr/ellinotourkika/aigaio-nees-paravaseis-kai-paraviaseis-tourkikon-uav-2/823906/",
+      "medio": "onalert.gr",
+      "fecha": "2026-10-04",
+      "idioma": "el",
+      "frase": "Όπως έγινε γνωστό από το ΓΕΕΘΑ, τα εν λόγω UAV αναγνωρίστηκαν και αναχαιτίστηκαν βάσει των διεθνών κανόνων, ακολουθώντας την πάγια πρακτική",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://www.onalert.gr/ellinotourkika/aigaio-nees-paravaseis-kai-paraviaseis-tourkikon-uav-2/823906/ (original; reproduce la nota del Estado Mayor del 4 de octubre de 2026: «ΜΕΜΟΝΩΜΕΝΑ : 2 UAV … ΠΑΡΑΒΑΣΕΙΣ : 3 ΠΑΡΑΒΙΑΣΕΙΣ : 6 … ΠΕΡΙΟΧΗ : Βορειοανατολικό και Κεντρικό Αιγαίο»; geetha.mil.gr responde 403)"
+      },
+      "declaracion": {
+        "autoridad": "ΓΕΕΘΑ",
+        "pais": "GR",
+        "categoria": "fuerzas_armadas",
+        "afirma": "drones"
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-00562",
+      "enlace": "https://www.emakedonia.gr/toyrkikes-prokliseis-sto-aighaio-4-paraviaseis-toy-ethnikou-enaerioy-choroy-apo-mi-epandromena-aeroskafi",
+      "medio": "emakedonia.gr",
+      "fecha": "2026-10-15",
+      "idioma": "el",
+      "frase": "Όπως διευκρινίζεται από το ΓΕΕΘΑ, δεν σημειώθηκαν εικονικές αερομαχίες (εμπλοκές). Όλα τα τουρκικά UAV αναγνωρίστηκαν και αναχαιτίστηκαν από τις ελληνικές δυνάμεις",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://www.emakedonia.gr/toyrkikes-prokliseis-sto-aighaio-4-paraviaseis-toy-ethnikou-enaerioy-choroy-apo-mi-epandromena-aeroskafi (original, 15 de octubre de 2026 a las 21:00: seis UAV, cuatro violaciones y 11 infracciones, los mismos datos que voria.gr; geetha.mil.gr responde 403)"
+      },
+      "declaracion": {
+        "autoridad": "ΓΕΕΘΑ",
+        "pais": "GR",
+        "categoria": "fuerzas_armadas",
+        "afirma": "drones"
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-00492",
+      "enlace": "https://www.army.md/ro/comunicate-de-presa/informeaza-25",
+      "medio": "army.md",
+      "fecha": "2026-10-07",
+      "idioma": "ro",
+      "frase": "Serviciul Operații Aeriene al Armatei Naționale informează despre un zbor neautorizat în spațiul aerian național, la ora 08:43",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://www.army.md/ro/comunicate-de-presa/informeaza-25 (nota original del ejército, 7 de octubre de 2026: el vuelo no autorizado de las 08:43, que salió a las 08:44 hacia Limanske; no dice que fuera un dron. Copia: https://web.archive.org/web/20261008054704/https://www.army.md/en/press-releases/inform-25)"
+      },
+      "declaracion": {
+        "autoridad": "Serviciul Operații Aeriene al Armatei Naționale",
+        "pais": "MD",
+        "categoria": "fuerzas_armadas",
+        "afirma": "incidente"
       }
     }
   ],
@@ -15259,6 +15316,125 @@
       "enlace": "https://actmedia.eu/daily/tulcea-a-new-ro-alert-message-regarding-a-possible-drone-incursion/123325",
       "pais": "RO",
       "motivo": "«on Wednesday, around 13:26» en la nota de actmedia.eu del jueves 24 de diciembre de 2026: el miércoles 23, a las 13:26 de Rumanía (revisado el 26 de diciembre de 2026)"
+    }
+  ],
+  "historial_publicado": [
+    {
+      "incidente": "EODI-2026-01089",
+      "motivo": "Salió desmentido del 15 al 16 de diciembre de 2026 y el paso se quitó del historial el 16 a las 12:34 UTC",
+      "pasos": [
+        {
+          "estado": "notificado",
+          "fecha": {
+            "valor": "2026-12-15T19:30Z",
+            "precision": "aproximada"
+          },
+          "fuente_id": "gdelt-0674fd9a714a124a"
+        },
+        {
+          "estado": "confirmado",
+          "fecha": {
+            "valor": "2026-12-15T19:30Z",
+            "precision": "aproximada"
+          },
+          "fuente_id": "gdelt-0674fd9a714a124a-declaracion-1"
+        },
+        {
+          "estado": "desmentido",
+          "fecha": {
+            "valor": "2026-12-15T19:30Z",
+            "precision": "aproximada"
+          },
+          "fuente_id": "gdelt-0674fd9a714a124a-declaracion-2"
+        },
+        {
+          "estado": "confirmado",
+          "fecha": {
+            "valor": "2026-12-16T12:34Z",
+            "precision": "minuto"
+          },
+          "fuente_id": "gdelt-0674fd9a714a124a-declaracion-1",
+          "motivo": {
+            "es": "corrección: el alcalde negaba que hubiera entrado un dron en el país, no la alerta, que el Ayuntamiento confirma",
+            "en": "correction: the mayor denied that any drone had entered the country, not the alert, which the city council confirms"
+          }
+        }
+      ]
+    },
+    {
+      "incidente": "EODI-2026-00316",
+      "motivo": "Salió atribuido el 27 de noviembre de 2026, de las 13:26 a las 15:32 UTC, y el paso se quitó del historial",
+      "pasos": [
+        {
+          "estado": "notificado",
+          "fecha": {
+            "valor": "2026-07-26T10:45Z",
+            "precision": "aproximada"
+          },
+          "fuente_id": "gdelt-24ef67a35c35e4c4"
+        },
+        {
+          "estado": "confirmado",
+          "fecha": {
+            "valor": "2026-07-26T10:45Z",
+            "precision": "aproximada"
+          },
+          "fuente_id": "gdelt-24ef67a35c35e4c4-declaracion-1"
+        },
+        {
+          "estado": "atribuido",
+          "fecha": {
+            "valor": "2026-07-26T10:45Z",
+            "precision": "aproximada"
+          },
+          "fuente_id": "gdelt-24ef67a35c35e4c4-declaracion-3"
+        },
+        {
+          "estado": "confirmado",
+          "fecha": {
+            "valor": "2026-11-27T15:32Z",
+            "precision": "minuto"
+          },
+          "fuente_id": "gdelt-24ef67a35c35e4c4-declaracion-1",
+          "motivo": {
+            "es": "corrección: la frase de la ministra de Exteriores habla de las incursiones rusas en general, no de este dron",
+            "en": "correction: the foreign minister's sentence refers to Russian incursions in general, not to this drone"
+          }
+        }
+      ]
+    },
+    {
+      "incidente": "EODI-2026-00898",
+      "motivo": "Salió confirmado del 2 al 12 de diciembre de 2026 y el paso se quitó del historial",
+      "pasos": [
+        {
+          "estado": "notificado",
+          "fecha": {
+            "valor": "2026-11-20T03:45Z",
+            "precision": "aproximada"
+          },
+          "fuente_id": "gdelt-9576e5d815c67a5e"
+        },
+        {
+          "estado": "confirmado",
+          "fecha": {
+            "valor": "2026-12-02T15:30Z",
+            "precision": "aproximada"
+          }
+        },
+        {
+          "estado": "notificado",
+          "fecha": {
+            "valor": "2026-12-12T12:23Z",
+            "precision": "minuto"
+          },
+          "fuente_id": "gdelt-9576e5d815c67a5e",
+          "motivo": {
+            "es": "corrección: la frase de la autoridad que lo confirmaba hablaba de otro suceso; ninguna confirma el de este aeropuerto",
+            "en": "correction: the authority's sentence that confirmed it was about another event; none confirms the one at this airport"
+          }
+        }
+      ]
     }
   ]
 }

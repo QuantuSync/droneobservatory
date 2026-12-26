@@ -267,3 +267,35 @@ def test_el_indice_caido_no_corta_la_ronda() -> None:
     for _ in range(aw.CORTES_PARA_PARAR + 1):
         assert internet.copia_cercana(ENLACE, AHORA, indice=True) is None
     assert internet.recuentos["indice_sin_respuesta"] == aw.CORTES_PARA_PARAR + 1
+
+
+def test_un_enlace_que_nos_cierra_el_paso_se_pide_una_vez_por_semana_y_detras_de_los_vivos() -> (
+    None
+):
+    # 26 de diciembre de 2026: 152 de los 254 enlaces publicados sin copia respondían 403 a este
+    # servidor y nunca se pedían; Internet Archive guardó el de zonebourse.com a la primera.
+    hace = AHORA - timedelta(hours=3)
+    bloqueado: dict[str, Any] = {"fecha": "2026-10-12T00:00:00Z", "buscada": _instante(hace),
+                 "comprobaciones": [_comprobacion(aw.BLOQUEADO, hace)]}  # fmt: skip
+    vivo: dict[str, Any] = {"fecha": "2026-10-01T00:00:00Z", "buscada": _instante(hace),
+            "comprobaciones": [_comprobacion(aw.VIVO, hace)]}  # fmt: skip
+    muerto = {**vivo, "comprobaciones": [_comprobacion(aw.FALLO, hace, aw.PORTADA)]}
+    estado: dict[str, dict[str, Any]] = {"https://a/b": bloqueado, "https://a/v": vivo,
+                                         "https://a/m": muerto}  # fmt: skip
+    assert aw.tareas(estado, AHORA).pedir == ["https://a/v", "https://a/b"]
+    pedido = _instante(AHORA - timedelta(days=2))
+    for entrada in (bloqueado, vivo):
+        entrada |= {"pedido": pedido, "pedidos": [pedido]}
+    assert aw.tareas(estado, AHORA).pedir == ["https://a/v"]
+    # El de una ficha que espera su copia para publicarse, como los vivos y antes que ellos.
+    bloqueado["espera"] = True
+    assert aw.tareas(estado, AHORA).pedir == ["https://a/b", "https://a/v"]
+
+
+def test_un_sitio_que_no_responde_a_internet_archive_no_corta_la_ronda() -> None:
+    internet, pedidas = _ia(lambda _u: (523, {}, b""))
+    for _ in range(aw.CORTES_PARA_PARAR + 1):
+        assert internet.pedir_archivo(ENLACE) is None
+    assert len(pedidas) == aw.CORTES_PARA_PARAR + 1
+    assert internet.recuentos["pedidos_fallidos"] == aw.CORTES_PARA_PARAR + 1
+    assert internet.recuentos["cortes"] == 0
