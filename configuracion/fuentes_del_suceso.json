@@ -1,5 +1,5 @@
 {
- "descripcion": "Fuentes publicadas antes del 2 de diciembre de 2026 que la letra AL marcaba (su cita no nombra el sitio ni el país de su ficha) y que, comprobadas una a una contra su página o, si la página no se pudo leer, contra su titular, hablan del suceso (proceso/relevancia.py). Las que no hablan de él se quitaron (configuracion/incidentes_revisados.json, «quitar_fuentes»). Por ficha, los identificadores de sus fuentes. El 12 de diciembre de 2026 se añadieron dos: la de EODI-2026-00085 que siguió a EODI-2026-00089 al unirse (adevarul.ro, los F-16 enviados tras los drones) y el comunicado del Ministerio de Defensa rumano de EODI-2026-01067 con su enlace escrito de otra forma (mapn.ro, 19512).",
+ "descripcion": "Fuentes publicadas antes del 2 de diciembre de 2026 que la letra AL marcaba (su cita no nombra el sitio ni el país de su ficha) y que, comprobadas una a una contra su página o, si la página no se pudo leer, contra su titular, hablan del suceso (proceso/relevancia.py). Las que no hablan de él se quitaron (configuracion/incidentes_revisados.json, «quitar_fuentes»). Por ficha, los identificadores de sus fuentes. El 12 de diciembre de 2026 se añadieron dos: la de EODI-2026-00085 que siguió a EODI-2026-00089 al unirse (adevarul.ro, los F-16 enviados tras los drones) y el comunicado del Ministerio de Defensa rumano de EODI-2026-01067 con su enlace escrito de otra forma (mapn.ro, 19512). El 26 de diciembre de 2026 se añadieron las que volvieron a sus fichas con lo heredado de las unidas y nombran el sitio en otra lengua o de otra forma («Monaco» es Múnich en italiano; «UK air base», Lakenheath).",
  "fichas": {
   "EODI-2025-00001": [
    "gdelt-187e9c8ba399964b",
@@ -266,7 +266,8 @@
   ],
   "EODI-2025-00209": [
    "gdelt-22312441cafe2386",
-   "gdelt-70d1ddaeda1b3464"
+   "gdelt-70d1ddaeda1b3464",
+   "gdelt-e9e01f88cbc019da"
   ],
   "EODI-2025-00221": [
    "gdelt-0ceaec8c3f7b7299",
@@ -380,7 +381,9 @@
    "gdelt-201ae877f0f8a16a"
   ],
   "EODI-2025-00314": [
+   "gdelt-22175a31760b884c",
    "gdelt-4d06377e452106f2",
+   "gdelt-5c273af13b63a667",
    "gdelt-6dd9020113c5d130",
    "gdelt-6fe58bc02a3f091b",
    "gdelt-ab0aeec7ac110080",
@@ -445,16 +448,29 @@
    "gdelt-55a66ea3995493c2"
   ],
   "EODI-2026-00065": [
+   "gdelt-062674b486d7c802",
    "gdelt-078e3253d62c50c1",
    "gdelt-18d9d368042f1b22",
    "gdelt-222e2bb2e734c225",
+   "gdelt-235b6cc7ad22be8d",
    "gdelt-23ce78b17b475507",
    "gdelt-25a6ef6ed296b557",
    "gdelt-32f3c9e69e665cba",
+   "gdelt-3375d01278c128d5",
+   "gdelt-40fb7c2aa742ed85",
+   "gdelt-5f5c3768312654a2",
    "gdelt-67308fab01416bd6",
+   "gdelt-726b3b74a32e3c23",
+   "gdelt-731b74565d6bc9c6",
+   "gdelt-7cdd89c22c770068",
+   "gdelt-85df9b8362a566f1",
+   "gdelt-acbf59d21288ec4a",
    "gdelt-ae3294ccafee34fc",
    "gdelt-b4c54443e3363e4f",
-   "gdelt-f5526a71294fe7e5"
+   "gdelt-d7b9fbd00647d1d7",
+   "gdelt-e1cd820956668555",
+   "gdelt-f5526a71294fe7e5",
+   "gdelt-fbed33e2f1c13719"
   ],
   "EODI-2026-00084": [
    "gdelt-010e06ec197b6fe2",
@@ -619,9 +635,7 @@
   "EODI-2026-00200": [
    "gdelt-2961083d290b4e12"
   ],
-  "EODI-2026-00209": [
-   "gdelt-3110dd25e5abac46"
-  ],
+  "EODI-2026-00209": [],
   "EODI-2026-00236": [
    "gdelt-0655a74ee2b40ea3"
   ],
@@ -710,13 +724,20 @@
    "gdelt-934179ff51da2d24"
   ],
   "EODI-2026-00821": [
+   "gdelt-0d3212cc41bb9958",
+   "gdelt-1ad29ce483c162e7",
+   "gdelt-1fec201025c7317e",
    "gdelt-30b5c784f5d54101",
    "gdelt-5ad102f007c6bfc5",
+   "gdelt-691cc90c3c29da9e",
+   "gdelt-6cca1594bf0f920b",
    "gdelt-84dd3eee21304d44",
    "gdelt-8b7965d4600b452f",
    "gdelt-93346d19b4a30a02",
+   "gdelt-9af58b7b84ed157b",
    "gdelt-a5a4a1f3838f5353",
    "gdelt-aa2ca204828f8759",
+   "gdelt-ad23b05ea8c69563",
    "gdelt-ccd863ff054b03f0",
    "gdelt-da3f4b2ca22ed791",
    "gdelt-e139049bc2988665",
@@ -726,6 +747,9 @@
   ],
   "EODI-2026-00839": [
    "gdelt-5da086aa4ca9e034"
+  ],
+  "EODI-2026-00864": [
+   "gdelt-aa3649ae07d5ce85"
   ],
   "EODI-2026-00903": [
    "gdelt-7b2e231e3e958db8"
@@ -744,6 +768,9 @@
   ],
   "EODI-2026-01067": [
    "gdelt-295874ad51867b67"
+  ],
+  "EODI-2026-01089": [
+   "gdelt-1763d013495c2553"
   ]
  }
 }
