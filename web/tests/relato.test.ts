@@ -142,3 +142,22 @@ describe("el párrafo de la ficha", () => {
     expect(cuandoEscrito(sinZona, "es")).toBe("el 22 de septiembre de 2025, de las 18:30 a las 22:20 UTC");
   });
 });
+
+describe("un paso erróneo que otro posterior corrige", () => {
+  it("sigue en el historial, pero la ficha no dice que esté atribuida", () => {
+    const d = ficha("2025-00154");
+    const corregida = structuredClone(d);
+    const confirmado = d.estado.historial.findLast((p) => p.estado === "confirmado");
+    expect(confirmado).toBeDefined();
+    if (confirmado === undefined) return;
+    const otra = d.fuentes.find((f) => f.id !== confirmado.fuente_id);
+    corregida.estado.historial = [
+      ...d.estado.historial,
+      { ...confirmado, estado: "atribuido", ...(otra === undefined ? {} : { fuente_id: otra.id }) },
+      { ...confirmado, motivo: { es: "corrección", en: "correction" } },
+    ];
+    expect(corregida.estado.actual).not.toBe("atribuido");
+    // La primera parte del párrafo (qué, cuándo, dónde y quién lo dijo) es la misma que sin él.
+    expect(relato(corregida, "es", HOY).slice(0, 2)).toEqual(relato(d, "es", HOY).slice(0, 2));
+  });
+});

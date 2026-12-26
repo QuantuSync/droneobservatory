@@ -75,6 +75,10 @@ ESPERA_TRAS_PEDIR = timedelta(hours=2)
 ESPERA_TRAS_PEDIR_PENDIENTE = timedelta(minutes=50)
 # Una petición de archivo que falla se reintenta más tarde, como mucho estas veces por semana.
 PEDIDOS_POR_SEMANA = 3
+# Un enlace que cierra el paso a este servidor (403) puede abrirlo a Internet Archive, que lo pide
+# desde los suyos: se pide una vez por semana, detrás de los vivos. Hasta el 26 de diciembre de 2026
+# no se pedían nunca, y eran 152 de los 254 enlaces publicados sin copia.
+PEDIDOS_POR_SEMANA_BLOQUEADO = 1
 COMPROBACIONES_GUARDADAS = 4
 
 DISPONIBILIDAD = "https://archive.org/wayback/available"
@@ -97,6 +101,9 @@ LIMITE_PEDIDO_S = 30.0
 PAUSA_SITIO_S = 3.0
 HILOS_COMPROBACION = 32
 LEER_COMO_MUCHO = 256 * 1024
+# Al pedir que se archive, los códigos con que Internet Archive dice que el sitio no le responde a
+# él: falla ese enlace, no Internet Archive, y la ronda sigue.
+SITIO_NO_RESPONDE = frozenset(range(520, 528))
 
 
 def ahora_utc() -> datetime:
@@ -277,6 +284,9 @@ class InternetArchive:
                     # más tarde.
                     return 0, {}, b""
                 codigo, cabeceras, cuerpo = 0, {}, b""
+            if not consulta and codigo in SITIO_NO_RESPONDE:
+                self._cortes = 0
+                return codigo, cabeceras, cuerpo
             if codigo == 429 or codigo == 0 or codigo >= 500:
                 self._cortes += 1
                 self.recuentos["cortes"] += 1
@@ -544,7 +554,7 @@ def tareas(estado: dict[str, dict[str, Any]], momento: datetime) -> Tareas:
     """Qué toca en esta ronda, lo nuevo primero."""
     comprobar: list[tuple[int, str, str]] = []
     buscar: list[tuple[int, str, str]] = []
-    pedir: list[tuple[bool, str, str]] = []
+    pedir: list[tuple[bool, bool, str, str]] = []
     for enlace, entrada in estado.items():
         comprobaciones = entrada.get("comprobaciones", [])
         ultima = comprobaciones[-1] if comprobaciones else None
@@ -577,21 +587,28 @@ def tareas(estado: dict[str, dict[str, Any]], momento: datetime) -> Tareas:
                 buscar.append((-1 if urgente else 1, busqueda, enlace))
         elif momento - _leer_instante(busqueda) >= REVISION_SEMANAL:
             buscar.append((2, busqueda, enlace))
-        elif ultima is not None and ultima["estado"] == VIVO and _puede_pedir(entrada, momento):
-            pedir.append((urgente, entrada.get("fecha", ""), enlace))
+        elif ultima is not None and _puede_pedir(entrada, ultima["estado"], momento):
+            pedir.append((urgente, ultima["estado"] == VIVO, entrada.get("fecha", ""), enlace))
     comprobar.sort()
     buscar.sort()
-    # Se piden antes las de las fichas que esperan y, después, las fuentes más recientes: las
-    # viejas tienen más probabilidad de estar ya.
+    # Se piden antes las de las fichas que esperan y, después, las vivas y las fuentes más
+    # recientes: las viejas tienen más probabilidad de estar ya.
     pedir.sort(reverse=True)
     return Tareas([e for *_, e in comprobar], [e for *_, e in buscar], [e for *_, e in pedir])
 
 
-def _puede_pedir(entrada: dict[str, Any], momento: datetime) -> bool:
+def _puede_pedir(entrada: dict[str, Any], estado: str, momento: datetime) -> bool:
+    if estado not in (VIVO, BLOQUEADO):
+        return False
     pedidos = [
         p for p in entrada.get("pedidos", []) if momento - _leer_instante(p) < REVISION_SEMANAL
     ]
-    if len(pedidos) >= PEDIDOS_POR_SEMANA:
+    tope = (
+        PEDIDOS_POR_SEMANA
+        if estado == VIVO or entrada.get("espera")
+        else (PEDIDOS_POR_SEMANA_BLOQUEADO)
+    )
+    if len(pedidos) >= tope:
         return False
     pedido = entrada.get("pedido")
     return pedido is None or momento - _leer_instante(pedido) >= ESPERA_TRAS_PEDIR

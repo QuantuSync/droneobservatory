@@ -341,7 +341,8 @@ function fraseEnIdioma(f: Fuente, idioma: Idioma): string | null {
  */
 function quienLoDijo(d: IncidenteDetalle, idioma: Idioma): string | null {
   const paso =
-    d.estado.historial.findLast((p) => p.estado === "atribuido" && p.fuente_id !== undefined) ??
+    // Un paso a «atribuido» que otro posterior corrige sigue en el historial, pero ya no lo dice.
+    (d.estado.actual === "atribuido" ? d.estado.historial.findLast((p) => p.estado === "atribuido" && p.fuente_id !== undefined) : undefined) ??
     d.estado.historial.findLast((p) => p.estado === "confirmado" && p.fuente_id !== undefined);
   const fuente = paso?.fuente_id === undefined ? undefined : d.fuentes.find((f) => f.id === paso.fuente_id);
   if (fuente === undefined) return null;

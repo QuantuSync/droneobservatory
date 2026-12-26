@@ -38,7 +38,14 @@ from exportacion.citas import (
 from exportacion.geojson import exportar, exportar_sin_ubicacion
 from exportacion.proyeccion import escribir
 from exportacion.ucrania import exportar_ucrania
-from proceso import autoridades, cambios_presencia, impactos_guerra, rectificaciones, suceso
+from proceso import (
+    autoridades,
+    cambios_presencia,
+    historial_publicado,
+    impactos_guerra,
+    rectificaciones,
+    suceso,
+)
 from proceso.configuracion import cargar_vocabulario_modelos
 from proceso.focos_termicos import con_focos
 from proceso.luces import con_luces
@@ -194,13 +201,23 @@ def publicar(
             registro.exception("%s sin el historial de la presencia del dron", clave)
         return documento
 
+    def con_historial(documento: Documento, clave: str) -> Documento:
+        """Los pasos del estado que ya salieron en la web (proceso/historial_publicado.py)."""
+        lista = (
+            [f["properties"] for f in documento.get("features", [])]
+            if clave == "features"
+            else documento.get("incidentes", [])
+        )
+        historial_publicado.con_historial(lista, almacen, ahora)
+        return con_presencia(documento, clave)
+
     documentos: dict[str, Callable[[], Documento]] = {
         UCRANIA: lambda: con_citas(exportar_ucrania(ataques, ahora, impactos), "ucrania"),
-        INCIDENTES: lambda: con_presencia(
+        INCIDENTES: lambda: con_historial(
             con_citas(exportar(incidentes, ahora, vocabulario, apartados), "features"),
             "features",
         ),
-        SIN_UBICACION: lambda: con_presencia(
+        SIN_UBICACION: lambda: con_historial(
             con_citas(
                 exportar_sin_ubicacion(incidentes, ahora, vocabulario, apartados), "incidentes"
             ),
