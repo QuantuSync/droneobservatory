@@ -17,6 +17,7 @@ from almacen.base import Almacen
 from proceso import (
     atribucion,
     auditoria_fichas,
+    decidir,
     hecho,
     incidentes,
     invariantes,
@@ -258,3 +259,19 @@ def test_01102_radio_romania_no_nombra_a_rumania() -> None:
 def test_lo_que_va_tras_el_guion_y_no_es_el_medio_se_lee() -> None:
     assert relevancia.nombre_del_medio("Dronă doborâtă - România", "digi24.ro") is None
     assert relevancia.nombre_del_medio("Dronă doborâtă", "radioresita.ro") is None
+
+
+# --- Lo revisado de una ficha unida por error no pasa a la que queda -----------------------------
+def test_la_hora_revisada_de_una_ficha_unida_por_error_no_pasa_a_la_otra(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # 01154 (la alerta de las 13:26 de otro día) seguía fundida en 01093 cuando se aplicó su hora.
+    monkeypatch.setattr(decidir, "_FUNDIDO_EN", {"EODI-2026-01154": "EODI-2026-01093"})
+    tulcea = {"id": "EODI-2026-01093", "fuentes": [], "lugar": {"pais": "RO"}}
+    assert "inicio" not in decidir.revisiones(tulcea)
+    assert not decidir.inicio_revisado(tulcea)
+    assert "inicio" in decidir.revisiones({**tulcea, "id": "EODI-2026-01154"})
+    # Sin la revisión que las da por distintas, lo revisado sí pasa a la que queda.
+    monkeypatch.setattr(suceso, "pares_distintos", lambda: frozenset())
+    assert "inicio" in decidir.revisiones(tulcea)
+    assert decidir.inicio_revisado(tulcea)
