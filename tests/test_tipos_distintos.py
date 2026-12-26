@@ -181,6 +181,29 @@ def test_volver_a_extraer_la_que_queda_no_pierde_lo_heredado() -> None:
     assert control_fichas.reaplicar_uniones(almacen, {}, AHORA, VOCABULARIO_MODELOS) == 0
 
 
+def test_00144_la_declaracion_que_quita_el_control_no_vuelve_de_la_ficha_unida() -> None:
+    """EODI-2026-00144 y EODI-2026-00937, 26 de diciembre de 2026: la frase no es de la autoridad.
+    El control la quitaba y la herencia la devolvía, dos versiones nuevas en cada recogida."""
+    queda, unida = ficha("01095", "EODI-2026-09095"), ficha("01099", "EODI-2026-09099")
+    tiene = {f["id"] for f in queda["fuentes"]}
+    noticia = next(
+        f for f in unida["fuentes"] if "-declaracion-" not in f["id"] and f["id"] not in tiene
+    )
+    ajena = {
+        **noticia,
+        "id": f"{noticia['id']}-declaracion-9",
+        "es_autoridad": True,
+        "medio": "Polizeidienststelle Euskirchen (declaración oficial citada en spiegel.de)",
+        "idioma": "de",
+        "frase_origen": "Die Polizeidienststelle Euskirchen habe mittlerweile die Ermittlungen "
+        "aufgenommen.",
+    }
+    unida["fuentes"].append(ajena)
+    pasan = {f["frase_origen"] for f in incidentes.heredadas(queda, unida)[1]}
+    assert noticia["frase_origen"] in pasan
+    assert ajena["frase_origen"] not in pasan
+
+
 # --- Quién atribuye: el jefe del Estado, también en plural --------------------------------------
 @pytest.mark.parametrize(
     "frase",
