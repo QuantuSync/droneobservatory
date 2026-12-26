@@ -23,6 +23,10 @@
   "rewrites": [
     { "source": "/:id(EODI-[A-Za-z0-9-]+)", "destination": "/api/borde?id=:id" },
     { "source": "/en/:id(EODI-[A-Za-z0-9-]+)", "destination": "/api/borde?id=:id&idioma=en" },
+    {
+      "source": "/datos/incidentes/:id(EODI-[0-9]+-[0-9]+)\\.json",
+      "destination": "/api/borde?id=:id&datos=json"
+    },
     { "source": "/almacen/:objeto*", "destination": "/api/almacen?objeto=:objeto*" }
   ],
   "headers": [

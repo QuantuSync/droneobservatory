@@ -7,9 +7,9 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { decidirBorde, rutaPedida } from "../../api/borde.ts";
+import { GET, decidirBorde, rutaPedida } from "../../api/borde.ts";
 import type { RutasBorde } from "../../api/borde.ts";
 import { capacidadesAlLimite, patronDeRuta, usoDeCapacidad } from "../src/seguridad/despliegue.ts";
 import type { ConfiguracionDespliegue } from "../src/seguridad/despliegue.ts";
@@ -80,6 +80,32 @@ describe("función del borde", () => {
     expect(rutaPedida(new URL("https://x/api/borde?id=EODI-2025-00296&idioma=en"))).toBe("/en/EODI-2025-00296");
     expect(rutaPedida(new URL("https://x/api/borde?id=EODI-UA-2026-1014"))).toBe("/EODI-UA-2026-1014");
     expect(rutaPedida(new URL("https://x/api/borde?id=../secreto"))).toBeNull();
+  });
+});
+
+describe("los datos de un unido", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("la dirección de su JSON va a la función, y la de ningún otro fichero de datos", () => {
+    const datos = (vercel.rewrites ?? []).find((r) => r.destination.endsWith("datos=json"));
+    expect(datos).toBeDefined();
+    const patron = patronDeRuta(datos?.source ?? "");
+    expect(patron.test("/datos/incidentes/EODI-2026-01095.json")).toBe(true);
+    for (const otra of ["/datos/incidentes/EODI-2026-01095xjson", "/datos/resumen.json", "/EODI-2026-01095.json"]) {
+      expect(patron.test(otra)).toBe(false);
+    }
+  });
+
+  it("redirige al JSON del que lo absorbió; la página, a su página", async () => {
+    vi.stubGlobal("fetch", (url: URL) =>
+      Promise.resolve(url.pathname === "/rutas.json" ? Response.json(RUTAS) : new Response("404", { status: 404 })),
+    );
+    const pedir = (consulta: string) => GET(new Request(`https://x/api/borde?${consulta}`));
+    const datos = await pedir("id=EODI-2025-00296&datos=json");
+    expect(datos.status).toBe(308);
+    expect(datos.headers.get("Location")).toBe("https://x/datos/incidentes/EODI-2025-00295.json");
+    expect((await pedir("id=EODI-2025-00296")).headers.get("Location")).toBe("https://x/EODI-2025-00295");
+    expect((await pedir("id=EODI-2025-09999&datos=json")).status).toBe(404);
   });
 });
 
