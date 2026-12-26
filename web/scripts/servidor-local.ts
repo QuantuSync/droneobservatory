@@ -13,7 +13,7 @@ import type { ServerResponse } from "node:http";
 import { dirname, extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { RUTA_LISTA_BORDE, decidirBorde } from "../../api/borde.ts";
+import { RUTA_LISTA_BORDE, decidirBorde, rutaDeDatos } from "../../api/borde.ts";
 import type { DecisionBorde, RutasBorde } from "../../api/borde.ts";
 import { cabecerasDe, destinoDeReescritura } from "../src/seguridad/despliegue.ts";
 import type { ConfiguracionDespliegue } from "../src/seguridad/despliegue.ts";
@@ -130,6 +130,14 @@ const servidor = createServer((peticion, respuesta) => {
     }
     // Los ficheros primero; una ficha que no es un fichero va a la función del borde.
     let fichero = await resolver(ruta);
+    const datosDe = fichero === null ? /^\/datos\/incidentes(\/EODI-\d+-\d+)\.json$/.exec(ruta)?.[1] : undefined;
+    if (datosDe !== undefined) {
+      const decision = decidirBorde(datosDe, borde, ataques);
+      if (decision.tipo === "redirigir") {
+        respuesta.writeHead(308, { Location: rutaDeDatos(decision.destino) }).end();
+        return;
+      }
+    }
     if (fichero === null && RUTA_DEL_BORDE.test(ruta)) {
       const decision: DecisionBorde = decidirBorde(ruta, borde, ataques);
       if (decision.tipo === "redirigir") {

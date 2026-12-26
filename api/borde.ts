@@ -2,7 +2,7 @@
 // ficheros y solo después aplica las reescrituras de vercel.json, que traen aquí lo que queda:
 //
 // - un incidente unido a otro: redirección permanente (308) a la ficha del que lo absorbió, en
-//   su idioma;
+//   su idioma; y sus datos (/datos/incidentes/EODI-….json), a los del que lo absorbió;
 // - una ficha que estuvo publicada y se retiró: 410 con la página que explica la retirada, en su
 //   idioma;
 // - un ataque de la capa de Ucrania (/EODI-UA-AAAA-NNNN y /en/…): la portada con el mapa si
@@ -50,6 +50,11 @@ export function decidirBorde(ruta: string, rutas: RutasBorde, ataques: ReadonlyS
     return { tipo: "portada", ruta: ataque[1] === "en" ? "/en" : "/" };
   }
   return { tipo: "no_existe" };
+}
+
+/** La ruta de los datos de una ficha (/datos/incidentes/EODI-….json), a partir de la ficha. */
+export function rutaDeDatos(ficha: string): string {
+  return `/datos/incidentes${ficha}.json`;
 }
 
 interface Lista {
@@ -119,9 +124,10 @@ export async function GET(peticion: Request): Promise<Response> {
   }
   const decision = decidirBorde(ruta, lista.rutas, lista.ataques);
   if (decision.tipo === "redirigir") {
+    const destino = url.searchParams.get("datos") === "json" ? rutaDeDatos(decision.destino) : decision.destino;
     return new Response(null, {
       status: 308,
-      headers: { Location: new URL(decision.destino, url).toString(), "Cache-Control": CACHE },
+      headers: { Location: new URL(destino, url).toString(), "Cache-Control": CACHE },
     });
   }
   if (decision.tipo === "retirada") return pagina(peticion, url.origin, decision.ruta, 410);
