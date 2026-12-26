@@ -625,7 +625,8 @@ def recuperar_heredadas(almacen: Almacen, ahora: datetime, modelos: frozenset[st
             queda = almacen.incidente(raiz)
             if queda is None or not incidentes.activo(queda):
                 continue
-            nuevo, aportan = queda, {}
+            nuevo = queda
+            aportan: dict[str, list[str]] = {}
             for id_ in unidas:
                 unida = almacen.incidente(id_)
                 if unida is None or "retirado" in unida:

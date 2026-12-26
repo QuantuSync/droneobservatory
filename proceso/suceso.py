@@ -652,7 +652,8 @@ def partes_por_articulo(ruta: Path = REVISADOS) -> dict[str, frozenset[tuple[str
 def _articulos_que_no_son_suceso(ruta: Path = REVISADOS) -> frozenset[str]:
     """Los artículos que una separación dejó fuera de todo suceso (`es_suceso` falso) y ninguna
     puso en una parte que lo es."""
-    fuera, dentro = set(), set()
+    fuera: set[str] = set()
+    dentro: set[str] = set()
     for revision in revisiones(ruta).get("separar", []):
         for parte in revision.get("partes", []):
             destino = dentro if parte.get("es_suceso", True) else fuera
