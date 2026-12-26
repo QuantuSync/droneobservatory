@@ -20,6 +20,7 @@ en la extracción (proceso/incidentes.fuentes_incidente), al unir dos fichas
 """
 
 import json
+import re
 from functools import cache
 from pathlib import Path
 
@@ -100,11 +101,40 @@ def habla_del_sitio(textos: list[str], incidente: Documento) -> bool:
     return cita_titular.nombra(textos, nombres)
 
 
-def habla_del_suceso(textos: list[str], incidente: Documento) -> bool:
-    """Algún texto nombra el sitio de la ficha o su país (o una de sus regiones): lo que pide la
-    extracción a una fuente que no respalda ningún dato. «Δανία: Drones παραλύουν … το αεροδρόμιο
-    του Άλμποργκ» entra por «Δανία»; el artículo sobre Bengasi de EODI-2026-00952, no."""
+# Lo que la página pone detrás del titular: «… pentru intervenții » Radio România Reșița».
+_FIRMA = re.compile(r"\s+[»|–—·-]\s+([^»|–—·]{3,60})$")
+
+
+def nombre_del_medio(texto: str, medio: str) -> str | None:
+    """El nombre del medio al final de un titular, si es el del dominio: las palabras que forman
+    «radioresita» están, en su orden, en «Radio România Reșița»."""
+    final = _FIRMA.search(texto.strip())
+    dominio = re.sub(r"[^a-z0-9]", "", medio.lower().removeprefix("www.").rsplit(".", 1)[0])
+    if final is None or len(dominio) < 3:
+        return None
+    resto = dominio
+    for palabra in noticias.normalizar(final[1]).split():
+        resto = resto.removeprefix(palabra)
+    return final[1] if not resto else None
+
+
+def sin_el_medio(textos: list[str], medio: str) -> list[str]:
+    """Los textos sin el nombre del medio, que no dice de qué habla la noticia: «Radio România
+    Reșița» metió en EODI-2026-01102 (un dron derribado sobre el mar Negro) la entrega de un camión
+    cisterna a los bomberos de Timiș, el 19 de diciembre de 2026."""
+    nombres = {n for t in textos if (n := nombre_del_medio(t, medio)) is not None}
+    for nombre in nombres:
+        textos = [t.replace(nombre, " ") for t in textos]
+    return textos
+
+
+def habla_del_suceso(textos: list[str], incidente: Documento, medio: str = "") -> bool:
+    """Algún texto, sin el nombre del `medio`, nombra el sitio de la ficha o su país (o una de sus
+    regiones): lo que pide la extracción a una fuente que no respalda ningún dato. «Δανία: Drones
+    παραλύουν … το αεροδρόμιο του Άλμποργκ» entra por «Δανία»; el artículo sobre Bengasi de
+    EODI-2026-00952, no."""
     pais = str(incidente.get("lugar", {}).get("pais", ""))
+    textos = sin_el_medio(textos, medio)
     return habla_del_sitio(textos, incidente) or cita_titular.nombra_el_pais(textos, pais)
 
 
@@ -128,7 +158,9 @@ def ajena(fuente: Documento, incidente: Documento) -> bool:
         and not fuente.get("campos_respaldados")
         and fuente.get("publica", True) is not False
         and str(fuente["id"]) not in comprobadas(str(incidente.get("id", "")))
-        and not habla_del_suceso([str(fuente.get("frase_origen") or "")], incidente)
+        and not habla_del_suceso(
+            [str(fuente.get("frase_origen") or "")], incidente, str(fuente.get("medio") or "")
+        )
     )
 
 

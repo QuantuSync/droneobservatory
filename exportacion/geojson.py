@@ -41,10 +41,10 @@ def con_nombres(documento: Documento) -> Documento:
     no se publica: la ficha cae entonces en lo seguro (el titular, la localidad o el país)."""
     documento["titulo"] = nombres_lugar.titulo_corregido(documento)
     for idioma, texto in documento["titulo"].items():
-        repetida = nombres_lugar.palabra_repetida(str(texto or ""))
+        repetida = nombres_lugar.titulo_repetido(str(texto or ""), documento)
         if repetida:
             registro.warning(
-                "%s: titular %s con palabra repetida «%s»", documento.get("id"), idioma, repetida
+                "%s: titular %s con algo repetido «%s»", documento.get("id"), idioma, repetida
             )
     nombres = nombres_lugar.nombres_publicos(documento)
     pais = documento["lugar"].get("pais")

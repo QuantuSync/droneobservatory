@@ -937,6 +937,17 @@
       "conserva": "EODI-2026-01070",
       "motivo": "el mismo suceso: los dos drones que entraron en Moldavia el 9 de diciembre de 2026, uno de ellos desaparecido del radar, con restos en Edineț; 01078 es la nota del Ministerio de Exteriores sobre esos dos drones («… de către două aparate de zbor fără pilot»), publicada como ficha aparte (revisado el 12 de diciembre de 2026)",
       "motivo_en": "the same event: the two drones that entered Moldova on 9 December 2026, one of which disappeared from radar, with fragments in Edineț; 01078 is the Foreign Ministry's note on those two drones («… de către două aparate de zbor fără pilot»), published as a separate record (reviewed on 12 December 2026)"
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "registros": [
+        "EODI-2026-01118",
+        "EODI-2026-01095"
+      ],
+      "conserva": "EODI-2026-01118",
+      "antes_en": "EODI-2026-01093",
+      "motivo": "el mismo suceso: los tres buques mercantes alcanzados por drones el viernes 18 de diciembre de 2026 frente a Sulina (Oris Sofi, a seis millas náuticas al sur, con incendio y el capitán desaparecido; GMA Sultan y Queen B II, esa tarde); 01095 estaba unida por error a 01093, la entrada de drones en el espacio aéreo de Tulcea (revisado el 26 de diciembre de 2026)",
+      "motivo_en": "the same event: the three merchant ships hit by drones on Friday 18 December 2026 off Sulina (Oris Sofi, six nautical miles south, with a fire and the captain missing; GMA Sultan and Queen B II, that evening); 01095 had been wrongly merged into 01093, the drones entering the airspace over Tulcea (reviewed on 26 December 2026)"
     }
   ],
   "reextraer": [
@@ -4976,6 +4987,157 @@
         "categoria": "fuerzas_armadas",
         "afirma": "drones"
       }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-01118",
+      "enlace": "https://www.mediafax.ro/aparare/nicusor-dan-acuza-rusia-de-agresiune-asupra-navelor-comerciale-din-apropierea-romaniei-si-avertizeaza-asupra-intensificarii-amenintarilor-23862873",
+      "medio": "mediafax.ro",
+      "fecha": "2026-12-19",
+      "idioma": "ro",
+      "frase": "dronele care au lovit navele comerciale ieri sunt drone rusești trimise din Peninsula Crimea către aceste nave comerciale",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://www.mediafax.ro/aparare/nicusor-dan-acuza-rusia-de-agresiune-asupra-navelor-comerciale-din-apropierea-romaniei-si-avertizeaza-asupra-intensificarii-amenintarilor-23862873 (original, palabras literales del presidente Nicușor Dan el 19 de diciembre de 2026 en el Ministerio del Interior: «Deci nu este niciun fel de trăgadă, e vorba de o agresiune rusă asupra unor nave comerciale»; las recogen también g4media.ro y radioconstanta.ro)"
+      },
+      "declaracion": {
+        "autoridad": "Președintele României",
+        "pais": "RO",
+        "categoria": "gobierno",
+        "afirma": "autoria",
+        "autor": "Rusia",
+        "autor_tipo": "estado",
+        "autor_pais": "RU"
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-00672",
+      "enlace": "https://protv.md/politic/condamnam-acest-nou-act-periculos-maia-sandu-reactioneaza-dupa-ce-o-drona-ruseasca-a-incalcat-spatiul-aerian-al-republicii-moldova-si-s-a-prabusit-in-apropierea-unei-locuinte---2770428.html",
+      "medio": "protv.md",
+      "fecha": "2026-10-23",
+      "idioma": "ro",
+      "frase": "o dronă de atac rusească de tip Geran a încălcat spațiul nostru aerian",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://protv.md/politic/condamnam-acest-nou-act-periculos-maia-sandu-reactioneaza-dupa-ce-o-drona-ruseasca-a-incalcat-spatiul-aerian-al-republicii-moldova-si-s-a-prabusit-in-apropierea-unei-locuinte---2770428.html (original, palabras literales de la presidenta Maia Sandu)"
+      },
+      "declaracion": {
+        "autoridad": "Președintele Republicii Moldova",
+        "pais": "MD",
+        "categoria": "gobierno",
+        "afirma": "autoria",
+        "autor": "Rusia",
+        "autor_tipo": "estado",
+        "autor_pais": "RU"
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-00864",
+      "enlace": "https://ibtimes.com/moldova-airspace-closed-seven-drones-russia-blamed-3809891",
+      "medio": "ibtimes.com",
+      "fecha": "2026-11-18",
+      "idioma": "en",
+      "frase": "This evening several Russian drones violated our airspace, one of them over Chisinau, alarming residents",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://ibtimes.com/moldova-airspace-closed-seven-drones-russia-blamed-3809891 (original, mensaje de la presidenta Maia Sandu en X el 17 de noviembre de 2026; lo recoge también Reuters en internazionale.it)"
+      },
+      "declaracion": {
+        "autoridad": "Președintele Republicii Moldova",
+        "pais": "MD",
+        "categoria": "gobierno",
+        "afirma": "autoria",
+        "autor": "Russia",
+        "autor_tipo": "estado",
+        "autor_pais": "RU"
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-00199",
+      "enlace": "https://en.interfax.com.ua/news/general/1196583.html",
+      "medio": "interfax.com.ua",
+      "fecha": "2026-08-27",
+      "idioma": "en",
+      "frase": "on the eve of our holiday, Russian drones invaded our airspace with an obvious goal: to intimidate us",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://en.interfax.com.ua/news/general/1196583.html (original, palabras literales de la presidenta Maia Sandu en la rueda de prensa del 27 de agosto de 2026 en Chisináu)"
+      },
+      "declaracion": {
+        "autoridad": "Președintele Republicii Moldova",
+        "pais": "MD",
+        "categoria": "gobierno",
+        "afirma": "autoria",
+        "autor": "Russia",
+        "autor_tipo": "estado",
+        "autor_pais": "RU"
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-00200",
+      "enlace": "https://capital.ro/ilie-bolojan-a-anuntat-nato-despre-drona-de-la-galati-cer-ferm-rusiei-sa-inceteze-imediat-astfel-de-actiuni.html",
+      "medio": "capital.ro",
+      "fecha": "2026-04-25",
+      "idioma": "ro",
+      "frase": "Violarea, din nou, a spaţiului aerian românesc de către Rusia este un act iresponsabil şi o încălcare gravă a dreptului internaţional.",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://capital.ro/ilie-bolojan-a-anuntat-nato-despre-drona-de-la-galati-cer-ferm-rusiei-sa-inceteze-imediat-astfel-de-actiuni.html (original, palabras literales del primer ministro Ilie Bolojan el 25 de abril de 2026 sobre el dron de Galați)"
+      },
+      "declaracion": {
+        "autoridad": "Prim-ministrul României",
+        "pais": "RO",
+        "categoria": "gobierno",
+        "afirma": "autoria",
+        "autor": "Rusia",
+        "autor_tipo": "estado",
+        "autor_pais": "RU"
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-00903",
+      "enlace": "https://ziare.com/rachete-polonia/provocare-intentionata-2049038",
+      "medio": "ziare.com",
+      "fecha": "2026-11-20",
+      "idioma": "ro",
+      "frase": "Știm cu certitudine că ceea ce a căzut din cer provine din Rusia",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://ziare.com/rachete-polonia/provocare-intentionata-2049038 (original, palabras literales del primer ministro Donald Tusk el 20 de noviembre de 2026, según AFP)"
+      },
+      "declaracion": {
+        "autoridad": "Prezes Rady Ministrów",
+        "pais": "PL",
+        "categoria": "gobierno",
+        "afirma": "autoria",
+        "autor": "Rusia",
+        "autor_tipo": "estado",
+        "autor_pais": "RU"
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-01126",
+      "enlace": "https://yle.fi/a/74-20263911/64-3-316568",
+      "medio": "yle.fi",
+      "fecha": "2026-12-25",
+      "idioma": "fi",
+      "frase": "Oulun poliisilaitos kertoo jatkavansa operaatiota Pyhäjärvellä, minne Puolustusvoimat pudotti keskiviikkona venäläisen H-101-risteilyohjuksen.",
+      "comprobada": {
+        "fecha": "2026-12-26",
+        "en": "https://yle.fi/a/74-20263911/64-3-316568 (original, crónica de Yle del 25 de diciembre de 2026 con el mensaje de la policía de Oulu en X; el presidente Alexander Stubb, ese día: «ensimmäistä kertaa Suomeen lensi ohjus eikä drooni», maaseuduntulevaisuus.fi)"
+      },
+      "declaracion": {
+        "autoridad": "Oulun poliisilaitos",
+        "pais": "FI",
+        "categoria": "policia",
+        "afirma": "sin_drones"
+      }
     }
   ],
   "titulares": [
@@ -6765,6 +6927,18 @@
       "motivo": {
         "es": "El titular decía «por posible incursión de drones», lo que se temía al emitir la alerta. El Ministerio de Defensa rumano dijo esa misma noche qué era el objeto que entró por Maramureș: «A fost identificat un balon meteorologic» (coronel Daniel Nistor, portavoz, en mediafax.ro); «Piloţii de pe aeronavele F-16 au raportat un balon meteorologic, a precizat MApN» (digi24.ro). La frase del alcalde («Până în acest moment, nicio dronă nu a intrat pe teritoriul țării noastre») es provisional y no desmiente nada (revisado el 16 de diciembre de 2026).",
         "en": "The headline said «over possible drone incursion», which was the fear when the alert was issued. The Romanian Ministry of Defence said that same night what the object that came in through Maramureș was: «A fost identificat un balon meteorologic» (Colonel Daniel Nistor, spokesman, on mediafax.ro); «Piloţii de pe aeronavele F-16 au raportat un balon meteorologic, a precizat MApN» (digi24.ro). The mayor's wording («Până în acest moment, nicio dronă nu a intrat pe teritoriul țării noastre») is provisional and denies nothing (reviewed on 16 December 2026)."
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-01126",
+      "titulo": {
+        "es": "Cazas finlandeses derriban en Havukkamäki un objeto que resultó ser un misil de crucero y no un dron",
+        "en": "Finnish fighter jets shoot down an object over Havukkamäki that turned out to be a cruise missile, not a drone"
+      },
+      "motivo": {
+        "es": "El titular decía que se derribó un dron, lo que se creyó el 23 de diciembre. El presidente de Finlandia, Alexander Stubb, dijo el 25 de diciembre que era un misil y no un dron («ensimmäistä kertaa Suomeen lensi ohjus eikä drooni», maaseuduntulevaisuus.fi) (revisado el 26 de diciembre de 2026).",
+        "en": "The headline said a drone was shot down, which was the belief on 23 December. The President of Finland, Alexander Stubb, said on 25 December that it was a missile and not a drone («ensimmäistä kertaa Suomeen lensi ohjus eikä drooni», maaseuduntulevaisuus.fi) (reviewed on 26 December 2026)."
       }
     }
   ],
@@ -9228,6 +9402,45 @@
         "es": "Dos sucesos distintos en París: el posible dron que detuvo un momento las llegadas a Charles de Gaulle la tarde del jueves 19 de noviembre de 2026 («Paris Charles de Gaulle briefly held incoming flights Thursday evening after a suspected drone sighting», investmentwatchblog.com) y los dos rusos detenidos tras volar un dron sobre los Inválidos, contado el 2 de diciembre («Deux Russes ont été interpellés et expulsés après avoir fait voler un drone au-dessus des Invalides à Paris», nicematin.com). Revisión del 12 de diciembre de 2026.",
         "en": "Two different events in Paris: the suspected drone that briefly held arrivals at Charles de Gaulle on the evening of Thursday 19 November 2026 («Paris Charles de Gaulle briefly held incoming flights Thursday evening after a suspected drone sighting», investmentwatchblog.com) and the two Russians arrested after flying a drone over Les Invalides, reported on 2 December («Deux Russes ont été interpellés et expulsés après avoir fait voler un drone au-dessus des Invalides à Paris», nicematin.com). Review of 12 December 2026."
       }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidentes": [
+        "EODI-2026-00984",
+        "EODI-2026-01066"
+      ],
+      "separado_de": "EODI-2026-00984",
+      "origen": "revisado",
+      "motivo": {
+        "es": "Dos sucesos de días distintos en el este de Polonia: el dron que violó el espacio aéreo cerca de Chełm el 23 de noviembre de 2026 («doszło do krótkotrwałego naruszenia polskiej przestrzeni powietrznej przez rosyjski bezzałogowy statek powietrzny», niezalezna.pl) y la alerta de la noche del 5 al 6 de diciembre en Lublin, por un impacto a dos kilómetros de la frontera, en Ucrania («nie zaobserwowano naruszeń polskiej przestrzeni powietrznej», wiadomosci.radiozet.pl). Revisión del 26 de diciembre de 2026.",
+        "en": "Two events on different days in eastern Poland: the drone that violated the airspace near Chełm on 23 November 2026 («doszło do krótkotrwałego naruszenia polskiej przestrzeni powietrznej przez rosyjski bezzałogowy statek powietrzny», niezalezna.pl) and the alert of the night of 5 to 6 December in Lublin, over a strike two kilometres from the border, in Ukraine («nie zaobserwowano naruszeń polskiej przestrzeni powietrznej», wiadomosci.radiozet.pl). Review of 26 December 2026."
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidentes": [
+        "EODI-2026-01093",
+        "EODI-2026-01118"
+      ],
+      "separado_de": "EODI-2026-01093",
+      "origen": "revisado",
+      "motivo": {
+        "es": "Dos sucesos del 18 de diciembre de 2026 en Rumanía: los drones que entraron en el espacio aéreo por Tulcea («Două drone au pătruns, vineri, în spațiul aerian al României, în zona județului Tulcea», digi24.ro) y los tres mercantes alcanzados frente a Sulina («Tre navi commerciali sono state attaccate da droni», dire.it). Revisión del 26 de diciembre de 2026.",
+        "en": "Two events of 18 December 2026 in Romania: the drones that entered the airspace over Tulcea («Două drone au pătruns, vineri, în spațiul aerian al României, în zona județului Tulcea», digi24.ro) and the three merchant ships hit off Sulina («Tre navi commerciali sono state attaccate da droni», dire.it). Review of 26 December 2026."
+      }
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidentes": [
+        "EODI-2026-01093",
+        "EODI-2026-01154"
+      ],
+      "separado_de": "EODI-2026-01093",
+      "origen": "revisado",
+      "motivo": {
+        "es": "Dos sucesos de días distintos en Tulcea: los drones del viernes 18 de diciembre de 2026 («Două drone au pătruns, vineri», digi24.ro) y la alerta del miércoles 23 («The population of Tulcea received on Wednesday, around 13:26 a new RO-ALERT message», actmedia.eu). Revisión del 26 de diciembre de 2026.",
+        "en": "Two events on different days in Tulcea: the drones of Friday 18 December 2026 («Două drone au pătruns, vineri», digi24.ro) and the alert of Wednesday 23 («The population of Tulcea received on Wednesday, around 13:26 a new RO-ALERT message», actmedia.eu). Review of 26 December 2026."
+      }
     }
   ],
   "reponer": [
@@ -9564,6 +9777,22 @@
       "motivo": {
         "es": "El resumen «Dodon l-a lansat pe Gagauz/ La Chișinău vor fi produse drone?» trata de la fabricación de drones en Moldavia, no del dron que cayó junto a Codrenii Noi (revisado el 2 de diciembre de 2026).",
         "en": "The round-up «Dodon l-a lansat pe Gagauz/ La Chișinău vor fi produse drone?» is about drone manufacturing in Moldova, not the drone that fell near Codrenii Noi (reviewed on 2 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-01102",
+      "fuente": "gdelt-388c6cf883c7ec0b",
+      "motivo": {
+        "es": "La nota de radioresita.ro trata de un camión cisterna y tres drones entregados a los bomberos de Timiș, no del dron derribado sobre el mar Negro (revisado el 26 de diciembre de 2026).",
+        "en": "The radioresita.ro story is about a tanker lorry and three drones delivered to the Timiș fire service, not the drone shot down over the Black Sea (reviewed on 26 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00541",
+      "fuente": "gdelt-33af4cabe322ef37-declaracion-1",
+      "motivo": {
+        "es": "La frase que blitzquotidiano.it pone en boca del presidente Nicușor Dan («Sono state colpite da droni russi») no es lo que declaró: preguntado por los dos buques, dijo «Din punct de vedere tehnic, nu putem spune în acest moment că sunt rusești» (caleaeuropeana.ro, 16 de octubre de 2026). El artículo sigue como fuente (revisado el 26 de diciembre de 2026).",
+        "en": "The quote blitzquotidiano.it attributes to President Nicușor Dan («Sono state colpite da droni russi») is not what he stated: asked about the two ships, he said «Din punct de vedere tehnic, nu putem spune în acest moment că sunt rusești» (caleaeuropeana.ro, 16 October 2026). The article remains as a source (reviewed on 26 December 2026)."
       }
     }
   ],
@@ -15017,6 +15246,19 @@
       "enlace": "https://baltictimes.com/vilnius-riga-tartu-tallinn_train_delayed_due_to_drone_threat",
       "pais": "LV",
       "motivo": "«on Tuesday» en la nota de baltictimes.com publicada el martes 19 de mayo de 2026: el suceso es de ese día, en el norte de Letonia (revisado el 16 de diciembre de 2026)"
+    },
+    {
+      "revisado_el": "2026-12-26",
+      "incidente": "EODI-2026-01154",
+      "campo": "inicio",
+      "valor": {
+        "valor": "2026-12-23T11:26Z",
+        "precision": "minuto"
+      },
+      "cita": "The population of Tulcea received on Wednesday, around 13:26 a new RO-ALERT message about a possible drone incursion",
+      "enlace": "https://actmedia.eu/daily/tulcea-a-new-ro-alert-message-regarding-a-possible-drone-incursion/123325",
+      "pais": "RO",
+      "motivo": "«on Wednesday, around 13:26» en la nota de actmedia.eu del jueves 24 de diciembre de 2026: el miércoles 23, a las 13:26 de Rumanía (revisado el 26 de diciembre de 2026)"
     }
   ]
 }

@@ -947,7 +947,9 @@ def autoridad_perdida(documentos: list[Documento]) -> list[str]:
     return sorted(salida)
 
 
-REGLAS_DE_V = frozenset({suceso.REGLA_REVISION, suceso.REGLA_EXPERTO, suceso.REGLA_PAISES})
+REGLAS_DE_V = frozenset(
+    {suceso.REGLA_REVISION, suceso.REGLA_EXPERTO, suceso.REGLA_PAISES, suceso.REGLA_TIPOS}
+)
 
 
 # AF: días entre una ficha y la del mismo sitio que la precede para que su «ayer» pueda ser el de
@@ -1078,7 +1080,8 @@ def uniones_marcadas(
     """Las uniones vigentes (absorbido→destino) entre fichas que la definición da por sucesos
     distintos (proceso/suceso.uniones_contrarias) por una regla que manda sobre quien leyó las
     fuentes: una revisión las separó o las dio por distintas, el experto las dio por distintas
-    en el control o son de países distintos con una autoridad del suyo; salvo las que una
+    en el control, son de países distintos con una autoridad del suyo o de distinto tipo (un
+    impacto y una incursión, proceso/hecho.py); salvo las que una
     revisión unió a mano (sección `unir`, o `a_mano`: las fusiones revisadas a mano de
     `suceso.uniones_a_mano`) (V). Los cierres de noches distintas no se miran aquí: las uniones
     de la regla de fusión que lo son se deshacen solas (`incidentes.revisar_fusiones`, y la

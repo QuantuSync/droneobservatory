@@ -42,6 +42,10 @@ De ahí sale todo lo demás:
 - la **fecha** es la del momento en que empieza: la hora, si alguna fuente la da; si solo se sabe
   «la noche hacia el X», la víspera. Una noticia sobre un suceso anterior, fechada por otro día,
   no le cambia el día a la ficha del suceso (`suceso.toma_el_tiempo`);
+- las **fuentes** y lo que afirman son todas las de las dos: la que queda las hereda, con la
+  atribución de una autoridad si la había, y las conserva al volver a extraerla
+  (`incidentes.heredadas`, `control_fichas.recuperar_heredadas`). Solo se quedan fuera las que no
+  hablan del suceso y las que una revisión quitó o separó;
 - el **lugar** y la **autoridad** son los del suceso: la declaración de una autoridad de otro
   país no llega a la ficha por una unión, porque esa unión no se hace.
 
@@ -62,6 +66,15 @@ Las reglas firmes, en su orden (la primera que habla, decide):
 2. **Países distintos** son sucesos distintos si el país de alguna de las dos es firme: cita a
    una autoridad de su país. Sin eso (un buque en el mar entre dos países) el país de una de las
    dos puede estar mal, y lo decide el experto.
+2b. **Un ataque o impacto y una incursión en el espacio aéreo** son sucesos de distinto tipo y
+   nunca se unen, aunque coincidan el día y la zona (desde el 26 de diciembre de 2026,
+   `proceso/hecho.py`). La clase sale del titular: un dron que alcanza un barco, un edificio o una
+   instalación, o unos drones que entran en el espacio aéreo. Solo si nada las junta: si las fuentes
+   de la incursión cuentan el impacto, o las del impacto la entrada, es un solo suceso (el dron que
+   entra en Rumanía y cae sobre un edificio de Galați, EODI-2026-00121). Los artículos que ya
+   comparten las dos no cuentan. Manda también sobre las uniones del control: el 21 de diciembre de
+   2026 unió el petrolero atacado frente a Sulina (EODI-2026-01095) a los drones sobre Tulcea
+   (EODI-2026-01093).
 3. **La nota de una noche y sus alertas.** La nota con la que una autoridad que da sus alertas
    por zonas cuenta una noche y las alertas de esa noche, en el mismo país, son el mismo suceso,
    aunque el experto dijera otra cosa.
@@ -94,7 +107,8 @@ Las reglas firmes, en su orden (la primera que habla, decide):
    están a más de 25 km. Esta regla manda sobre lo que dijo el experto. Y una fecha que pone la
    publicación de la nota no es firme frente a otra: no impide la unión. Casos: EODI-2026-00815,
    00818 y 00888, artículos del 12, 13 y 18 de noviembre sobre la noche del 10 al 11 en Lituania
-   (EODI-2026-00792).
+   (EODI-2026-00792). Una alerta a la población es un aviso nuevo, no un relato: no se une así
+   (EODI-2026-01154, la del 23 de diciembre en Tulcea, unida a los drones del 18).
 7. **El mismo sitio y la misma jornada**, sin nada de lo anterior, es el mismo suceso sin
    preguntar: con hora en las dos, inicios a menos de 6 horas; con día, el mismo día; con la
    fecha de publicación, ese día o la víspera. Una hora «aproximada» que escribe una fuente es
@@ -114,15 +128,15 @@ firme da por distintos no se une.
 | Paso | Qué pregunta | Dónde |
 |---|---|---|
 | Regla de fusión | une lo que el veredicto da por «mismo» (reglas 3, 4 y 7) con una sola ficha anterior | `proceso/incidentes.fusionar` |
-| Uniones vigentes | deshace las que el veredicto da por «distintos» (reglas 1, 2 y 6; de las que hizo el control, solo la 2) | `proceso/incidentes.revisar_fusiones` |
+| Uniones vigentes | deshace las que el veredicto da por «distintos» (reglas 1, 2, 2b y 6; de las que hizo el control, la 1, la 2 y la 2b) | `proceso/incidentes.revisar_fusiones` |
 | Control: pares | compara con el experto los pares «experto» del mismo país (`suceso.pares_candidatos`) | `recogida/control_fichas.comparar_pares` |
 | Filtro de entrada y medida | si la definición la da por el mismo suceso que una sola activa, se une sin preguntar (`suceso.del_mismo_suceso`); si no, con qué fichas se compara (`suceso.conjunto`: lo que el experto dio por distinto sale de la lista salvo que la definición diga «mismo»); un «mismo» del experto no vale si es «distintos» (`suceso.nunca_el_mismo`) | `recogida/entrada.py` |
 | Candado de la publicación (I8) | ninguna ficha se publica si hay otra publicada del mismo suceso: se une a ella con su cita, o no se publica y se avisa | `exportacion/puerta.candado`, `puerta.pasar` |
 | Toda unión del control | no se hace si el veredicto es «distintos»: queda como propuesta | `recogida/control_fichas.unir` |
 | Dos días en una ficha | la ficha con una frase que da dos días que no son una noche cuenta dos sucesos: no se publica hasta que una revisión la separa | `suceso.dos_dias_sin_revisar` (filtro de entrada y letra AA) |
-| Cerrojo | no deja unir lo que la definición da por distintos por las reglas 1 y 5, y deja deshacer lo que da por distintos | `proceso/protegido.par_prohibido`, `es_separacion` |
+| Cerrojo | no deja unir lo que la definición da por distintos por las reglas 1, 2b y 5, y deja deshacer lo que da por distintos | `proceso/protegido.par_prohibido`, `es_separacion` |
 | Noticias de un suceso anterior | con qué fichas anteriores del mismo sitio se compara una noticia retrospectiva (`suceso.previas_del_sitio`) | `recogida/control_fichas.retrospectivas` |
-| Auditoría | letra **V**: uniones vigentes que el veredicto da por «distintos» por una regla que manda sobre quien leyó las fuentes (1, 2 y 5); letra **AA**: dos días | `proceso/auditoria_fichas.py` |
+| Auditoría | letra **V**: uniones vigentes que el veredicto da por «distintos» por una regla que manda sobre quien leyó las fuentes (1, 2, 2b y 5); letra **AA**: dos días | `proceso/auditoria_fichas.py` |
 | Invariantes | **I6**: ninguna unión vigente que `revisar_fusiones` tenía que haber deshecho; **I7**: ninguna dirección publicada lleva a una ficha de otro suceso; **I8**: ningún suceso en dos fichas | `proceso/invariantes.py` |
 | Episodios | varios objetivos de un país en una noche; el mismo episodio a los dos lados de una frontera | `suceso.episodios_calculados` |
 | Repaso de entrada (a mano) | lo que no puede ser el mismo al repasar una ficha publicada | `suceso.imposible_al_repasar` |

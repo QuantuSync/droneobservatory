@@ -29,7 +29,7 @@ from zoneinfo import ZoneInfo
 
 from almacen.base import Almacen, DocumentoInvalido
 from esquema import Documento
-from proceso import buques, cita_titular, fechas, relevancia, suceso
+from proceso import atribucion, buques, cita_titular, fechas, relevancia, suceso
 from proceso.credibilidad import Declaracion, Fiabilidad, Postura, credibilidad
 from proceso.estados import Estado, nuevo_estado
 from proceso.fronteras import nombres_del_pais
@@ -57,7 +57,12 @@ REGLAS_DE_FUSION = frozenset(
     {suceso.REGLA_SITIO_Y_JORNADA, suceso.REGLA_RESUMEN, suceso.REGLA_INCURSION}
 )
 # Las reglas por las que una unión que hizo la regla de fusión se deshace sola.
-REGLAS_QUE_DESHACEN = frozenset({suceso.REGLA_REVISION, suceso.REGLA_PAISES, suceso.REGLA_CIERRES})
+REGLAS_QUE_DESHACEN = frozenset(
+    {suceso.REGLA_REVISION, suceso.REGLA_PAISES, suceso.REGLA_TIPOS, suceso.REGLA_CIERRES}
+)
+# Las que deshacen también una unión que hizo el control leyendo las fuentes: una revisión manda
+# sobre lo que leyó, y dos países o dos tipos de suceso nunca son uno.
+REGLAS_QUE_DESHACEN_AL_CONTROL = REGLAS_QUE_DESHACEN - {suceso.REGLA_CIERRES}
 
 
 def _instante(momento: datetime, precision: str) -> Documento:
@@ -173,7 +178,7 @@ def fuentes_incidente(
             return True
         cita = cita_con_lugar(frases[url], str(articulo["titular"]), nombres, articulo["medio"])
         leidos = [str(articulo["titular"]), cita, textos.get(url, "")]
-        return relevancia.habla_del_suceso(leidos, sitio)
+        return relevancia.habla_del_suceso(leidos, sitio, str(articulo["medio"]))
 
     utiles = [a for a in articulos if a.get("idioma")]
     del_caso = [a for a in utiles if del_suceso(a)]
@@ -625,31 +630,107 @@ def construir(
 # --- Fusión -------------------------------------------------------------------------
 
 
-def absorber(
-    destino: Documento, absorbido: Documento, ahora: datetime
-) -> tuple[Documento, list[str]]:
-    """El destino con las fuentes y afirmaciones del absorbido; y las fuentes aportadas.
+# Lo que respalda la fuente de la que sale el suceso de una ficha: que ocurrió, dónde, el dron.
+SOSTIENEN_EL_SUCESO = frozenset({"es_incidente", "lugar_suceso", "pais", "presencia_dron"})
+_NUMERO_DECLARACION = re.compile(r"^(?P<articulo>.+)-declaracion-(?P<numero>\d+)$")
 
-    Si las dos fichas no nombran el mismo sitio, del absorbido pasan solo las fuentes que hablan
-    del suceso: del sitio del destino o del suyo propio (su sitio o su país; proceso/relevancia.py),
-    o que están comprobadas. Hasta el 2 de diciembre de 2026 pasaban todas, y al unir
-    EODI-2026-01052 (Londres) en EODI-2026-00821 (Lakenheath) llegó un artículo de military.com
-    sobre empleados de Google DeepMind, que no hablaba de ninguna de las dos. Las del mismo dron
-    visto en otro sitio (Grindu y Tulcea, Kaunas y Vilna) sí pasan."""
-    resultado = copy.deepcopy(destino)
-    ids = {f["id"] for f in resultado["fuentes"]}
-    mismo = relevancia.mismo_sitio(destino, absorbido)
+
+def _misma_frase(una: Documento, otra: Documento) -> bool:
+    """Las dos fuentes citan lo mismo: una frase contiene a la otra («… se odehrálo» y la misma con
+    una palabra más, según dónde la cortara cada extracción)."""
+    a, b = (normalizar(str(f.get("frase_origen") or "")).strip(" .") for f in (una, otra))
+    return bool(a and b) and (a in b or b in a)
+
+
+def _con_su_numero(destino: Documento, absorbido: Documento) -> Documento:
+    """El absorbido con el identificador de cada declaración que le toca en el destino.
+
+    Las declaraciones citadas en un artículo se numeran al extraer cada ficha: en dos fichas con
+    el mismo artículo, «…-declaracion-3» puede ser de dos autoridades distintas. Al unir
+    EODI-2026-01099 en EODI-2026-01095 (19 de diciembre de 2026) la frase del presidente de Rumanía
+    («Non c'è assolutamente alcun dubbio: si tratta di un'aggressione russa…») llevaba el número de
+    una del viceministro del Interior, se tomó por la misma y se perdió, con su atribución a Rusia.
+    La que ya está en el destino toma su identificador; la que es otra, un número libre."""
+    propias: dict[str, list[Documento]] = defaultdict(list)
+    ocupados: dict[str, set[int]] = defaultdict(set)
+    for documento in (destino, absorbido):
+        for fuente in documento["fuentes"]:
+            if m := _NUMERO_DECLARACION.match(str(fuente["id"])):
+                ocupados[m["articulo"]].add(int(m["numero"]))
+                if documento is destino:
+                    propias[m["articulo"]].append(fuente)
+    ids = {str(f["id"]) for f in destino["fuentes"]}
+    nuevos: dict[str, str] = {}
+    for fuente in absorbido["fuentes"]:
+        id_ = str(fuente["id"])
+        m = _NUMERO_DECLARACION.match(id_)
+        if m is None:
+            continue
+        igual = next((f for f in propias[m["articulo"]] if _misma_frase(f, fuente)), None)
+        if igual is not None:
+            nuevos[id_] = str(igual["id"])
+        elif id_ in ids:
+            numero = max(ocupados[m["articulo"]]) + 1
+            ocupados[m["articulo"]].add(numero)
+            nuevos[id_] = f"{m['articulo']}{suceso.MARCA_DECLARACION}{numero}"
+    if all(k == v for k, v in nuevos.items()):
+        return absorbido
+
+    def cambiar(valor: Any) -> Any:
+        if isinstance(valor, dict):
+            return {
+                k: nuevos.get(v, v) if k in ("id", "fuente_id") and isinstance(v, str)
+                else cambiar(v)
+                for k, v in valor.items()
+            }  # fmt: skip
+        return [cambiar(v) for v in valor] if isinstance(valor, list) else valor
+
+    return {k: cambiar(v) for k, v in absorbido.items()}
+
+
+def heredadas(destino: Documento, absorbido: Documento) -> tuple[Documento, list[Documento]]:
+    """El absorbido con sus declaraciones numeradas como en el destino (`_con_su_numero`) y las
+    fuentes suyas que el destino recibe: todas las que no tiene, salvo
+    las que no hablan del suceso: las dos fichas no nombran el mismo sitio y ni el artículo ni sus
+    declaraciones hablan de ninguna de las dos (proceso/relevancia.py). Hasta el 2 de diciembre de
+    2026 pasaban todas, y al unir EODI-2026-01052 (Londres) en EODI-2026-00821 (Lakenheath) llegó
+    un artículo de military.com sobre empleados de Google DeepMind. Las del mismo dron visto en
+    otro sitio (Grindu y Tulcea, Kaunas y Vilna) sí pasan.
+
+    La fuente de la que salió el suceso de la ficha unida (`SOSTIENEN_EL_SUCESO`) habla de él
+    aunque su frase no repita el sitio («O dronă a survolat spațiul aerian al țării»,
+    EODI-2026-00360). El artículo se mira entero, con sus declaraciones: una frase de la autoridad
+    que no repite el sitio («The Finnish Air Force detected and began tracking…»,
+    EODI-2026-01131) es del mismo suceso que el artículo que la cita."""
+    absorbido = _con_su_numero(destino, absorbido)
+    ids = {f["id"] for f in destino["fuentes"]}
     comprobadas = relevancia.comprobadas(str(destino.get("id", ""))) | relevancia.comprobadas(
         str(absorbido.get("id", ""))
     )
-    aportadas = [
-        f for f in absorbido["fuentes"]
-        if f["id"] not in ids and (
-            mismo or f["id"] in comprobadas
-            or relevancia.habla_del_sitio([str(f.get("frase_origen") or "")], destino)
-            or relevancia.habla_del_suceso([str(f.get("frase_origen") or "")], absorbido)
+    # El sitio se compara solo si hace falta: casi siempre no falta ninguna fuente.
+    faltan = [f for f in absorbido["fuentes"] if f["id"] not in ids]
+    if not faltan:
+        return absorbido, []
+    mismo = relevancia.mismo_sitio(destino, absorbido)
+    hablan = {
+        suceso.articulo_de(str(f["id"])) for f in absorbido["fuentes"]
+        if mismo or f["id"] in comprobadas
+        or SOSTIENEN_EL_SUCESO & set(f.get("campos_respaldados") or [])
+        or relevancia.habla_del_sitio([str(f.get("frase_origen") or "")], destino)
+        or relevancia.habla_del_suceso(
+            [str(f.get("frase_origen") or "")], absorbido, str(f.get("medio") or "")
         )
-    ]  # fmt: skip
+    }  # fmt: skip
+    return absorbido, [f for f in faltan if suceso.articulo_de(str(f["id"])) in hablan]
+
+
+def absorber(
+    destino: Documento, absorbido: Documento, ahora: datetime
+) -> tuple[Documento, list[str]]:
+    """El destino con las fuentes, las afirmaciones, el estado y la atribución del absorbido; y las
+    fuentes aportadas (`heredadas`): una unión no pierde nada de lo que decía la ficha unida."""
+    resultado = copy.deepcopy(destino)
+    absorbido, aportadas = heredadas(destino, absorbido)
     resultado["fuentes"] = sorted(
         resultado["fuentes"] + copy.deepcopy(aportadas),
         key=lambda f: (f["fecha"]["valor"], f["id"]),
@@ -702,7 +783,7 @@ def absorber(
         }
     resultado["control"]["huella_fuentes"] = huella([f["enlace"] for f in resultado["fuentes"]])
     resultado["control"]["ultima_actualizacion"] = _instante(ahora, "minuto")
-    resultado["estado"] = estado_con_el_absorbido(resultado, absorbido)
+    resultado = _con_el_estado_del_absorbido(resultado, absorbido)
     return aplicar_reglas(resultado), sorted(aportadas_ids)
 
 
@@ -739,6 +820,27 @@ def estado_con_el_absorbido(destino: Documento, absorbido: Documento) -> Documen
         return estado
     historial = [*estado["historial"], *nuevos]
     return {"actual": nuevos[-1]["estado"], "historial": historial}
+
+
+def _con_el_estado_del_absorbido(destino: Documento, absorbido: Documento) -> Documento:
+    """El destino con el estado que hereda (`estado_con_el_absorbido`) y, si es «atribuido», con la
+    atribución del absorbido: quién lo atribuye y a quién van con el paso, nunca el uno sin la
+    otra. La que no se sostiene con la regla (proceso/atribucion.errores) no pasa. EODI-2026-00211
+    (la Presidencia de Rumanía) y EODI-2026-01099 (el presidente de Rumanía) estaban atribuidas a
+    Rusia y, al unirse, la que quedó salía solo confirmada."""
+    estado = estado_con_el_absorbido(destino, absorbido)
+    if estado["actual"] != Estado.ATRIBUIDO or "atribucion" in destino:
+        return {**destino, "estado": estado}
+    if "atribucion" in absorbido:
+        con_ella = {
+            **destino, "estado": estado, "atribucion": copy.deepcopy(absorbido["atribucion"])
+        }  # fmt: skip
+        if not atribucion.errores(con_ella):
+            return con_ella
+    pasos = [p for p in estado["historial"] if p["estado"] != Estado.ATRIBUIDO]
+    if not pasos:
+        return destino
+    return {**destino, "estado": {"actual": pasos[-1]["estado"], "historial": pasos}}
 
 
 def activo(documento: Documento) -> bool:
@@ -945,8 +1047,9 @@ def union_que_se_deshace(
 
     - Las de la regla de fusión: una revisión que las separó, países distintos, dos cierres de
       noches distintas o un cierre que se repite.
-    - Las que hizo el control leyendo las fuentes: solo países distintos (lo demás lo decidió
-      quien las leyó). El 11 de noviembre de 2026 el filtro unió cinco fichas de Lituania a un
+    - Las que hizo el control leyendo las fuentes: una revisión, países distintos o distinto tipo
+      de suceso (un impacto y una incursión, proceso/hecho.py); lo demás lo decidió quien las leyó.
+      El 11 de noviembre de 2026 el filtro unió cinco fichas de Lituania a un
       resumen con el lugar en Letonia (EODI-2026-00778), y ahí siguieron.
     - Las revisadas a mano (recogida/revisados.py), nunca: no las deshace una regla."""
     motivo = str(fusion["motivo"])
@@ -960,7 +1063,7 @@ def union_que_se_deshace(
     )  # fmt: skip
     if dicho.relacion != suceso.DISTINTOS:
         return None
-    reglas = {suceso.REGLA_PAISES} if del_control else REGLAS_QUE_DESHACEN
+    reglas = REGLAS_QUE_DESHACEN_AL_CONTROL if del_control else REGLAS_QUE_DESHACEN
     return dicho if dicho.regla in reglas else None
 
 
@@ -1035,6 +1138,9 @@ def revertir(almacen: Almacen, absorbido_id: str, ahora: datetime, modelos: froz
     pasos = [p for p in destino["estado"]["historial"] if p.get("fuente_id") not in aportadas]
     if pasos and len(pasos) < len(destino["estado"]["historial"]):
         destino["estado"] = {"actual": pasos[-1]["estado"], "historial": pasos}
+        if destino["estado"]["actual"] != Estado.ATRIBUIDO:
+            # La atribución que heredó con ese paso se va con él.
+            destino.pop("atribucion", None)
     # Lo que la unión le copió del absorbido (su día, su fin, su presencia, sus pruebas, su
     # cierre) vuelve a como estaba antes de unirse.
     devueltos = devolver_lo_copiado(destino, unida)

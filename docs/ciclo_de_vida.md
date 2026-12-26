@@ -261,6 +261,7 @@ en la CI (sobre la base de prueba y sobre los casos reales de `tests/`).
 | I6 | ninguna unión vigente entre fichas que la definición de suceso da por distintos ([`definicion_suceso.md`](definicion_suceso.md)) | el candado de la publicación la deshace (cada suceso vuelve a su ficha); si no puede, se cuenta y se avisa |
 | I7 | ninguna dirección publicada lleva a una ficha de otro suceso: la de una ficha unida lleva a una ficha de su unión vigente, que no es de otro país (con una autoridad del suyo) ni la separó de ella una revisión | se cuenta y se avisa: la puerta tenía que haber puesto la fila al día |
 | I8 | ningún suceso en dos fichas: ninguna ficha se publica si hay otra publicada del mismo suceso según la definición (`suceso.del_mismo_suceso`) | el candado la une a la publicada, con su cita (su dirección redirige a la que queda); si no puede unirse sola (varias candidatas, el cerrojo), la puerta no la publica y se avisa |
+| I9 | ningún titular con una palabra repetida seguida ni con la localidad de la ficha dos veces, en ninguno de los dos idiomas (`nombres_lugar.titulo_repetido`) | la versión no entra; queda la anterior |
 
 Cada rotura queda en el cursor `invariantes` y llega como aviso privado, una vez por ficha e
 invariante.

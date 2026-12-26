@@ -1253,6 +1253,11 @@ def union_prohibida(
         juntas = {**queda, "fuentes": [*absorbido.get("fuentes", [])]}
         if fuentes_anteriores(juntas):
             return {"uno": str(absorbido["id"]), "otro": destino, "motivo": COHERENCIA}
+        # Un ataque o impacto y una incursión en el espacio aéreo (proceso/hecho.py). Solo entre
+        # las dos que se unen: lo que cuenta la ficha que queda es lo de todo su grupo.
+        suelta = {k: v for k, v in absorbido.items() if k != "fusionado_en"}
+        if suceso.veredicto(suelta, queda, prohibidos).regla == suceso.REGLA_TIPOS:
+            return {"uno": str(absorbido["id"]), "otro": destino, "motivo": suceso.REGLA_TIPOS}
     documentos = {i: almacen.incidente(i) for i in propio | ajeno}
     documentos[str(absorbido["id"])] = absorbido
     for uno in sorted(propio):

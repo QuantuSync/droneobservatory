@@ -1,0 +1,5398 @@
+{
+ "descripcion": "Fichas reales de la base de producción del 26 de diciembre de 2026: la unión del ataque a tres mercantes frente a Sulina (EODI-2026-01095) con la entrada de drones en el espacio aéreo de Tulcea (EODI-2026-01093), dos de las fichas que tenían unidas (01099, 01154), el titular repetido de Varsovia (01114) y la fuente ajena del mar Negro (01102).",
+ "fichas": {
+  "EODI-2026-01093": {
+   "afirmaciones": [
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "valor": true
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-ac109357bb9f8a9f",
+     "valor": "minuto"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "valor": {
+      "nivel": "region",
+      "nombre": "județului Tulcea",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "valor": [
+      "cazas"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-ac109357bb9f8a9f",
+     "valor": true
+    },
+    {
+     "campo": "origen_demostrado",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "valor": [
+      "rastreo"
+     ]
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-ac109357bb9f8a9f",
+     "valor": "no_confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "valor": "incursion"
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-985d398d059fcf57",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-985d398d059fcf57",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-985d398d059fcf57",
+     "valor": "2026-12-18T11:14"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-985d398d059fcf57",
+     "valor": "minuto"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-985d398d059fcf57",
+     "valor": {
+      "nivel": "region",
+      "nombre": "román parti vizek",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-985d398d059fcf57",
+     "valor": [
+      "cazas"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-985d398d059fcf57",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-985d398d059fcf57",
+     "valor": "RO"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-985d398d059fcf57",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 1.0,
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "valor": {
+      "max": 2,
+      "min": 2
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.75,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Sulina",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "no_confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "dia"
+    },
+    {
+     "campo": "localidad",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "Sulina"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Sulina",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": true
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "RO"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 1.0,
+     "fuente_id": "gdelt-ac26c00082c6e389-declaracion-1",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Morzu Czarnym",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": "RO"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "dron_estatal",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": true
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": [
+      "caida",
+      "explosion"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "2026-12-18T15:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "hora"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": {
+      "nivel": "region",
+      "nombre": "mar Nero di fronte al canale di Sulina",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": [
+      "cazas"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "incursion"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 1.0,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": {
+      "max": 4,
+      "min": 4
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": true
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Sulina",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": "no_confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Black Sea off the coast of Romania",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": "RO"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": {
+      "max": 3,
+      "min": 3
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Romania’s Black Sea coast",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "no_confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 1.0,
+     "fuente_id": "gdelt-e1d20305d74c4fa0-declaracion-1",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Mar Nero",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": "RO"
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": true
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "hora"
+    },
+    {
+     "campo": "localidad",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "Tulcea"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": {
+      "nivel": "localidad",
+      "nombre": "Tulcea",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": true
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "no_confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "sobrevuelo"
+    }
+   ],
+   "ataque": {
+    "id": "EODI-UA-2026-1235",
+    "jornada": {
+     "desde": "2026-12-17",
+     "hasta": "2026-12-18",
+     "tipo": "noche"
+    },
+    "por": "fecha"
+   },
+   "consecuencias": {
+    "cierre": {
+     "valor": "desconocido"
+    }
+   },
+   "control": {
+    "alta": {
+     "precision": "minuto",
+     "valor": "2026-12-18T15:17Z"
+    },
+    "candidato": "CAND-20261218T1415-gkg:4:45.1667:28.8000:RO:Tulcea-espacio_aereo",
+    "huella_fuentes": "cc3ec757b5154f1cc92d95dffa952dd33d56a861a91b13d81b5a7833fbed9c30",
+    "ultima_actualizacion": {
+     "precision": "minuto",
+     "valor": "2026-12-24T11:17Z"
+    },
+    "version_extractor": "ficha/5"
+   },
+   "drones": {
+    "numero": {
+     "max": 2,
+     "min": 2
+    }
+   },
+   "estado": {
+    "actual": "confirmado",
+    "historial": [
+     {
+      "estado": "notificado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-18T14:15Z"
+      },
+      "fuente_id": "gdelt-00a4abfffba40194"
+     },
+     {
+      "estado": "confirmado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-18T16:00Z"
+      },
+      "fuente_id": "gdelt-ac109357bb9f8a9f-declaracion-1"
+     }
+    ]
+   },
+   "fuentes": [
+    {
+     "campos_respaldados": [
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "lugar_suceso",
+      "medidas",
+      "origen_demostrado",
+      "pais",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://digi24.ro/stiri/doua-drone-au-patruns-in-spatiul-aerian-al-romaniei-iar-alte-doua-au-fost-detectate-de-radare-avioane-f-16-ridicate-de-la-sol-4086659",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T14:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Două drone au pătruns, vineri, în spațiul aerian al României, în zona județului Tulcea",
+     "id": "gdelt-00a4abfffba40194",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "digi24.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://digi24.ro/stiri/doua-drone-au-patruns-in-spatiul-aerian-al-romaniei-iar-alte-doua-au-fost-detectate-de-radare-avioane-f-16-ridicate-de-la-sol-4086659",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T14:15Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "radarele Armatei Române au detectat două aparate de zbor care se îndreptau către România dinspre Insula Șerpilor",
+     "id": "gdelt-00a4abfffba40194-declaracion-2",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Armata Română (declaración oficial citada en digi24.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://digi24.ro/stiri/doua-drone-au-patruns-in-spatiul-aerian-al-romaniei-iar-alte-doua-au-fost-detectate-de-radare-avioane-f-16-ridicate-de-la-sol-4086659",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T14:15Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "alte două aparate de zbor au fost detectate ulterior de radarele Armatei Române, în timp ce se îndreptau dinspre Insula Șerpilor către teritoriul național",
+     "id": "gdelt-00a4abfffba40194-declaracion-3",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Armata Română (declaración oficial citada en digi24.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "inicio",
+      "inicio_precision",
+      "objetivo_conocido",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://antenasatelor.ro/Actualitate/doua-tinte-aeriene-au-patruns-in-spatiul-aerian-al-romaniei-mesaj-ro-alert-in-judetul-tulcea-id46389.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T16:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Locuitorii din estul județului Tulcea au fost avertizați printr-un mesaj RO-Alert",
+     "id": "gdelt-ac109357bb9f8a9f",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "antenasatelor.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://antenasatelor.ro/Actualitate/doua-tinte-aeriene-au-patruns-in-spatiul-aerian-al-romaniei-mesaj-ro-alert-in-judetul-tulcea-id46389.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T16:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "sistemul de supraveghere radar a detectat inițial două contacte radar la est de Insula Șerpilor.",
+     "id": "gdelt-ac109357bb9f8a9f-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării Naționale (declaración oficial citada en antenasatelor.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://antenasatelor.ro/Actualitate/doua-tinte-aeriene-au-patruns-in-spatiul-aerian-al-romaniei-mesaj-ro-alert-in-judetul-tulcea-id46389.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T16:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Ministerul Apărării Naționale (MApN) a anunțat, într-o postare pe pagina sa oficială de Facebook, că sistemul de supraveghere radar a detectat inițial două contacte radar",
+     "id": "gdelt-ac109357bb9f8a9f-declaracion-2",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării Naționale (MApN) (declaración oficial citada en antenasatelor.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://sofiaglobe.com/2026/12/18/captain-missing-fire-aboard-ship-in-romanian-waters-after-suspected-drone-strike",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T17:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "after a suspected drone strike six nautical miles south of Sulina in Romanian territorial waters on December 18",
+     "id": "gdelt-31e1a26af2396633",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "sofiaglobe.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://444.hu/2026/12/18/roman-vadaszgepek-lottek-le-a-legterserto-dronokat",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "a román parti vizek felett lépett be az ország légterébe",
+     "id": "gdelt-985d398d059fcf57",
+     "idioma": "hu",
+     "interna_fuera_de_ucrania": false,
+     "medio": "444.hu",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://444.hu/2026/12/18/roman-vadaszgepek-lottek-le-a-legterserto-dronokat",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "kettő közülük behatolt a román légtérbe - közölte a román védelmi minisztérium (MAPN)",
+     "id": "gdelt-985d398d059fcf57-declaracion-1",
+     "idioma": "hu",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerio de Defensa de Rumanía (MAPN) (declaración oficial citada en 444.hu)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "localidad",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://jurnalul.ro/stiri/observator/trei-nave-lovite-drone-marea-neagra-romania-notifica-aliatii-nato-ue-1052542.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "România își notifică partenerii din NATO și statele membre UE despre atacurile cu drone din Marea Neagră.",
+     "id": "gdelt-ac26c00082c6e389",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "jurnalul.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://jurnalul.ro/stiri/observator/trei-nave-lovite-drone-marea-neagra-romania-notifica-aliatii-nato-ue-1052542.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "România își notifică partenerii din NATO și statele membre UE despre atacurile cu drone din Marea Neagră.",
+     "id": "gdelt-ac26c00082c6e389-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Guvernul României (declaración oficial citada en jurnalul.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://jurnalul.ro/stiri/observator/trei-nave-lovite-drone-marea-neagra-romania-notifica-aliatii-nato-ue-1052542.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Purtătorul de cuvânt al Guvernului, Dan Cărbunaru, a anunțat că România își notifică partenerii din NATO și statele membre UE despre atacurile cu drone",
+     "id": "gdelt-ac26c00082c6e389-declaracion-2",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Guvernul României (declaración oficial citada en jurnalul.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://jurnalul.ro/stiri/observator/trei-nave-lovite-drone-marea-neagra-romania-notifica-aliatii-nato-ue-1052542.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Oficialul a confirmat că dronele implicate în incidente au fost aeriene",
+     "id": "gdelt-ac26c00082c6e389-declaracion-3",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării (declaración oficial citada en jurnalul.ro)",
+     "publica": false,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://wiadomosci.wp.pl/dwa-statki-zaatakowane-dronami-incydent-u-wybrzezy-kraju-nato-7363067337734624a",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T20:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Dwa statki handlowe zostały w piątek zaatakowane dronami na Morzu Czarnym, w granicach rumuńskich wód terytorialnych.",
+     "id": "gdelt-ce51b11c4a270f2a",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "wiadomosci.wp.pl",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://wiadomosci.wp.pl/dwa-statki-zaatakowane-dronami-incydent-u-wybrzezy-kraju-nato-7363067337734624a",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T20:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "O atakach poinformował wiceminister spraw wewnętrznych Rumunii Raed Arafat.",
+     "id": "gdelt-ce51b11c4a270f2a-declaracion-1",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Raed Arafat, viceministro del Interior de Rumanía (declaración oficial citada en wiadomosci.wp.pl)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "dron_estatal",
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Tre navi commerciali sono state attaccate da droni nel tardo pomeriggio di ieri nelle acque territoriali della Romania",
+     "id": "gdelt-2cc5e4aaed9e93e3",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "dire.it",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Tre navi commerciali sono state attaccate da droni nel tardo pomeriggio di ieri nelle acque territoriali della Romania, ha dichiarato il viceministro dell’Interno rumeno",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-1",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Departamentul pentru Situații de Urgență (DSU) (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Tre navi commerciali sono state attaccate da droni nel tardo pomeriggio di ieri nelle acque territoriali della Romania",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-2",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Raed Arafat, viceministro dell'Interno rumeno y capo del DSU (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Tre navi commerciali sono state attaccate da droni nel tardo pomeriggio di ieri nelle acque territoriali della Romania",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-3",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "viceministro dell'Interno rumeno Raed Arafat (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "un attacco con drone ha preso di mira la nave Sultan a circa 4,3 chilometri a sud-est dell’ingresso del braccio di Sulina",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-4",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "viceministro dell'Interno rumeno Raed Arafat (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://romaniatv.net/bolojan-condamna-atacurile-cu-drone-in-marea-neagra-romania-trebuie-sa",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Condamn ferm atacurile cu drone asupra navelor comerciale aflate în apele teritoriale ale României, în apropiere de Sulina.",
+     "id": "gdelt-1fe8225081c227df",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "romaniatv.net",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://romaniatv.net/bolojan-condamna-atacurile-cu-drone-in-marea-neagra-romania-trebuie-sa",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Condamn ferm atacurile cu drone asupra navelor comerciale aflate în apele teritoriale ale României, în apropiere de Sulina.",
+     "id": "gdelt-1fe8225081c227df-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ilie Bolojan (declaración oficial citada en romaniatv.net)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Three commercial ships were hit by drones in the Black Sea off the coast of Romania on Friday",
+     "id": "gdelt-48831d330eb752e4",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "politico.eu",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:15Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "in what Romania’s Foreign Affairs Ministry called a “new irresponsible escalation,” according to News.ro",
+     "id": "gdelt-48831d330eb752e4-declaracion-1",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Romania's Foreign Affairs Ministry (declaración oficial citada en politico.eu)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:15Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "in what Romania’s Foreign Affairs Ministry called a “new irresponsible escalation,”",
+     "id": "gdelt-48831d330eb752e4-declaracion-2",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Romania's Foreign Affairs Ministry (declaración oficial citada en politico.eu)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://finchannel.com/russian-hybrid-attacks-test-nato-as-drones-strike-ships-in-romanian-waters/145763/world-2/2026/12",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T10:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Three merchant ships came under drone attack near Romania’s Black Sea coast on Friday",
+     "id": "gdelt-e1d20305d74c4fa0",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "finchannel.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://finchannel.com/russian-hybrid-attacks-test-nato-as-drones-strike-ships-in-romanian-waters/145763/world-2/2026/12",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T10:15Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Romanian President Nicușor Dan accused Russia on Saturday of launching the drones from occupied Crimea",
+     "id": "gdelt-e1d20305d74c4fa0-declaracion-1",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Nicușor Dan (declaración oficial citada en finchannel.com)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "es_incidente",
+      "evidencia",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://notiziegeopolitiche.net/la-romania-accusa-la-russia-per-i-3-mercantili-colpiti-nel-mar-nero-nessun-dubbio-abbattuto-un-drone",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T13:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "La Romania accusa la Russia per i 3 mercantili colpiti nel Mar Nero: «Nessun dubbio». Abbattuto un drone.",
+     "id": "gdelt-25b5d3fc1f747ac8",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "notiziegeopolitiche.net",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://notiziegeopolitiche.net/la-romania-accusa-la-russia-per-i-3-mercantili-colpiti-nel-mar-nero-nessun-dubbio-abbattuto-un-drone",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T13:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "La Romania accusa la Russia per i 3 mercantili colpiti nel Mar Nero: «Nessun dubbio».",
+     "id": "gdelt-25b5d3fc1f747ac8-declaracion-1",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Gobierno de Rumanía (declaración oficial citada en notiziegeopolitiche.net)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "inicio_precision",
+      "localidad",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://actmedia.eu/daily/tulcea-a-new-ro-alert-message-regarding-a-possible-drone-incursion/123325",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-24T10:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "The population of Tulcea received on Wednesday, around 13:26 a new RO-ALERT message about a possible drone incursion",
+     "id": "gdelt-71a812c3fb007c3b",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "actmedia.eu",
+     "publica": true,
+     "replicas": 0
+    }
+   ],
+   "id": "EODI-2026-01093",
+   "lugar": {
+    "nivel": "region",
+    "pais": "RO",
+    "region": "Tulcea",
+    "suceso": "județului Tulcea"
+   },
+   "origen_demostrado_por": [
+    "rastreo"
+   ],
+   "presencia_dron": "confirmada",
+   "pruebas": {
+    "dron_estatal": true,
+    "entrada_exterior": true,
+    "evidencia": [
+     "caida",
+     "derribo",
+     "explosion",
+     "rastreo"
+    ]
+   },
+   "respuesta": {
+    "medidas": [
+     "cazas"
+    ]
+   },
+   "tiempo": {
+    "inicio": {
+     "precision": "dia",
+     "valor": "2026-12-18T00:00Z"
+    },
+    "origen_inicio": {
+     "fuente_id": "gdelt-00a4abfffba40194",
+     "motivo": "«vineri» en una nota publicada el 2026-12-18 16:15 (hora local del medio)",
+     "tipo": "relativa"
+    }
+   },
+   "tipo": "incursion",
+   "titulo": {
+    "en": "Drones and aerial targets enter Romanian airspace near Tulcea; F-16s scrambled",
+    "es": "Drones y objetivos aéreos entran en el espacio aéreo de Rumanía en la zona de Tulcea; despegan F-16"
+   },
+   "zona": {
+    "grupo": "frontera",
+    "motivo": "ataque"
+   }
+  },
+  "EODI-2026-01095": {
+   "afirmaciones": [
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.75,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Sulina",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "no_confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "dia"
+    },
+    {
+     "campo": "localidad",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "Sulina"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Sulina",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": true
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "RO"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-ac26c00082c6e389",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 1.0,
+     "fuente_id": "gdelt-ac26c00082c6e389-declaracion-1",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Morzu Czarnym",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": "RO"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-ce51b11c4a270f2a",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "dron_estatal",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": true
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": [
+      "caida",
+      "explosion"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "2026-12-18T15:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "hora"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": {
+      "nivel": "region",
+      "nombre": "mar Nero di fronte al canale di Sulina",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": [
+      "cazas"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "incursion"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 1.0,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": {
+      "max": 4,
+      "min": 4
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": true
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Sulina",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": "no_confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-1fe8225081c227df",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Black Sea off the coast of Romania",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": "RO"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-48831d330eb752e4",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": {
+      "max": 3,
+      "min": 3
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "2026-12-18"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Romania’s Black Sea coast",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "no_confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-e1d20305d74c4fa0",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 1.0,
+     "fuente_id": "gdelt-e1d20305d74c4fa0-declaracion-1",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Mar Nero",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-25b5d3fc1f747ac8",
+     "valor": "RO"
+    }
+   ],
+   "consecuencias": {
+    "cierre": {
+     "valor": "desconocido"
+    }
+   },
+   "control": {
+    "alta": {
+     "precision": "minuto",
+     "valor": "2026-12-18T18:17Z"
+    },
+    "candidato": "CAND-20261218T1730-gkg:4:45.1500:29.6667:RO:Sulina-avistamiento",
+    "huella_fuentes": "e4208d5b4b1a95c2abda6033465c29508ffb67d93172cb75cb2b76453a93557d",
+    "ultima_actualizacion": {
+     "precision": "minuto",
+     "valor": "2026-12-20T13:17Z"
+    },
+    "version_extractor": "ficha/5"
+   },
+   "drones": {
+    "numero": {
+     "max": 4,
+     "min": 4
+    }
+   },
+   "estado": {
+    "actual": "confirmado",
+    "historial": [
+     {
+      "estado": "notificado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-18T17:30Z"
+      },
+      "fuente_id": "gdelt-31e1a26af2396633"
+     },
+     {
+      "estado": "confirmado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-18T19:45Z"
+      },
+      "fuente_id": "gdelt-ac26c00082c6e389-declaracion-1"
+     }
+    ]
+   },
+   "fuentes": [
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://sofiaglobe.com/2026/12/18/captain-missing-fire-aboard-ship-in-romanian-waters-after-suspected-drone-strike",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T17:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "after a suspected drone strike six nautical miles south of Sulina in Romanian territorial waters on December 18",
+     "id": "gdelt-31e1a26af2396633",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "sofiaglobe.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "localidad",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://jurnalul.ro/stiri/observator/trei-nave-lovite-drone-marea-neagra-romania-notifica-aliatii-nato-ue-1052542.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "România își notifică partenerii din NATO și statele membre UE despre atacurile cu drone din Marea Neagră.",
+     "id": "gdelt-ac26c00082c6e389",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "jurnalul.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://jurnalul.ro/stiri/observator/trei-nave-lovite-drone-marea-neagra-romania-notifica-aliatii-nato-ue-1052542.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "România își notifică partenerii din NATO și statele membre UE despre atacurile cu drone din Marea Neagră.",
+     "id": "gdelt-ac26c00082c6e389-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Guvernul României (declaración oficial citada en jurnalul.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://jurnalul.ro/stiri/observator/trei-nave-lovite-drone-marea-neagra-romania-notifica-aliatii-nato-ue-1052542.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Purtătorul de cuvânt al Guvernului, Dan Cărbunaru, a anunțat că România își notifică partenerii din NATO și statele membre UE despre atacurile cu drone",
+     "id": "gdelt-ac26c00082c6e389-declaracion-2",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Guvernul României (declaración oficial citada en jurnalul.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://jurnalul.ro/stiri/observator/trei-nave-lovite-drone-marea-neagra-romania-notifica-aliatii-nato-ue-1052542.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T19:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Oficialul a confirmat că dronele implicate în incidente au fost aeriene",
+     "id": "gdelt-ac26c00082c6e389-declaracion-3",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării (declaración oficial citada en jurnalul.ro)",
+     "publica": false,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://wiadomosci.wp.pl/dwa-statki-zaatakowane-dronami-incydent-u-wybrzezy-kraju-nato-7363067337734624a",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T20:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Dwa statki handlowe zostały w piątek zaatakowane dronami na Morzu Czarnym, w granicach rumuńskich wód terytorialnych.",
+     "id": "gdelt-ce51b11c4a270f2a",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "wiadomosci.wp.pl",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://wiadomosci.wp.pl/dwa-statki-zaatakowane-dronami-incydent-u-wybrzezy-kraju-nato-7363067337734624a",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-18T20:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "O atakach poinformował wiceminister spraw wewnętrznych Rumunii Raed Arafat.",
+     "id": "gdelt-ce51b11c4a270f2a-declaracion-1",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Raed Arafat, viceministro del Interior de Rumanía (declaración oficial citada en wiadomosci.wp.pl)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "dron_estatal",
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Tre navi commerciali sono state attaccate da droni nel tardo pomeriggio di ieri nelle acque territoriali della Romania",
+     "id": "gdelt-2cc5e4aaed9e93e3",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "dire.it",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Tre navi commerciali sono state attaccate da droni nel tardo pomeriggio di ieri nelle acque territoriali della Romania, ha dichiarato il viceministro dell’Interno rumeno",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-1",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Departamentul pentru Situații de Urgență (DSU) (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Tre navi commerciali sono state attaccate da droni nel tardo pomeriggio di ieri nelle acque territoriali della Romania",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-2",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Raed Arafat, viceministro dell'Interno rumeno y capo del DSU (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Tre navi commerciali sono state attaccate da droni nel tardo pomeriggio di ieri nelle acque territoriali della Romania",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-3",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "viceministro dell'Interno rumeno Raed Arafat (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "un attacco con drone ha preso di mira la nave Sultan a circa 4,3 chilometri a sud-est dell’ingresso del braccio di Sulina",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-4",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "viceministro dell'Interno rumeno Raed Arafat (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://romaniatv.net/bolojan-condamna-atacurile-cu-drone-in-marea-neagra-romania-trebuie-sa",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Condamn ferm atacurile cu drone asupra navelor comerciale aflate în apele teritoriale ale României, în apropiere de Sulina.",
+     "id": "gdelt-1fe8225081c227df",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "romaniatv.net",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://romaniatv.net/bolojan-condamna-atacurile-cu-drone-in-marea-neagra-romania-trebuie-sa",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Condamn ferm atacurile cu drone asupra navelor comerciale aflate în apele teritoriale ale României, în apropiere de Sulina.",
+     "id": "gdelt-1fe8225081c227df-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ilie Bolojan (declaración oficial citada en romaniatv.net)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Three commercial ships were hit by drones in the Black Sea off the coast of Romania on Friday",
+     "id": "gdelt-48831d330eb752e4",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "politico.eu",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:15Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "in what Romania’s Foreign Affairs Ministry called a “new irresponsible escalation,” according to News.ro",
+     "id": "gdelt-48831d330eb752e4-declaracion-1",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Romania's Foreign Affairs Ministry (declaración oficial citada en politico.eu)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://politico.eu/article/three-ships-hit-by-drones-black-sea-coast-romania",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T12:15Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "in what Romania’s Foreign Affairs Ministry called a “new irresponsible escalation,”",
+     "id": "gdelt-48831d330eb752e4-declaracion-2",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Romania's Foreign Affairs Ministry (declaración oficial citada en politico.eu)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://finchannel.com/russian-hybrid-attacks-test-nato-as-drones-strike-ships-in-romanian-waters/145763/world-2/2026/12",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T10:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Three merchant ships came under drone attack near Romania’s Black Sea coast on Friday",
+     "id": "gdelt-e1d20305d74c4fa0",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "finchannel.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://finchannel.com/russian-hybrid-attacks-test-nato-as-drones-strike-ships-in-romanian-waters/145763/world-2/2026/12",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T10:15Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Romanian President Nicușor Dan accused Russia on Saturday of launching the drones from occupied Crimea",
+     "id": "gdelt-e1d20305d74c4fa0-declaracion-1",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Nicușor Dan (declaración oficial citada en finchannel.com)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "es_incidente",
+      "evidencia",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://notiziegeopolitiche.net/la-romania-accusa-la-russia-per-i-3-mercantili-colpiti-nel-mar-nero-nessun-dubbio-abbattuto-un-drone",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T13:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "La Romania accusa la Russia per i 3 mercantili colpiti nel Mar Nero: «Nessun dubbio». Abbattuto un drone.",
+     "id": "gdelt-25b5d3fc1f747ac8",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "notiziegeopolitiche.net",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://notiziegeopolitiche.net/la-romania-accusa-la-russia-per-i-3-mercantili-colpiti-nel-mar-nero-nessun-dubbio-abbattuto-un-drone",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T13:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "La Romania accusa la Russia per i 3 mercantili colpiti nel Mar Nero: «Nessun dubbio».",
+     "id": "gdelt-25b5d3fc1f747ac8-declaracion-1",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Gobierno de Rumanía (declaración oficial citada en notiziegeopolitiche.net)",
+     "publica": true,
+     "replicas": 0
+    }
+   ],
+   "fusionado_en": "EODI-2026-01093",
+   "id": "EODI-2026-01095",
+   "lugar": {
+    "geocodificacion": "frase_origen",
+    "nivel": "localidad",
+    "pais": "RO",
+    "punto": {
+     "lat": 45.15564,
+     "lon": 29.65403
+    },
+    "radio_km": 3.0,
+    "region": "Tulcea",
+    "suceso": "Sulina"
+   },
+   "presencia_dron": "confirmada",
+   "pruebas": {
+    "dron_estatal": true,
+    "entrada_exterior": true,
+    "evidencia": [
+     "caida",
+     "derribo",
+     "explosion"
+    ]
+   },
+   "respuesta": {
+    "medidas": [
+     "cazas"
+    ]
+   },
+   "tiempo": {
+    "inicio": {
+     "precision": "dia",
+     "valor": "2026-12-18T00:00Z"
+    },
+    "origen_inicio": {
+     "fuente_id": "gdelt-31e1a26af2396633",
+     "motivo": "«18 december» en una nota publicada el 2026-12-18 19:30 (hora local del medio)",
+     "tipo": "explicita"
+    }
+   },
+   "tipo": "sobrevuelo",
+   "titulo": {
+    "en": "Captain missing and fire aboard tanker after drone strike off Sulina",
+    "es": "Capitán desaparecido e incendio en un petrolero tras un ataque de dron frente a Sulina"
+   },
+   "zona": {
+    "grupo": "frontera",
+    "motivo": "ataque"
+   }
+  },
+  "EODI-2026-01099": {
+   "afirmaciones": [
+    {
+     "campo": "dron_estatal",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": true
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": {
+      "max": 4,
+      "min": 4
+     }
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-c0050ea91657751a",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": [
+      "caida",
+      "explosion"
+     ]
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": {
+      "nivel": "region",
+      "nombre": "canale di Sulina",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": [
+      "cazas"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "incursion"
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "valor": "2026-12-18T15:00"
+    }
+   ],
+   "atribucion": {
+    "actor": "Rusia",
+    "autoridad": "Nicusor Dan, presidente de Rumanía",
+    "fecha": {
+     "precision": "aproximada",
+     "valor": "2026-12-19T07:00Z"
+    },
+    "pais": "RU",
+    "tipo": "estado"
+   },
+   "consecuencias": {
+    "cierre": {
+     "valor": "desconocido"
+    }
+   },
+   "control": {
+    "alta": {
+     "precision": "minuto",
+     "valor": "2026-12-19T08:17Z"
+    },
+    "candidato": "CAND-20261219T0700-gkg:4:44.4333:26.1000:RO:Bucharest-militar",
+    "huella_fuentes": "5c6182a618d6d844d744fc15646ce7397d4570504bce3424ac3e040e867b382e",
+    "ultima_actualizacion": {
+     "precision": "minuto",
+     "valor": "2026-12-19T17:17Z"
+    },
+    "version_extractor": "ficha/5"
+   },
+   "drones": {
+    "numero": {
+     "max": 4,
+     "min": 4
+    }
+   },
+   "estado": {
+    "actual": "atribuido",
+    "historial": [
+     {
+      "estado": "notificado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-19T07:00Z"
+      },
+      "fuente_id": "gdelt-2cc5e4aaed9e93e3"
+     },
+     {
+      "estado": "confirmado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-19T07:00Z"
+      },
+      "fuente_id": "gdelt-2cc5e4aaed9e93e3-declaracion-1"
+     },
+     {
+      "estado": "atribuido",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-19T07:00Z"
+      },
+      "fuente_id": "gdelt-2cc5e4aaed9e93e3-declaracion-3"
+     }
+    ]
+   },
+   "fuentes": [
+    {
+     "campos_respaldados": [
+      "dron_estatal",
+      "drones",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "L'attacco è avvenuto nel mar Nero di fronte al canale di Sulina, il principale sbocco fluviale del Danubio.",
+     "id": "gdelt-2cc5e4aaed9e93e3",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "dire.it",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "entrada_exterior"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://aol.co.uk/articles/ww3-fears-erupt-fighter-jets-092300000.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T10:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Romania will respond to these incursions, particularly given that targets were hit in Romanian territorial waters.",
+     "id": "gdelt-c0050ea91657751a",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "aol.co.uk",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Tre navi commerciali sono state attaccate da droni nel tardo pomeriggio di ieri nelle acque territoriali della Romania, ha dichiarato il viceministro dell’Interno rumeno",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-1",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Departamentul pentru Situații de Urgență (DSU) (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://aol.co.uk/articles/ww3-fears-erupt-fighter-jets-092300000.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T10:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Romania will respond to these incursions, particularly given that targets were hit in Romanian territorial waters.",
+     "id": "gdelt-c0050ea91657751a-declaracion-2",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării (Radu Oprea) (declaración oficial citada en aol.co.uk)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Non c’è assolutamente alcun dubbio: si tratta di un’aggressione russa contro navi commerciali",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-3",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Nicusor Dan, presidente de Rumanía (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://dire.it/19-12-2026/1301005-tre-navi-colpite-da-droni-in-romania-lattacco-in-acque-territoriali-si-alzano-i-caccia-della-nato",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T07:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "un attacco con drone ha preso di mira la nave Sultan a circa 4,3 chilometri a sud-est dell’ingresso del braccio di Sulina",
+     "id": "gdelt-2cc5e4aaed9e93e3-declaracion-4",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "viceministro dell'Interno rumeno Raed Arafat (declaración oficial citada en dire.it)",
+     "publica": true,
+     "replicas": 0
+    }
+   ],
+   "fusionado_en": "EODI-2026-01095",
+   "id": "EODI-2026-01099",
+   "lugar": {
+    "geocodificacion": "frase_origen",
+    "nivel": "localidad",
+    "pais": "RO",
+    "punto": {
+     "lat": 45.15564,
+     "lon": 29.65403
+    },
+    "radio_km": 3.0,
+    "region": "Tulcea",
+    "suceso": "canale di Sulina"
+   },
+   "origen_demostrado_por": [
+    "autoridad"
+   ],
+   "presencia_dron": "confirmada",
+   "pruebas": {
+    "dron_estatal": true,
+    "entrada_exterior": true,
+    "evidencia": [
+     "caida",
+     "explosion"
+    ]
+   },
+   "respuesta": {
+    "medidas": [
+     "cazas"
+    ]
+   },
+   "tiempo": {
+    "inicio": {
+     "precision": "hora",
+     "valor": "2026-12-18T15:00Z"
+    },
+    "origen_inicio": {
+     "fuente_id": "gdelt-2cc5e4aaed9e93e3",
+     "motivo": "«ieri» en una nota publicada el 2026-12-19 08:00 (hora local del medio)",
+     "tipo": "relativa"
+    }
+   },
+   "tipo": "incursion",
+   "titulo": {
+    "en": "Drones strike three ships off the Sulina channel in Romanian Black Sea waters",
+    "es": "Drones atacan tres buques frente al canal de Sulina, en aguas rumanas del mar Negro"
+   }
+  },
+  "EODI-2026-01102": {
+   "afirmaciones": [
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": "2026-12-19T14:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": "hora"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Mării Negre",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "valor": "incursion"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.75,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": "2026-12-19T14:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": "hora"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Marea Neagră",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-a1ef0f191f6d513d",
+     "valor": "incursion"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": "2026-12-19T14:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": "minuto"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": {
+      "nivel": "region",
+      "nombre": "mar Negro",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": "2026-12-19T14:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": "hora"
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-c5bfea04d7318795",
+     "valor": "incursion"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": "2026-12-19"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Černé moře",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-47aa37426bfff09a",
+     "valor": "incursion"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": "2026-12-19T14:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": "minuto"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": {
+      "nivel": "region",
+      "nombre": "mar Negro",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-5b51687cc96ddebd",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-4923701998d11c8d",
+     "valor": true
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-4923701998d11c8d",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-4923701998d11c8d",
+     "valor": "RO"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-4923701998d11c8d",
+     "valor": "incursion"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 1.0,
+     "fuente_id": "gdelt-4923701998d11c8d-declaracion-1",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.55,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": "2026-12-19T14:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": "hora"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Mării Negre",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-b4e7381c4dc78be6",
+     "valor": "incursion"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-fa995dd76d16a392",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": {
+      "nivel": "region",
+      "nombre": "mar Negro",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-0b8456199480f370",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": "2026-12-19T14:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": "hora"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Morze Czarne",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-fb2243c4c7ef2221",
+     "valor": "sobrevuelo"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "entrada_exterior",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": true
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": "2026-12-19"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": "dia"
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-2cd8548a67fc872d",
+     "valor": "incursion"
+    },
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": true
+    },
+    {
+     "campo": "evidencia",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": [
+      "derribo"
+     ]
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": "2026-12-20"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.5,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": "dia"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": {
+      "nivel": "region",
+      "nombre": "Černé moře",
+      "pais": "RO",
+      "region": ""
+     }
+    },
+    {
+     "campo": "medidas",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": [
+      "cazas",
+      "derribo"
+     ]
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": false
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-2647c38dd1a21abe",
+     "valor": "incursion"
+    }
+   ],
+   "consecuencias": {
+    "cierre": {
+     "valor": "desconocido"
+    }
+   },
+   "control": {
+    "alta": {
+     "precision": "minuto",
+     "valor": "2026-12-19T16:17Z"
+    },
+    "candidato": "CAND-20261219T1500-gkg:4:46.0333:26.7500:RO:Fetesti-espacio_aereo",
+    "huella_fuentes": "7d46d39f54422195922427f0cd449e83156a2da48c3f00caf572477a3035f0cf",
+    "ultima_actualizacion": {
+     "precision": "minuto",
+     "valor": "2026-12-21T00:17Z"
+    },
+    "version_extractor": "ficha/5"
+   },
+   "drones": {
+    "numero": {
+     "max": 1,
+     "min": 1
+    }
+   },
+   "estado": {
+    "actual": "confirmado",
+    "historial": [
+     {
+      "estado": "notificado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-19T15:00Z"
+      },
+      "fuente_id": "gdelt-89d61feba3bceafc"
+     },
+     {
+      "estado": "confirmado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-19T15:00Z"
+      },
+      "fuente_id": "gdelt-89d61feba3bceafc-declaracion-1"
+     }
+    ]
+   },
+   "fuentes": [
+    {
+     "credibilidad": 3,
+     "enlace": "https://radioresita.ro/actualitate/isu-timis-a-primit-o-autocisterna-de-30-000-de-litri-si-trei-drone-pentru-interventii",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T14:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "ISU Timiș a primit o autocisternă de 30.000 de litri și trei drone pentru intervenții » Radio România Reșița",
+     "id": "gdelt-388c6cf883c7ec0b",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "radioresita.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://digi24.ro/stiri/actualitate/drona-doborata-deasupra-marii-negre-dupa-ce-a-intrat-in-spatiul-aerian-al-romaniei-anuntul-mapn-4087723",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "O dronă care a pătruns în spațiul aerian al României a fost doborâtă sâmbătă deasupra Mării Negre",
+     "id": "gdelt-89d61feba3bceafc",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "digi24.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://digi24.ro/stiri/actualitate/drona-doborata-deasupra-marii-negre-dupa-ce-a-intrat-in-spatiul-aerian-al-romaniei-anuntul-mapn-4087723",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "a fost doborâtă sâmbătă deasupra Mării Negre, anunță Ministerul Apărării Naționale",
+     "id": "gdelt-89d61feba3bceafc-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării Naționale (declaración oficial citada en digi24.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://digi24.ro/stiri/actualitate/drona-doborata-deasupra-marii-negre-dupa-ce-a-intrat-in-spatiul-aerian-al-romaniei-anuntul-mapn-4087723",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Piloții noștri au doborât astăzi o dronă intrată în spațiul aerian românesc!",
+     "id": "gdelt-89d61feba3bceafc-declaracion-2",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării Naționale (declaración oficial citada en digi24.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://romaniatv.net/alerta-la-marea-neagra-o-drona-a-fost-doborata-de-pilotii-romani-de-f-16-dupa-ce-a-intrat-in-spatiul-aerian-al-tarii_9987280.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Alertă la Marea Neagră! O dronă a fost doborâtă de piloții români de F-16 după ce a intrat în spațiul aerian al țării",
+     "id": "gdelt-7cc255c03401a536",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "romaniatv.net",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://romaniatv.net/alerta-la-marea-neagra-o-drona-a-fost-doborata-de-pilotii-romani-de-f-16-dupa-ce-a-intrat-in-spatiul-aerian-al-tarii_9987280.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:30Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "„Piloții noștri au doborât astăzi o dronă intrată în spațiul aerian românesc!”",
+     "id": "gdelt-7cc255c03401a536-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării Naționale (declaración oficial citada en romaniatv.net)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://romaniatv.net/alerta-la-marea-neagra-o-drona-a-fost-doborata-de-pilotii-romani-de-f-16-dupa-ce-a-intrat-in-spatiul-aerian-al-tarii_9987280.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:30Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "„Piloții noștri au doborât astăzi o dronă intrată în spațiul aerian românesc!”, a transmis Ministerul Apărării Naționale.",
+     "id": "gdelt-7cc255c03401a536-declaracion-4",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "MApN (declaración oficial citada en romaniatv.net)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://romaniatv.net/alerta-la-marea-neagra-o-drona-a-fost-doborata-de-pilotii-romani-de-f-16-dupa-ce-a-intrat-in-spatiul-aerian-al-tarii_9987280.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "„Drona a fost doborâtă deasupra Mării Negre”, a precizat MApN.",
+     "id": "gdelt-7cc255c03401a536-declaracion-6",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerio de Defensa (declaración oficial citada en romaniatv.net)",
+     "publica": false,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://europafm.ro/mapn-pilotii-romani-au-doborat-o-drona-intrata-in-spatiul-aerian-romanesc",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Drona a fost doborâtă deasupra Mării Negre – se arată într-o postare a Ministerului Apărării Naționale.",
+     "id": "gdelt-a1ef0f191f6d513d",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "europafm.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://europafm.ro/mapn-pilotii-romani-au-doborat-o-drona-intrata-in-spatiul-aerian-romanesc",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:30Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Piloții noștri au doborât astăzi o dronă intrată în spațiul aerian românesc – anunță MApN.",
+     "id": "gdelt-a1ef0f191f6d513d-declaracion-2",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "MApN (declaración oficial citada en europafm.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://europafm.ro/mapn-pilotii-romani-au-doborat-o-drona-intrata-in-spatiul-aerian-romanesc",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:30Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Drona a fost doborâtă deasupra Mării Negre – se arată într-o postare a Ministerului Apărării Naționale.",
+     "id": "gdelt-a1ef0f191f6d513d-declaracion-3",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "MApN (declaración oficial citada en europafm.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://ziare.com/mapn/drona-doborata-marea-neagra-2054681",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Piloții români au doborât încă o dronă intrată în spațiul aerian al României. Anunțul MApN",
+     "id": "gdelt-6bc8ff115b94d264",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "ziare.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://ziare.com/mapn/drona-doborata-marea-neagra-2054681",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "O dronă intrată în spațiul aerian românesc a fost doborâtă sâmbătă deasupra Mării Negre, anunță MApN.",
+     "id": "gdelt-6bc8ff115b94d264-declaracion-5",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "MApN (declaración oficial citada en ziare.com)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://news.yam.md/ro/story/99240813",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "AGORA | O dronă intrată în spațiul aerian românesc, doborâtă deasupra Mării Negre. Mai multe mesaje RO-Alert, transmise în cursul zilei",
+     "id": "gdelt-b48e06548f8b30a7",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "news.yam.md",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://news.yam.md/ro/story/99237459",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Piloții români au doborât sâmbătă, în jurul orei 16:00, o dronă intrată în spațiul aerian al României, deasupra Mării Negre",
+     "id": "gdelt-c5bfea04d7318795",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "news.yam.md",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://news.yam.md/ro/story/99237459",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "„Piloții noștri au doborât astăzi o dronă intrată în spațiul aerian românesc”",
+     "id": "gdelt-c5bfea04d7318795-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării Naționale (declaración oficial citada en news.yam.md)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://ta3.com/zahranicie/clanok/1089181/rumunsko-zostrelilo-dron-vo-svojom-vzdusnom-priestore-prezident-obvinil-rusko-zo-stupnovania-utokov",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Rumunsko zostrelilo dron vo svojom vzdušnom priestore. Prezident obvinil Rusko zo stupňovania útokov",
+     "id": "gdelt-fa995dd76d16a392",
+     "idioma": "sk",
+     "interna_fuera_de_ucrania": false,
+     "medio": "ta3.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://ta3.com/zahranicie/clanok/1089181/rumunsko-zostrelilo-dron-vo-svojom-vzdusnom-priestore-prezident-obvinil-rusko-zo-stupnovania-utokov",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Rumunský prezident Nicușor Dan obvinil Rusko z piatkových dronových útokov na tri obchodné lode",
+     "id": "gdelt-fa995dd76d16a392-declaracion-2",
+     "idioma": "sk",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Nicușor Dan, presidente de Rumanía (declaración oficial citada en ta3.com)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://ta3.com/zahranicie/clanok/1089181/rumunsko-zostrelilo-dron-vo-svojom-vzdusnom-priestore-prezident-obvinil-rusko-zo-stupnovania-utokov",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T15:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Rumunský prezident Nicușor Dan obvinil Rusko z piatkových dronových útokov na tri obchodné lode",
+     "id": "gdelt-fa995dd76d16a392-declaracion-3",
+     "idioma": "sk",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Nicușor Dan, presidente de Rumanía (declaración oficial citada en ta3.com)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://denik.cz/evropa/rumunska-stihacka-sestrelila-ve-svem-vzdusnem-prostoru-nad-cernym-morem-dron",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T16:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Rumunská stíhačka sestřelila ve svém vzdušném prostoru nad Černým mořem dron",
+     "id": "gdelt-7f3305f055090bb9",
+     "idioma": "cs",
+     "interna_fuera_de_ucrania": false,
+     "medio": "denik.cz",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://efe.com/euro-efe/2026-12-19/rumania-derriba-dron-espacio-aereo-mar-negro",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T16:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Las Fuerzas Aéreas de Rumanía derribaron este sábado un dron que había violado el espacio aéreo nacional sobre el mar Negro",
+     "id": "gdelt-0b8456199480f370",
+     "idioma": "es",
+     "interna_fuera_de_ucrania": false,
+     "medio": "efe.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://efe.com/euro-efe/2026-12-19/rumania-derriba-dron-espacio-aereo-mar-negro",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T16:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Nuestros pilotos han derribado hoy un dron que había entrado en el espacio aéreo rumano",
+     "id": "gdelt-0b8456199480f370-declaracion-1",
+     "idioma": "es",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerio de Defensa de Rumanía (declaración oficial citada en efe.com)",
+     "publica": false,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://novinky.cz/clanek/zahranicni-evropa-rumunsko-sestrelilo-dron-40614751",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T16:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Rumunská stíhačka F-16 sestřelila nad Černým mořem dron, uvedlo v sobotu podle agentury Reuters rumunské ministerstvo obrany.",
+     "id": "gdelt-47aa37426bfff09a",
+     "idioma": "cs",
+     "interna_fuera_de_ucrania": false,
+     "medio": "novinky.cz",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://novinky.cz/clanek/zahranicni-evropa-rumunsko-sestrelilo-dron-40614751",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T16:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Rumunská stíhačka F-16 sestřelila nad Černým mořem dron, uvedlo v sobotu podle agentury Reuters rumunské ministerstvo obrany.",
+     "id": "gdelt-47aa37426bfff09a-declaracion-1",
+     "idioma": "cs",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerstvo obrany Rumunska (declaración oficial citada en novinky.cz)",
+     "publica": false,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://novinky.cz/clanek/zahranicni-evropa-rumunsko-sestrelilo-dron-40614751",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T16:30Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Rumunský prezident Nicušor Dan obvinil Rusko z pátečních dronových útoků na trojici obchodních lodí v Černém moři.",
+     "id": "gdelt-47aa37426bfff09a-declaracion-2",
+     "idioma": "cs",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Nicušor Dan, prezident Rumunska (declaración oficial citada en novinky.cz)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://forbes.ro/o-drona-intrata-in-spatiul-aerian-al-romaniei-a-fost-doborata-de-avioane-f-16-deasupra-marii-negre-538129",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T16:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "O dronă intrată în spațiul aerian al României a fost doborâtă de avioane F-16 deasupra Mării Negre",
+     "id": "gdelt-5b8c48b7cac8510c",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "forbes.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://ilfattoquotidiano.it/2026/12/19/mar-nero-drone-abbattuto-romania-notizie/8608054",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Un caccia F-16 romeno ha abbattuto un drone nello spazio aereo del Paese, sopra il Mar Nero.",
+     "id": "gdelt-4923701998d11c8d",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "ilfattoquotidiano.it",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://ilfattoquotidiano.it/2026/12/19/mar-nero-drone-abbattuto-romania-notizie/8608054",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Un caccia F-16 romeno ha abbattuto un drone nello spazio aereo del Paese, sopra il Mar Nero. Lo ha reso noto il ministero della Difesa",
+     "id": "gdelt-4923701998d11c8d-declaracion-1",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării (ministero della Difesa) (declaración oficial citada en ilfattoquotidiano.it)",
+     "publica": false,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://ilfattoquotidiano.it/2026/12/19/mar-nero-drone-abbattuto-romania-notizie/8608054",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Un caccia F-16 romeno ha abbattuto un drone nello spazio aereo del Paese, sopra il Mar Nero.",
+     "id": "gdelt-4923701998d11c8d-declaracion-2",
+     "idioma": "it",
+     "interna_fuera_de_ucrania": false,
+     "medio": "ministero della Difesa (declaración oficial citada en ilfattoquotidiano.it)",
+     "publica": false,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://infobae.com/america/mundo/2026/12/19/tras-los-ataques-rusos-contra-barcos-mercantes-rumania-derribo-un-dron-que-violo-su-espacio-aereo-sobre-el-mar-negro",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Las Fuerzas Aéreas de Rumanía derribaron este sábado un dron que había violado el espacio aéreo nacional sobre el mar Negro",
+     "id": "gdelt-5b51687cc96ddebd",
+     "idioma": "es",
+     "interna_fuera_de_ucrania": false,
+     "medio": "infobae.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://infobae.com/america/mundo/2026/12/19/tras-los-ataques-rusos-contra-barcos-mercantes-rumania-derribo-un-dron-que-violo-su-espacio-aereo-sobre-el-mar-negro",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Nuestros pilotos han derribado hoy un dron que había entrado en el espacio aéreo rumano",
+     "id": "gdelt-5b51687cc96ddebd-declaracion-1",
+     "idioma": "es",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerio de Defensa de Rumanía (declaración oficial citada en infobae.com)",
+     "publica": false,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://infobae.com/america/mundo/2026/12/19/tras-los-ataques-rusos-contra-barcos-mercantes-rumania-derribo-un-dron-que-violo-su-espacio-aereo-sobre-el-mar-negro",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Las Fuerzas Aéreas de Rumanía derribaron este sábado un dron que había violado el espacio aéreo nacional sobre el mar Negro",
+     "id": "gdelt-5b51687cc96ddebd-declaracion-2",
+     "idioma": "es",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerio de Defensa de Rumanía (declaración oficial citada en infobae.com)",
+     "publica": false,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://n-tv.de/politik/17-24-Rumaenien-schiesst-Drohne-im-eigenen-Luftraum-ab-id30859357.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Ukraine-Krieg im Liveticker: +++ 17:24 Rumänien schießt Drohne im eigenen Luftraum ab +++",
+     "id": "gdelt-78203eb1c2d66105",
+     "idioma": "de",
+     "interna_fuera_de_ucrania": false,
+     "medio": "n-tv.de",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://sofokleousin.gr/epikairotita/diethni/synagermos-sti-mayri-thalassa-roumaniko-f-16-katerripse-drone-sto",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Συναγερμός στη Μαύρη Θάλασσα: Ρουμανικό F-16 κατέρριψε drone στον εναέριο χώρο της χώρας",
+     "id": "gdelt-ae62549b32df1405",
+     "idioma": "el",
+     "interna_fuera_de_ucrania": false,
+     "medio": "sofokleousin.gr",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://noticiassin.com/mundo/europa/2026/12/19/rumania-derriba-un-dron-que-violo-su-espacio-aereo-sobre-el-mar-negro-2192296",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Rumanía derriba un dron que violó su espacio aéreo sobre el mar Negro",
+     "id": "gdelt-e6c809483ca3f8bd",
+     "idioma": "es",
+     "interna_fuera_de_ucrania": false,
+     "medio": "noticiassin.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://ujszo.com/kulfold/roman-legiero-lelott-egy-ujabb-legterserto-dront-fekete-tenger-felett",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T17:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "A román légierő lelőtt egy újabb légtérsértő drónt a Fekete-tenger felett",
+     "id": "gdelt-1f9934f3b467adeb",
+     "idioma": "hu",
+     "interna_fuera_de_ucrania": false,
+     "medio": "ujszo.com",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://observatorulph.ro/eveniment/2807802-drona-doborata-de-pilotii-romani-deasupra-marii-negre-aparatul-de-zbor-intrase-in-spatiul-aerian-al-romaniei",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T18:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Dronă doborâtă de piloții români deasupra Mării Negre. Aparatul de zbor intrase în spațiul aerian al României",
+     "id": "gdelt-019464056c48d340",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "observatorulph.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://radioresita.ro/national/o-drona-intrata-in-spatiul-aerian-al-romaniei-a-fost-doborata-de-piloti-romani-de-f-16",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T19:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Intervenția a avut loc sâmbătă, în jurul orei 16:00, deasupra Mării Negre, cu ajutorul unor aeronave de luptă F-16.",
+     "id": "gdelt-b4e7381c4dc78be6",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "radioresita.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://radioresita.ro/national/o-drona-intrata-in-spatiul-aerian-al-romaniei-a-fost-doborata-de-piloti-romani-de-f-16",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T19:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Potrivit informațiilor publicate de Ministerul Apărării Naționale și Forțele Aeriene Române, intervenția s-a desfășurat în jurul orei 16:00.",
+     "id": "gdelt-b4e7381c4dc78be6-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării Naționale (declaración oficial citada en radioresita.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://radioresita.ro/national/o-drona-intrata-in-spatiul-aerian-al-romaniei-a-fost-doborata-de-piloti-romani-de-f-16",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T19:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Potrivit comunicării oficiale, drona a fost doborâtă deasupra Mării Negre, după ce a intrat în spațiul aerian național.",
+     "id": "gdelt-b4e7381c4dc78be6-declaracion-2",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării Naționale (declaración oficial citada en radioresita.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://pch24.pl/wiadomosci/kolejna-rosyjska-prowokacja-obrona-przeciwlotnicza-zestrzelila-drona-ktory-naruszyl-przestrzen-powietrzna-rumunii,747395",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T20:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Kolejna rosyjska prowokacja? Obrona przeciwlotnicza zestrzeliła drona, który naruszył przestrzeń powietrzną Rumunii",
+     "id": "gdelt-dbe6dd1817498425",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "pch24.pl",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://wiadomosci.gazeta.pl/polityka/7,198013,33188248,dron-naruszyl-przestrzen-powietrzna-rumunii-pilotom-udalo-sie.html",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T20:00Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "rumuńscy piloci zestrzelili nad Morzem Czarnym drona",
+     "id": "gdelt-fb2243c4c7ef2221",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "wiadomosci.gazeta.pl",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://wiadomosci.gazeta.pl/polityka/7,198013,33188248,dron-naruszyl-przestrzen-powietrzna-rumunii-pilotom-udalo-sie.html",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-19T20:00Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Nasi piloci zestrzelili dziś drona, który wleciał w rumuńską przestrzeń powietrzną!",
+     "id": "gdelt-fb2243c4c7ef2221-declaracion-1",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării Naționale (MApN) (declaración oficial citada en wiadomosci.gazeta.pl)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "entrada_exterior",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://rador.ro/2026/12/20/o-drona-care-a-patruns-in-spatiul-aerian-national-deasupra-marii-negre-a-fost-doborata-de-un-avion-f-16-al-fortelor-aeriene-romane",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T07:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "o dronă care a pătruns în spațiul aerian național deasupra Mării Negre a fost doborâtă de un avion F-16 al Forțelor Aeriene Române",
+     "id": "gdelt-2cd8548a67fc872d",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "rador.ro",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://rador.ro/2026/12/20/o-drona-care-a-patruns-in-spatiul-aerian-national-deasupra-marii-negre-a-fost-doborata-de-un-avion-f-16-al-fortelor-aeriene-romane",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T07:30Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Ministerul Apărării transmite că avioane de luptă românești și turcești aflate în misiune în țara noastră au decolat de mai multe ori pe parcursul zilei",
+     "id": "gdelt-2cd8548a67fc872d-declaracion-1",
+     "idioma": "ro",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerul Apărării (declaración oficial citada en rador.ro)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "drones",
+      "es_incidente",
+      "evidencia",
+      "inicio",
+      "inicio_precision",
+      "lugar_suceso",
+      "medidas",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://archiv.hn.cz/c1-67976180-rumunsko-ve-svem-vzdusnem-prostoru-nad-cernym-morem-sestrelilo-dron",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T23:45Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Rumunsk� st�ha�ka F-16 sest�elila ve vzdu�n�m prostoru t�to v�chodoevropsk� zem� nad �ern�m mo�em dron, ozn�milo v sobotu rumunsk� ministerstvo obrany.",
+     "id": "gdelt-2647c38dd1a21abe",
+     "idioma": "cs",
+     "interna_fuera_de_ucrania": false,
+     "medio": "archiv.hn.cz",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://archiv.hn.cz/c1-67976180-rumunsko-ve-svem-vzdusnem-prostoru-nad-cernym-morem-sestrelilo-dron",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T23:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Rumunsk� st�ha�ka F-16 sest�elila ve vzdu�n�m prostoru t�to v�chodoevropsk� zem� nad �ern�m mo�em dron, ozn�milo v sobotu rumunsk� ministerstvo obrany.",
+     "id": "gdelt-2647c38dd1a21abe-declaracion-1",
+     "idioma": "cs",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerstvo obrany Rumunska (declaración oficial citada en archiv.hn.cz)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://archiv.hn.cz/c1-67976180-rumunsko-ve-svem-vzdusnem-prostoru-nad-cernym-morem-sestrelilo-dron",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T23:45Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "ozn�milo v sobotu rumunsk� ministerstvo obrany",
+     "id": "gdelt-2647c38dd1a21abe-declaracion-2",
+     "idioma": "cs",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Ministerstvo obrany (declaración oficial citada en archiv.hn.cz)",
+     "publica": true,
+     "replicas": 0
+    }
+   ],
+   "id": "EODI-2026-01102",
+   "lugar": {
+    "nivel": "region",
+    "pais": "RO",
+    "region": "Mării Negre",
+    "suceso": "Mării Negre"
+   },
+   "presencia_dron": "confirmada",
+   "pruebas": {
+    "dron_estatal": false,
+    "entrada_exterior": true,
+    "evidencia": [
+     "derribo"
+    ]
+   },
+   "respuesta": {
+    "medidas": [
+     "cazas",
+     "derribo"
+    ]
+   },
+   "tiempo": {
+    "inicio": {
+     "precision": "hora",
+     "valor": "2026-12-19T14:00Z"
+    },
+    "origen_inicio": {
+     "fuente_id": "gdelt-89d61feba3bceafc",
+     "motivo": "«sambata» en una nota publicada el 2026-12-19 17:00 (hora local del medio)",
+     "tipo": "relativa"
+    }
+   },
+   "tipo": "sobrevuelo",
+   "titulo": {
+    "en": "Drone shot down over the Black Sea after entering Romanian airspace",
+    "es": "Dron derribado sobre el mar Negro tras entrar en el espacio aéreo de Rumanía"
+   },
+   "zona": {
+    "grupo": "frontera",
+    "motivo": "costa_mar_negro"
+   }
+  },
+  "EODI-2026-01114": {
+   "afirmaciones": [
+    {
+     "campo": "drones",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": {
+      "max": 1,
+      "min": 1
+     }
+    },
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": true
+    },
+    {
+     "campo": "inicio",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": "2026-12-18T08:00"
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": "hora"
+    },
+    {
+     "campo": "localidad",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": "Warszawa"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": {
+      "nivel": "instalacion",
+      "nombre": "Lotniska Chopina",
+      "pais": "PL",
+      "region": "Mazowieckie"
+     }
+    },
+    {
+     "campo": "objetivo_categoria",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": "aeropuerto"
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": true
+    },
+    {
+     "campo": "objetivo_nombre",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": "Lotnisko Chopina"
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.95,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": "PL"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": "confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": "interrupcion_aeroportuaria"
+    },
+    {
+     "campo": "cierre",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": "si"
+    },
+    {
+     "campo": "cierre_minutos",
+     "confianza_extraccion": 0.6,
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "valor": {
+      "max": 15,
+      "min": 15
+     }
+    }
+   ],
+   "consecuencias": {
+    "cierre": {
+     "minutos": {
+      "max": 15,
+      "min": 15
+     },
+     "valor": "si"
+    }
+   },
+   "control": {
+    "alta": {
+     "precision": "minuto",
+     "valor": "2026-12-20T12:17Z"
+    },
+    "candidato": "CAND-20261220T1130-EPWA-aeropuerto",
+    "huella_fuentes": "3b20060f3c28ef0a0a82cf261f05c023c30d0c1368a55e5410c862562c298774",
+    "ultima_actualizacion": {
+     "precision": "minuto",
+     "valor": "2026-12-20T17:17Z"
+    },
+    "version_extractor": "ficha/5"
+   },
+   "drones": {
+    "numero": {
+     "max": 1,
+     "min": 1
+    }
+   },
+   "estado": {
+    "actual": "confirmado",
+    "historial": [
+     {
+      "estado": "notificado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-20T11:30Z"
+      },
+      "fuente_id": "gdelt-373c19f852d1fa86"
+     },
+     {
+      "estado": "confirmado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-20T11:30Z"
+      },
+      "fuente_id": "gdelt-373c19f852d1fa86-declaracion-1"
+     }
+    ]
+   },
+   "fuentes": [
+    {
+     "campos_respaldados": [
+      "cierre",
+      "cierre_minutos",
+      "drones",
+      "es_incidente",
+      "inicio",
+      "inicio_precision",
+      "localidad",
+      "lugar_suceso",
+      "objetivo_categoria",
+      "objetivo_conocido",
+      "objetivo_nombre",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://wiadomosci.wp.pl/incydent-na-lotnisku-chopina-systemy-wykryly-obecnosc-drona-7363639801670112a",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T11:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Dron na terenie Lotniska Chopina w Warszawie.",
+     "id": "gdelt-373c19f852d1fa86",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "wiadomosci.wp.pl",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "credibilidad": 3,
+     "enlace": "https://rp.pl/spoleczenstwo/art45663371-dron-wykryty-na-lotnisku-chopina-ruch-wstrzymano-na-okolo-15-minut",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T16:30Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "Dron na Lotnisku Chopina w Warszawie. PPL potwierdzają wstrzymanie ruchu",
+     "id": "gdelt-f405bbc8ea9fa444",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "rp.pl",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://wiadomosci.wp.pl/incydent-na-lotnisku-chopina-systemy-wykryly-obecnosc-drona-7363639801670112a",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T11:30Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "Potwierdzam, że faktycznie nasze systemy wykryły obecność drona i zostały wdrożone procedury bezpieczeństwa",
+     "id": "gdelt-373c19f852d1fa86-declaracion-1",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Polskie Porty Lotnicze (declaración oficial citada en wiadomosci.wp.pl)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://rp.pl/spoleczenstwo/art45663371-dron-wykryty-na-lotnisku-chopina-ruch-wstrzymano-na-okolo-15-minut",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T16:30Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "PPL potwierdzają wstrzymanie ruchu.",
+     "id": "gdelt-f405bbc8ea9fa444-declaracion-2",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Polskie Porty Lotnicze (declaración oficial citada en rp.pl)",
+     "publica": true,
+     "replicas": 0
+    },
+    {
+     "campos_respaldados": [
+      "estado",
+      "presencia_dron"
+     ],
+     "credibilidad": 1,
+     "enlace": "https://wiadomosci.wp.pl/incydent-na-lotnisku-chopina-systemy-wykryly-obecnosc-drona-7363639801670112a",
+     "es_autoridad": true,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-20T11:30Z"
+     },
+     "fiabilidad": "B",
+     "frase_origen": "nasze systemy wykryły obecność drona",
+     "id": "gdelt-373c19f852d1fa86-declaracion-2",
+     "idioma": "pl",
+     "interna_fuera_de_ucrania": false,
+     "medio": "Polskie Porty Lotnicze (declaración oficial citada en wiadomosci.wp.pl)",
+     "publica": true,
+     "replicas": 0
+    }
+   ],
+   "id": "EODI-2026-01114",
+   "lugar": {
+    "geocodificacion": "nomenclator",
+    "localidad": "Warszawa",
+    "nivel": "instalacion",
+    "pais": "PL",
+    "punto": {
+     "lat": 52.16309,
+     "lon": 20.96362
+    },
+    "radio_km": 5.0,
+    "region": "Mazowieckie",
+    "suceso": "Lotniska Chopina"
+   },
+   "objetivo": {
+    "categoria": "aeropuerto",
+    "nombre": "Lotnisko Chopina",
+    "oaci": "EPWA"
+   },
+   "presencia_dron": "confirmada",
+   "pruebas": {
+    "dron_estatal": false,
+    "entrada_exterior": false,
+    "evidencia": []
+   },
+   "tiempo": {
+    "inicio": {
+     "precision": "dia",
+     "valor": "2026-12-18T00:00Z"
+    },
+    "origen_inicio": {
+     "fuente_id": "gdelt-373c19f852d1fa86",
+     "motivo": "«18 grudnia» en una nota publicada el 2026-12-20 12:30 (hora local del medio)",
+     "tipo": "explicita"
+    }
+   },
+   "tipo": "interrupcion_aeroportuaria",
+   "titulo": {
+    "en": "Drone halts traffic at Lotnisko Chopina airport in Warsaw",
+    "es": "Dron obliga a detener el tráfico en el aeropuerto Lotnisko Chopina de Varsovia"
+   },
+   "zona": {
+    "distancia_km": 147,
+    "grupo": "frontera",
+    "motivo": "cerca_de_la_frontera"
+   }
+  },
+  "EODI-2026-01154": {
+   "afirmaciones": [
+    {
+     "campo": "es_incidente",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": true
+    },
+    {
+     "campo": "inicio_precision",
+     "confianza_extraccion": 0.8,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "hora"
+    },
+    {
+     "campo": "localidad",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "Tulcea"
+    },
+    {
+     "campo": "lugar_suceso",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": {
+      "nivel": "localidad",
+      "nombre": "Tulcea",
+      "pais": "RO",
+      "region": "Tulcea"
+     }
+    },
+    {
+     "campo": "objetivo_conocido",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": true
+    },
+    {
+     "campo": "pais",
+     "confianza_extraccion": 0.9,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "RO"
+    },
+    {
+     "campo": "presencia_dron",
+     "confianza_extraccion": 0.85,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "no_confirmada"
+    },
+    {
+     "campo": "tipo",
+     "confianza_extraccion": 0.7,
+     "fuente_id": "gdelt-71a812c3fb007c3b",
+     "valor": "sobrevuelo"
+    }
+   ],
+   "consecuencias": {
+    "cierre": {
+     "valor": "desconocido"
+    }
+   },
+   "control": {
+    "alta": {
+     "precision": "minuto",
+     "valor": "2026-12-24T11:17Z"
+    },
+    "candidato": "CAND-20261224T1015-loc:664518-espacio_aereo",
+    "huella_fuentes": "71a812c3fb007c3b4fd09fcfd9f63563f666c41808ba8696276cbcddbfd7cb6a",
+    "ultima_actualizacion": {
+     "precision": "minuto",
+     "valor": "2026-12-24T11:17Z"
+    },
+    "version_extractor": "ficha/5"
+   },
+   "drones": {
+    "numero": "desconocido"
+   },
+   "estado": {
+    "actual": "notificado",
+    "historial": [
+     {
+      "estado": "notificado",
+      "fecha": {
+       "precision": "aproximada",
+       "valor": "2026-12-24T10:15Z"
+      },
+      "fuente_id": "gdelt-71a812c3fb007c3b"
+     }
+    ]
+   },
+   "fuentes": [
+    {
+     "campos_respaldados": [
+      "es_incidente",
+      "inicio_precision",
+      "localidad",
+      "lugar_suceso",
+      "objetivo_conocido",
+      "pais",
+      "presencia_dron",
+      "tipo"
+     ],
+     "credibilidad": 3,
+     "enlace": "https://actmedia.eu/daily/tulcea-a-new-ro-alert-message-regarding-a-possible-drone-incursion/123325",
+     "es_autoridad": false,
+     "fecha": {
+      "precision": "aproximada",
+      "valor": "2026-12-24T10:15Z"
+     },
+     "fiabilidad": "C",
+     "frase_origen": "The population of Tulcea received on Wednesday, around 13:26 a new RO-ALERT message about a possible drone incursion",
+     "id": "gdelt-71a812c3fb007c3b",
+     "idioma": "en",
+     "interna_fuera_de_ucrania": false,
+     "medio": "actmedia.eu",
+     "publica": true,
+     "replicas": 0
+    }
+   ],
+   "fusionado_en": "EODI-2026-01093",
+   "id": "EODI-2026-01154",
+   "lugar": {
+    "geocodificacion": "candidato",
+    "localidad": "Tulcea",
+    "nivel": "localidad",
+    "pais": "RO",
+    "punto": {
+     "lat": 45.1787,
+     "lon": 28.80501
+    },
+    "radio_km": 5.0,
+    "region": "Tulcea",
+    "suceso": "Tulcea"
+   },
+   "presencia_dron": "no_confirmada",
+   "pruebas": {
+    "dron_estatal": false,
+    "entrada_exterior": false,
+    "evidencia": []
+   },
+   "tiempo": {
+    "inicio": {
+     "precision": "aproximada",
+     "valor": "2026-12-24T10:15Z"
+    },
+    "origen_inicio": {
+     "motivo": "la ficha no da el inicio: fecha de publicación de la primera nota (2026-12-24 12:15, hora local del medio)",
+     "tipo": "publicacion"
+    }
+   },
+   "tipo": "sobrevuelo",
+   "titulo": {
+    "en": "RO-ALERT in Tulcea over a possible drone incursion",
+    "es": "Alerta RO-Alert en Tulcea por una posible incursión de drones"
+   },
+   "zona": {
+    "distancia_km": 6,
+    "grupo": "frontera",
+    "motivo": "cerca_de_la_frontera"
+   }
+  }
+ },
+ "fusiones": [
+  {
+   "absorbido": "EODI-2026-01095",
+   "destino": "EODI-2026-01093",
+   "fecha": "2026-12-21T01:54Z",
+   "fuentes": "[\"gdelt-1fe8225081c227df\",\"gdelt-1fe8225081c227df-declaracion-1\",\"gdelt-25b5d3fc1f747ac8\",\"gdelt-25b5d3fc1f747ac8-declaracion-1\",\"gdelt-2cc5e4aaed9e93e3\",\"gdelt-2cc5e4aaed9e93e3-declaracion-1\",\"gdelt-2cc5e4aaed9e93e3-declaracion-2\",\"gdelt-2cc5e4aaed9e93e3-declaracion-3\",\"gdelt-2cc5e4aaed9e93e3-declaracion-4\",\"gdelt-31e1a26af2396633\",\"gdelt-48831d330eb752e4\",\"gdelt-48831d330eb752e4-declaracion-1\",\"gdelt-48831d330eb752e4-declaracion-2\",\"gdelt-ac26c00082c6e389\",\"gdelt-ac26c00082c6e389-declaracion-1\",\"gdelt-ac26c00082c6e389-declaracion-2\",\"gdelt-ac26c00082c6e389-declaracion-3\",\"gdelt-ce51b11c4a270f2a\",\"gdelt-ce51b11c4a270f2a-declaracion-1\",\"gdelt-e1d20305d74c4fa0\",\"gdelt-e1d20305d74c4fa0-declaracion-1\"]",
+   "id": 2785,
+   "motivo": "revisión: control de fichas: Ambas fichas son del viernes 18 de diciembre en Rumanía: los drones llegados desde la Isla de las Serpientes a la zona de Tulcea (alertas de las 13:14 y las 15:26) y los ataques a barcos frente a Sulina, localidad de Tulcea, son la misma oleada, una con la zona y la otra con el sitio.",
+   "revertida": 0
+  }
+ ]
+}
