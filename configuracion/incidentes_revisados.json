@@ -9845,6 +9845,30 @@
       }
     },
     {
+      "incidente": "EODI-2026-00209",
+      "fuente": "gdelt-3110dd25e5abac46",
+      "motivo": {
+        "es": "El artículo de Yahoo Nachrichten es del 7 de agosto de 2026, un día antes de que el dron explotara en Bulgaria: trata de un aviso de Lituania sobre posibles montajes rusos (revisado el 26 de diciembre de 2026).",
+        "en": "The Yahoo Nachrichten article dates from 7 August 2026, one day before the drone exploded in Bulgaria: it is about a Lithuanian warning of possible Russian false-flag operations (reviewed on 26 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00582",
+      "fuente": "gdelt-324972dd8dcb70a7",
+      "motivo": {
+        "es": "La nota de zazoom.it «Allerta drone in Lituania» trata de la alerta del 18 de octubre en Lituania, no de los drones derribados sobre el mar Negro el 17 (revisado el 26 de diciembre de 2026).",
+        "en": "The zazoom.it story «Allerta drone in Lituania» is about the alert in Lithuania on 18 October, not the drones shot down over the Black Sea on the 17th (reviewed on 26 December 2026)."
+      }
+    },
+    {
+      "incidente": "EODI-2026-00893",
+      "fuente": "gdelt-3211482c2d7cc0a5",
+      "motivo": {
+        "es": "La nota de zazoom.it «Missili e drone russi colpiscono la Polonia» trata de los misiles y el dron que entraron en Polonia, no de los drones sobre el aeropuerto de Génova (revisado el 26 de diciembre de 2026).",
+        "en": "The zazoom.it story «Missili e drone russi colpiscono la Polonia» is about the missiles and the drone that entered Poland, not the drones over Genoa airport (reviewed on 26 December 2026)."
+      }
+    },
+    {
       "incidente": "EODI-2026-00541",
       "fuente": "gdelt-33af4cabe322ef37-declaracion-1",
       "motivo": {
