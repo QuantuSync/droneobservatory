@@ -460,7 +460,9 @@ def _por_incidente(almacen: Almacen, entradas: list[Documento]) -> dict[str, lis
     resultado: dict[str, list[Documento]] = {}
     for entrada in entradas:
         documento = _vivo(almacen, entrada["incidente"])
-        if documento is not None:
+        if documento is not None and not decidir.fundida_por_error(
+            str(entrada["incidente"]), str(documento["id"])
+        ):
             resultado.setdefault(documento["id"], []).append(entrada)
     return resultado
 

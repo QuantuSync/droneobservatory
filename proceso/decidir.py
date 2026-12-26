@@ -98,9 +98,24 @@ def ficha_que_queda(id_: str) -> str:
     return id_
 
 
+def fundida_por_error(id_: str, queda: str) -> bool:
+    """Una revisión da `id_` y la ficha en la que está fundida por sucesos distintos
+    («distintos»): esa unión se deshace en la misma pasada, y lo revisado de `id_` no es de la que
+    queda. El 26 de diciembre de 2026, en el ensayo, la hora revisada de EODI-2026-01154 (la alerta
+    del día 23) pasó a EODI-2026-01093 (los drones del día 18), en la que estaba fundida."""
+    from proceso import suceso
+
+    return id_ != queda and frozenset((id_, queda)) in suceso.pares_distintos()
+
+
 def fundidas_en(id_: str) -> list[str]:
-    """Las fichas fundidas en `id_`, también las fundidas en ellas, por orden de número."""
-    return sorted(a for a in _FUNDIDO_EN if a != id_ and ficha_que_queda(a) == id_)
+    """Las fichas fundidas en `id_`, también las fundidas en ellas, por orden de número; sin las
+    que una revisión da por otro suceso (`fundida_por_error`)."""
+    return sorted(
+        a
+        for a in _FUNDIDO_EN
+        if a != id_ and ficha_que_queda(a) == id_ and not fundida_por_error(a, id_)
+    )
 
 
 def _con_las_fundidas[V](indice: dict[str, V]) -> dict[str, V]:
@@ -110,7 +125,7 @@ def _con_las_fundidas[V](indice: dict[str, V]) -> dict[str, V]:
         return indice
     resultado = dict(indice)
     for id_ in sorted(indice):
-        if id_ in _FUNDIDO_EN:
+        if id_ in _FUNDIDO_EN and not fundida_por_error(id_, ficha_que_queda(id_)):
             resultado.setdefault(ficha_que_queda(id_), indice[id_])
     return resultado
 
@@ -241,7 +256,11 @@ def revisiones(incidente: Documento) -> dict[str, Documento]:
 def _inicios_revisados() -> frozenset[str]:
     """Los incidentes con el inicio revisado a mano, también por una ficha fundida en ellos."""
     propios = _inicios_revisados_propios()
-    return propios | {ficha_que_queda(i) for i in propios if i in _FUNDIDO_EN}
+    return propios | {
+        ficha_que_queda(i)
+        for i in propios
+        if i in _FUNDIDO_EN and not fundida_por_error(i, ficha_que_queda(i))
+    }
 
 
 @cache
