@@ -1,18 +1,27 @@
 // Las atribuciones aplicadas con la declaración oficial literal (recogida/declaraciones_oficiales.py),
-// en un navegador real, en el teléfono (360, 390 y 412 px, con tacto) y en escritorio: son
-// exactamente las aplicadas; cada una con su marcador con bandera en el mapa y su ficha completa
-// (a quién, según quién, la cita literal con su enlace y la investigación en curso); la cifra de
-// la cabecera y del menú; la leyenda y el filtro; y los que no se atribuyen, sin atribuir y con
-// titulares que no señalan a nadie. Deja las capturas en una carpeta de capturas (CAPTURAS para otra
+// en un navegador real, en el teléfono (360, 390 y 412 px, con tacto) y en escritorio. Cuáles son y
+// cuántas se lee de los datos publicados (e2e/publicados.ts), nunca de una lista: cada atribuida
+// lleva actor, país, tipo, autoridad, fecha, cita literal con su traducción y enlace, en los datos y
+// en la ficha; el mapa, la cifra de la cabecera y del menú y el filtro dan esas y ninguna más; la
+// leyenda; y los que no se atribuyen, sin atribuir y con titulares que no señalan a nadie. Deja las capturas en una carpeta de capturas (CAPTURAS para otra
 // carpeta). Va contra producción por defecto; con BASE=http://localhost:4173, contra el servidor
 // local, reenviando el almacén público, que solo admite el dominio propio.
 import { join } from "node:path";
 
 import { expect, test } from "./base.ts";
 import type { BrowserContext, Page } from "@playwright/test";
+import type { Map as MapaGL } from "maplibre-gl";
 
-import type { Resumen } from "../src/datos/tipos.ts";
-import { textos } from "../src/i18n/index.ts";
+import { varianteDe } from "../src/banderas.ts";
+import { traduccionParaMostrar } from "../src/datos/citas.ts";
+import { ACTOR_SIN_NOMBRE, atribucionResumida } from "../src/datos/derivar.ts";
+import { marcaDe } from "../src/datos/presencia.ts";
+import type { Atribucion, Resumen } from "../src/datos/tipos.ts";
+import { autoridadEscrita } from "../src/i18n/autoridades.ts";
+import { instante, numero, pais, textos } from "../src/i18n/index.ts";
+import { puntoEnMapa } from "../src/mapa/geometria.ts";
+import type { Idioma } from "../src/sitio.ts";
+import { atribuidas, declaracion, faltaEnAtribucion, publicados } from "./publicados.ts";
 
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "docs", "capturas");
 const MAPA_LISTO = "[data-mapa-listo=true]";
@@ -24,60 +33,12 @@ const TELEFONOS = [
 ];
 const ESCRITORIO = { nombre: "escritorio", width: 1440, height: 900 };
 const ES = textos("es");
+/** Lo que puede tardar abrir y leer una ficha en un ejecutor lento. */
+const MS_POR_FICHA = 20_000;
+/** Las fuentes del mapa con los atribuidos y con todos los demás (src/mapa/estilo.ts, que fuera de Vite no carga). */
+const FUENTE_ATRIBUIDOS = "atribuidos";
+const FUENTE_PUNTOS = "incidentes";
 
-/** Las atribuciones aplicadas: a qué país (Rusia si no se dice) y, las primeras, con su autoridad
- * escrita, su cita y su enlace. */
-const APLICADAS: {
-  id: string;
-  pais?: string;
-  actor?: string;
-  autoridad?: string;
-  cita?: string;
-  enlace?: string;
-  investigacion?: string;
-}[] = [
-  {
-    id: "EODI-2026-00134",
-    autoridad: "el Gobierno federal alemán (Bundesregierung)",
-    cita: "Die Bundesregierung weist die Verantwortung für den versuchten Anschlag auf den Flughafen Leipzig/Halle vom 4. August 2026 eindeutig Russland zu.",
-    enlace: "https://www.bundesregierung.de/breg-de/service/fragen-und-anworten/reaktion-angriff-leipzig-2451522",
-    investigacion: "strafrechtlichen Ermittlungen",
-  },
-  {
-    id: "EODI-2026-00245",
-    autoridad: "las Fuerzas Armadas de Suecia (Försvarsmakten)",
-    cita: "Nu kan Försvarsmakten bekräfta att en rysk drönare har genomfört en olovlig flygning.",
-    enlace: "https://www.forsvarsmakten.se/kontakt/press-och-media/forsvarsmakten-bekraftar-observation-av-rysk/",
-  },
-  {
-    id: "EODI-2025-00295",
-    autoridad: "la Cancillería del primer ministro de Polonia (Kancelaria Prezesa Rady Ministrów)",
-    cita: "W środę nad ranem polska przestrzeń powietrzna została naruszona przez rosyjskie drony.",
-    enlace: "https://www.gov.pl/web/premier/premier-doszlo-do-naruszenia-polskiej-przestrzeni-powietrznej---procedury-zadzialaly",
-  },
-  {
-    // Galați: la EODI-2026-00211 se unió el 14 de octubre de 2026 en la 00187, y la 00187 el 28 de
-    // octubre de 2026 en la más antigua, la 00121 (repaso de entrada).
-    id: "EODI-2026-00121",
-    autoridad: "el presidente de Rumanía (Președintele României)",
-    cita: "Declar, cu toată fermitatea, că responsabilitatea integrală pentru acest incident îi aparține Federației Ruse.",
-    enlace:
-      "https://www.presidency.ro/ro/media/comunicate-de-presa/declaratia-de-presa-a-presedintelui-romaniei-nicusor-dan-in-urma-incidentului-grav-cauzat-de-o-drona-ruseasca-in-galati",
-    investigacion: "anchetă completă",
-  },
-  // Desde el 21 de octubre de 2026, con las citas revisadas de tests/referencia/fichas.json:
-  // Varsovia (el primer ministro de Polonia), Rugāji (las Fuerzas Armadas de Letonia, dron
-  // ucraniano llegado desde Bielorrusia) y el puerto de Constanza (el presidente de Rumanía en X,
-  // dron marino de una operación ucraniana; hasta el 27 de noviembre de 2026 la cita se daba por
-  // del MApN).
-  { id: "EODI-2025-00233" },
-  { id: "EODI-2026-00140", pais: "UA", actor: "Ucrania" },
-  { id: "EODI-2026-00152", pais: "UA", actor: "Ucrania" },
-  // Desde el 27 de noviembre de 2026 (incidencia 485): Chełm, el Mando Operativo polaco
-  // (Dowództwo Operacyjne RSZ) en su comunicado del 23 de noviembre de 2026, «naruszenia polskiej
-  // przestrzeni powietrznej przez rosyjski bezzałogowy statek powietrzny».
-  { id: "EODI-2026-00984" },
-];
 /** Buzău, Lituania y Wunstorf: sin atribuir. */
 const SIN_ATRIBUIR = ["EODI-2026-00125", "EODI-2026-00090", "EODI-2026-00276"];
 const SENALA = /\b(rus[oa]s?|russian|ucranian[oa]s?|ukrainian|controlad[oa]|controlled|respaldad[oa]|backed)\b/i;
@@ -105,6 +66,23 @@ async function resumen(pagina: Page): Promise<Resumen> {
   return (await (await pagina.request.get("/datos/resumen.json")).json()) as Resumen;
 }
 
+/** A quién se atribuye, como lo escribe la ficha: el Estado por su código, la persona por su nombre. */
+function actorEscrito(a: Atribucion, idioma: Idioma): string {
+  if (a.tipo === "estado" && a.pais !== undefined) return pais(a.pais, idioma);
+  return a.actor === ACTOR_SIN_NOMBRE ? textos(idioma).atribucion.unaPersona : a.actor;
+}
+
+/** Los incidentes que el mapa tiene en una de sus fuentes, juntos o sueltos, estén o no a la vista. */
+async function marcados(pagina: Page, fuente: string): Promise<string[]> {
+  const ids = await pagina.evaluate(async (nombre) => {
+    const mapa = document.querySelector<HTMLElement & { mapaDePruebas?: MapaGL }>(".maplibregl-map")?.mapaDePruebas;
+    const origen = mapa?.getSource(nombre) as { getData: () => Promise<{ features?: { properties: { ids: string } }[] }> } | undefined;
+    const datos = await origen?.getData();
+    return (datos?.features ?? []).flatMap((f) => f.properties.ids.split(","));
+  }, fuente);
+  return ids.toSorted();
+}
+
 for (const tamano of [...TELEFONOS, ESCRITORIO]) {
   const telefono = tamano !== ESCRITORIO;
   const nombre = tamano.nombre;
@@ -123,47 +101,82 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
       await context.unrouteAll({ behavior: "ignoreErrors" });
     });
 
-    test(`${nombre}: los atribuidos son exactamente los aplicados, con la ficha completa`, async ({
+    test(`${nombre}: cada atribuido, con su declaración completa en los datos y en la ficha`, async ({
       page,
       context,
       baseURL,
     }) => {
       await preparar(context, baseURL);
-      const datos = await resumen(page);
-      const atribuidos = datos.incidentes.filter((i) => i.estado === "atribuido").map((i) => i.id);
-      expect(atribuidos.toSorted()).toEqual(APLICADAS.map((a) => a.id).toSorted());
-      for (const aplicada of APLICADAS) {
-        await entrar(page, `/${aplicada.id}`);
-        const ficha = page.getByRole("complementary", { name: new RegExp(aplicada.id) });
-        await expect(ficha).toBeVisible();
-        // Junto al estado, el marcador con la bandera del país y a quién se atribuye.
-        const actor = aplicada.actor ?? "Rusia";
-        const marca = ficha.locator("[data-estado-atribuido] svg[data-atribuido]");
-        await expect(marca).toHaveAttribute("data-atribuido", aplicada.pais ?? "RU");
-        await expect(ficha.locator("[data-estado-atribuido]")).toContainText(actor);
-        if (aplicada.autoridad === undefined || aplicada.cita === undefined || aplicada.enlace === undefined) {
-          await capturar(page, `ficha-${aplicada.id}-${nombre}`);
-          continue;
+      const datos = await publicados(page.request);
+      const lista = atribuidas(datos);
+      const idiomas = telefono ? (["es"] as const) : (["es", "en"] as const);
+      // Una ficha por atribuido e idioma: el tiempo crece con los que haya publicados.
+      test.setTimeout(90_000 + lista.length * idiomas.length * MS_POR_FICHA);
+      // La regla, sobre los datos: ninguna atribuida a la que le falte algo, y ninguna atribución
+      // en una ficha que no está atribuida.
+      const incompletas = lista.map((f) => ({ id: f.id, falta: faltaEnAtribucion(f) })).filter((f) => f.falta.length > 0);
+      expect(incompletas, "atribuidos sin su declaración completa").toEqual([]);
+      const sueltas = [...datos.fichas.values()].filter((f) => f.estado.actual !== "atribuido" && f.atribucion !== undefined);
+      expect(sueltas.map((f) => f.id), "con atribución y sin estar atribuidos").toEqual([]);
+      // Lo que dibuja la web (el resumen) son esas mismas fichas.
+      const dibujadas = (await resumen(page)).incidentes.filter((i) => i.estado === "atribuido").map((i) => i.id);
+      expect(dibujadas.toSorted()).toEqual(lista.map((f) => f.id));
+      for (const idioma of idiomas) {
+        const t = textos(idioma);
+        for (const f of lista) {
+          const fuente = declaracion(f);
+          if (f.atribucion === undefined || fuente === undefined) throw new Error(`${f.id} sin declaración`);
+          await entrar(page, idioma === "en" ? `/en/${f.id}` : `/${f.id}`);
+          const ficha = page.getByRole("complementary", { name: new RegExp(f.id) });
+          await expect(ficha).toBeVisible();
+          // Junto al estado, el marcador con la bandera del país y a quién se atribuye.
+          const marcador = atribucionResumida(f);
+          const actor = actorEscrito(f.atribucion, idioma);
+          const estado = ficha.locator("[data-estado-atribuido]");
+          await expect(estado.locator("svg[data-atribuido]"), f.id).toHaveAttribute(
+            "data-atribuido",
+            varianteDe(marcador).bandera ?? "liso",
+          );
+          await expect(estado).toContainText(actor);
+          // A quién y según quién, la fecha, la cita (traducida, con el original en «Ver original»)
+          // y su enlace.
+          await expect(ficha).toContainText(t.ficha.atribuidoA(actor, autoridadEscrita(f.atribucion.autoridad, idioma)));
+          const cita = ficha.locator("[data-cita-atribucion]").first();
+          const atribucion = cita.locator("xpath=ancestor::dd[1]");
+          const traducida = traduccionParaMostrar(idioma, fuente.frase_origen, fuente.idioma, fuente.traduccion);
+          await expect(cita).toHaveText(`«${traducida ?? fuente.frase_origen}»`);
+          if (traducida !== null) {
+            await expect(atribucion.locator("[data-cita-original]").first()).toHaveText(`«${fuente.frase_origen}»`);
+          }
+          await expect(atribucion).toContainText(instante(f.atribucion.fecha));
+          const enlaces = await atribucion.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+          expect(enlaces, f.id).toContain(fuente.enlace);
+          // Lo que la autoridad investiga, si los datos lo traen.
+          if ((f.investigacion ?? []).length > 0) await expect(ficha.locator("[data-investigacion]")).toBeAttached();
+          await cita.scrollIntoViewIfNeeded();
+          await page.screenshot({ path: join(CAPTURAS, `atribuciones-ficha-${f.id}-${idioma}-${nombre}.png`) });
         }
-        // A quién, según quién (traducida, con el original), la cita literal y su enlace.
-        await expect(ficha).toContainText(ES.ficha.atribuidoA(actor, aplicada.autoridad));
-        // Desde el 14 de octubre de 2026 la cita va traducida, con el original en «Ver original».
-        const atribucion = ficha.locator("[data-cita-atribucion]").first().locator("xpath=ancestor::dd[1]");
-        await expect(atribucion.locator("[data-cita-original]")).toHaveText(`«${aplicada.cita}»`);
-        await expect(atribucion.locator(`a[href="${aplicada.enlace}"]`)).toHaveCount(1);
-        if (aplicada.investigacion !== undefined) {
-          await expect(ficha.locator("[data-investigacion]")).toContainText(aplicada.investigacion);
-        }
-        await atribucion.scrollIntoViewIfNeeded();
-        await capturar(page, `ficha-${aplicada.id}-${nombre}`);
       }
     });
 
     test(`${nombre}: marcadores en el mapa, cifra, leyenda y filtro`, async ({ page, context, baseURL }) => {
+      test.slow();
       await preparar(context, baseURL);
+      // Lo que tiene que salir, de los datos publicados. Una atribuida con la presencia de dron
+      // rectificada llevaría su círculo (no acreditado o descartado) y no cuenta: marcaDe.
+      const deLosDatos = atribuidas(await publicados(page.request))
+        .filter((f) => marcaDe({ estado: f.estado.actual, presencia: f.presencia_dron ?? null }) === "atribuido")
+        .map((f) => f.id);
+      const { incidentes } = await resumen(page);
+      const enElMapa = incidentes
+        .filter((i) => deLosDatos.includes(i.id) && puntoEnMapa(i) !== null)
+        .map((i) => i.id)
+        .toSorted();
       await entrar(page, "/");
       // El marcador de los atribuidos está registrado en el mapa (la bandera se le pone al llegar).
       await expect(page.locator(MAPA_LISTO)).toHaveAttribute("data-iconos", /atribuido-/);
+      // El mapa dibuja un marcador para cada atribuido y para nadie más.
+      await expect.poll(() => marcados(page, FUENTE_ATRIBUIDOS), { timeout: 30_000 }).toEqual(enElMapa);
       // La bandera llega unos segundos después del mapa en la primera visita; hasta entonces el
       // marcador va liso.
       await page.waitForTimeout(6000);
@@ -175,10 +188,15 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
         await page.waitForTimeout(700);
       }
       await capturar(page, `mapa-lejos-${nombre}`);
-      // La cifra de atribuidos, en la cabecera o en el menú.
+      // La cifra de atribuidos, en la cabecera o en el menú: los de los datos (sin ninguno, no sale).
       if (telefono) await page.getByRole("banner").getByRole("button", { name: "Menú" }).click();
-      const cifra = page.locator("[data-marca-cifra]").filter({ visible: true }).first().locator("xpath=..");
-      await expect(cifra).toHaveText(new RegExp(`^${APLICADAS.length}`));
+      const cifra = page.locator("[data-contador=atribuidos]").filter({ visible: true });
+      if (deLosDatos.length === 0) {
+        await expect(cifra).toHaveCount(0);
+      } else {
+        await expect(cifra).toHaveAttribute("data-valor", String(deLosDatos.length));
+        await expect(cifra.locator("dd")).toHaveText(numero(deLosDatos.length, "es"));
+      }
       await capturar(page, `cifras-${nombre}`);
       // Leyenda (en el teléfono, desde el menú).
       await page.getByRole("button", { name: "Ayuda", exact: true }).click();
@@ -190,11 +208,23 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
       if (telefono && (await page.getByRole("dialog", { name: "Menú" }).isVisible())) {
         await page.getByRole("dialog", { name: "Menú" }).getByRole("button", { name: "Cerrar el menú" }).click();
       }
-      // Filtro por estado.
+      // Filtro por estado: con «Atribuido» quedan los atribuidos de los datos y ningún otro.
       await page.getByRole("button", { name: /^Abrir los filtros/ }).filter({ visible: true }).click();
       const filtros = page.getByRole("group", { name: "Filtros" }).filter({ visible: true });
-      await expect(filtros.getByRole("button", { name: "Atribuido" }).locator("svg[data-atribuido]")).toBeVisible();
+      const opcion = filtros.getByRole("button", { name: "Atribuido" });
+      await expect(opcion.locator("svg[data-atribuido]")).toBeVisible();
       await capturar(page, `filtros-${nombre}`);
+      await opcion.click();
+      await expect(opcion).toHaveAttribute("aria-pressed", "true");
+      await page.locator("[data-aplicar]").filter({ visible: true }).click();
+      await expect(page).toHaveURL(/[?&]estado=atribuido(&|$)/);
+      await expect.poll(() => marcados(page, FUENTE_ATRIBUIDOS), { timeout: 30_000 }).toEqual(enElMapa);
+      await expect.poll(() => marcados(page, FUENTE_PUNTOS), { timeout: 30_000 }).toEqual([]);
+      if (telefono) await page.getByRole("banner").getByRole("button", { name: "Menú" }).click();
+      await expect(page.locator("[data-contador=incidentes]").filter({ visible: true })).toHaveAttribute(
+        "data-valor",
+        String(deLosDatos.length),
+      );
     });
 
     test(`${nombre}: Buzău, Lituania y Wunstorf, sin atribuir y sin señalar a nadie`, async ({

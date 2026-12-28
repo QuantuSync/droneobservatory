@@ -11,6 +11,7 @@ import type { BrowserContext, Page } from "@playwright/test";
 import type { Map as MapaGL } from "maplibre-gl";
 
 import { MARCA_ATRIBUIDO } from "../src/paleta.ts";
+import { atribuidas, publicados } from "./publicados.ts";
 
 // Las capas y medidas de estilo.ts e iconos.ts, que no se pueden importar fuera de Vite.
 const CAPA_NUMERO_GRUPOS = "grupos-numero";
@@ -202,7 +203,15 @@ for (const tamano of [TELEFONO, ESCRITORIO]) {
       }
       let comprobados = 0;
       const tapados: string[] = [];
-      for (const lugar of LUGARES) {
+      // Los lugares de siempre y, si con los datos publicados ninguno tiene ya un grupo con un
+      // atribuido al lado, los puntos de los demás atribuidos hasta dar con uno.
+      const datos = await publicados(page.request);
+      const otros = atribuidas(datos).flatMap((f) => {
+        const centro = datos.puntos.get(f.id);
+        return centro === undefined ? [] : [{ nombre: f.id, centro }];
+      });
+      for (const [i, lugar] of [...LUGARES, ...otros].entries()) {
+        if (i >= LUGARES.length && comprobados > 0) break;
         for (const zoom of ZOOMS) {
           const lista = await pisados(page, lugar.centro, zoom);
           if (lista.length === 0) continue;

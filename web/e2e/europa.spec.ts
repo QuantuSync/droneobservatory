@@ -8,6 +8,7 @@ import { expect, test } from "./base.ts";
 import type { Locator, Page } from "@playwright/test";
 
 import { aviso, directo, ficheroGnss, indiceGnss } from "../tests/ejemplos-europa.ts";
+import { elegir, publicados } from "./publicados.ts";
 
 // Sin el service worker de la app (public/sw.js): esta prueba no prueba la app e intercepta peticiones
 // con page.route, que no ve las que responde el service worker (límite de Playwright). La app se
@@ -221,8 +222,7 @@ test.describe("líneas de «Europa ahora»", () => {
   });
 });
 
-// Vilna: quince incidentes en el punto del aeropuerto (un grupo con su número), un confirmado
-// suelto a medio kilómetro y, aquí, un aviso de cierre confirmado en el mismo punto del grupo.
+// Vilna: varios incidentes en el punto del aeropuerto (un grupo con su número) y, aquí, un aviso de cierre confirmado en el mismo punto del grupo.
 const VILNA = { lon: 25.28759, lat: 54.63488 };
 const INCIDENTE_DE_VILNA = "EODI-2026-00007";
 
@@ -249,7 +249,9 @@ test.describe("Vilna", () => {
       }),
     );
     if (isMobile) await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`/${INCIDENTE_DE_VILNA}`);
+    // El de Vilna, el que queda si se unió u otro de Lituania (e2e/publicados.ts).
+    const id = elegir(await publicados(page.request), INCIDENTE_DE_VILNA, (f) => f.lugar.pais === "LT");
+    await page.goto(id === null ? "/" : `/${id}`);
     await page.waitForSelector(MAPA_LISTO);
     await page.waitForTimeout(MS_DE_ASENTAMIENTO);
     await page.keyboard.press("Escape");
