@@ -25,7 +25,8 @@ import { join } from "node:path";
 import { expect, test } from "./base.ts";
 import type { Locator, Page } from "@playwright/test";
 
-import { textos } from "../src/i18n/index.ts";
+import { conMayuscula } from "../src/datos/presencia.ts";
+import { instante, textos } from "../src/i18n/index.ts";
 import { destino, elegir, publicados } from "./publicados.ts";
 
 const MAPA = "[data-mapa-listo=true]";
@@ -114,9 +115,9 @@ test.describe("No acreditado y descartado, bien visibles, como una persona", () 
     const t = textos(idioma);
 
     for (const caso of [
-      { id: "EODI-2025-00154", nombre: "Copenhague", marca: "no_acreditado", presencia: "no_acreditada", color: MORADO, rotulo: t.noAcreditado.etiqueta, fecha: "25/06/2026" },
-      { id: "EODI-2025-00042", nombre: "Oslo", marca: "no_acreditado", presencia: "no_acreditada", color: MORADO, rotulo: t.noAcreditado.etiqueta, fecha: null },
-      { id: "EODI-2025-00164", nombre: "Lakenheath", marca: "descartado", presencia: "descartada", color: GRIS, rotulo: t.descartado.etiqueta, fecha: null },
+      { id: "EODI-2025-00154", nombre: "Copenhague", marca: "no_acreditado", presencia: "no_acreditada", color: MORADO, rotulo: t.noAcreditado.etiqueta },
+      { id: "EODI-2025-00042", nombre: "Oslo", marca: "no_acreditado", presencia: "no_acreditada", color: MORADO, rotulo: t.noAcreditado.etiqueta },
+      { id: "EODI-2025-00164", nombre: "Lakenheath", marca: "descartado", presencia: "descartada", color: GRIS, rotulo: t.descartado.etiqueta },
     ] as const) {
       test(`${caso.nombre}: la presencia y el historial con su círculo y su fuente (${idioma})`, async ({ page: pagina }, info) => {
         test.skip(!PROYECTOS.includes(info.project.name), "en los dispositivos de los recorridos");
@@ -126,7 +127,7 @@ test.describe("No acreditado y descartado, bien visibles, como una persona", () 
         // La ficha y lo que se espera de ella, de los datos publicados: si una autoridad cambia la
         // presencia de la preferida, se prueba con otra que la tenga (e2e/publicados.ts).
         const datos = await publicados(pagina.request);
-        const id = elegir(datos, caso.id, (f) => f.presencia_dron === caso.presencia && (f.presencia_historial?.length ?? 0) > 0);
+        const id = elegir(datos, caso.id, (f) => f.presencia_dron === caso.presencia && f.presencia_historial?.at(-1)?.valor === caso.presencia);
         test.skip(id === null, `ninguna ficha publicada con la presencia ${caso.presencia}`);
         const datosFicha = datos.fichas.get(id as string);
         const ficha = await abrirFicha(pagina, idioma, id as string, tactil);
@@ -150,7 +151,8 @@ test.describe("No acreditado y descartado, bien visibles, como una persona", () 
         await ultimo.scrollIntoViewIfNeeded();
         await expect(ultimo).toBeVisible();
         await expect(ultimo).toContainText(caso.rotulo);
-        if (caso.fecha !== null && id === caso.id) await expect(ultimo).toContainText(caso.fecha);
+        const cambio = datosFicha?.presencia_historial?.findLast((p) => p.parcial !== true && p.cierre !== true);
+        if (cambio !== undefined) await expect(ultimo).toContainText(instante(cambio.fecha));
         await expect(ultimo.locator(`svg[data-circulo=${caso.marca}] circle`)).toHaveAttribute("fill", caso.color);
         await expect(ultimo.locator("a[href]").first()).toBeVisible();
         // Debajo, el motivo, que empieza con mayúscula aunque el dato venga en minúscula.
@@ -179,8 +181,11 @@ test.describe("No acreditado y descartado, bien visibles, como una persona", () 
       const datos = await publicados(pagina.request);
       const id = destino(datos, "EODI-2026-00293");
       const bruselas = id === null ? undefined : datos.fichas.get(id);
+      const historial = bruselas?.estado.historial ?? [];
+      const motivo = historial.at(-1)?.motivo;
+      const desmentidos = historial.filter((p) => p.estado === "desmentido");
       test.skip(
-        bruselas?.estado.actual !== "confirmado" || !bruselas.estado.historial.some((p) => p.estado === "desmentido"),
+        bruselas?.estado.actual !== "confirmado" || desmentidos.length === 0 || motivo === undefined,
         "la ficha de Bruselas ya no está confirmada con el desmentido en su historial",
       );
       const ficha = await abrirFicha(pagina, idioma, id as string, tactil);
@@ -190,12 +195,12 @@ test.describe("No acreditado y descartado, bien visibles, como una persona", () 
       // El desmentido del aeropuerto sigue en el historial, con su fecha y su motivo, y el último
       // paso es el confirmado de skeyes.
       const desmentido = pasos.filter({ has: pagina.locator("svg[data-circulo=desmentido]") });
-      await expect(desmentido).toHaveCount(1);
-      await expect(desmentido).toContainText("2026");
+      await expect(desmentido).toHaveCount(desmentidos.length);
+      for (const [i, paso] of desmentidos.entries()) await expect(desmentido.nth(i)).toContainText(instante(paso.fecha));
       const total = await pasos.count();
       await expect(pasos.nth(total - 1).locator("svg[data-circulo=confirmado]")).toHaveCount(1);
-      // El motivo va con mayúscula: «Skeyes, …» en inglés, «… skeyes» en español.
-      await expect(pasos.nth(total - 1)).toContainText(/skeyes/i);
+      // El motivo de los datos, con mayúscula: «Skeyes, …» en inglés.
+      await expect(pasos.nth(total - 1)).toContainText(conMayuscula(motivo?.[idioma] ?? ""));
       await pagina.screenshot({ path: join(CAPTURAS, `bruselas-${idioma}-${info.project.name}.png`) });
       expect(errores).toEqual([]);
     });

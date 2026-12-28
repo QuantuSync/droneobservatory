@@ -11,16 +11,24 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { expect, test } from "./base.ts";
-import type { BrowserContext, Page } from "@playwright/test";
+import type { APIRequestContext, BrowserContext, Page } from "@playwright/test";
 import type { Map as MapaGL } from "maplibre-gl";
 
 import ajuste from "../../configuracion/rutas_en_la_web.json" with { type: "json" };
+import { elegir, publicados } from "./publicados.ts";
 
 /** Con las rutas apagadas en la web, sus pruebas se saltan (las comprueba rutas-apagadas.spec.ts). */
 const SIN_RUTAS = !ajuste.mostrar;
 
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "..", "eodi-rl-cap");
 const MAPA = "[data-mapa-listo=true]";
+
+/** Una incursión con el recorrido que dio la autoridad, de los datos publicados. */
+async function conRecorrido(peticiones: APIRequestContext): Promise<string | null> {
+  const datos = await publicados(peticiones);
+  return elegir(datos, "EODI-2026-00193", (f) => f.recorrido !== undefined && datos.puntos.has(f.id));
+}
+
 const LEYENDA = "[data-leyenda=rutas]";
 const TAMANOS = [
   { nombre: "360x800", width: 360, height: 800, movil: true },
@@ -222,7 +230,9 @@ for (const tamano of TAMANOS) {
 
     test("el recorrido de una incursión se dibuja al abrir su ficha y se quita al cerrarla", async ({ page, context, baseURL }) => {
       await preparar(context, baseURL);
-      await page.goto("/EODI-2026-00193");
+      const id = await conRecorrido(page.request);
+      test.skip(id === null, "ninguna ficha publicada con el recorrido de la autoridad");
+      await page.goto(`/${id}`);
       await page.locator(MAPA).waitFor();
       await expect(page.locator("[data-recorrido]").first()).toBeVisible({ timeout: 20000 });
       const dibujado = await page.evaluate(async () => {
@@ -255,6 +265,8 @@ test("la página de texto de Ucrania y la metodología explican las rutas sin ej
 });
 
 test("la página de texto de una incursión lleva su recorrido sin ejecutar código", async ({ request }) => {
-  const incursion = await (await request.get("/EODI-2026-00193")).text();
+  const id = await conRecorrido(request);
+  test.skip(id === null, "ninguna ficha publicada con el recorrido de la autoridad");
+  const incursion = await (await request.get(`/${id}`)).text();
   expect(incursion).toContain('data-recorrido=""');
 });

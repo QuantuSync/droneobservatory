@@ -9,6 +9,7 @@ import { OBJETO_ESTADO, ORIGEN_ALMACEN, urlDelAlmacen } from "../src/almacenPubl
 import { RUTA_SECURITY_TXT } from "../src/seguridad/securityTxt.ts";
 import { CONTACTO_SEGURIDAD, DESCARGAS, NOMBRE } from "../src/sitio.ts";
 import { directo, indiceGnss } from "../tests/ejemplos-europa.ts";
+import { elegir, publicados } from "./publicados.ts";
 
 // Sin el service worker de la app (public/sw.js): esta prueba no prueba la app e intercepta peticiones
 // con page.route, que no ve las que responde el service worker (límite de Playwright). La app se
@@ -299,9 +300,13 @@ test("la dirección de un incidente abre su ficha en el panel y sobrevive a reca
 test("en escritorio el letrero nunca se sale de la pantalla y desaparece al abrir la ficha", async ({ page }, info) => {
   test.skip(info.project.name !== "escritorio", "con el dedo no hay letrero: se comprueba en hoja.spec.ts");
   const problemas = vigilar(page);
-  await page.goto("/EODI-2025-00243");
+  // La de Chisináu o, si ya no está, otra con punto en el mapa (e2e/publicados.ts).
+  const datos = await publicados(page.request);
+  const id = elegir(datos, "EODI-2025-00243", (f) => datos.puntos.has(f.id));
+  if (id === null) throw new Error("ninguna ficha publicada con punto en el mapa");
+  await page.goto(`/${id}`);
   await page.waitForSelector(MAPA_LISTO);
-  const ficha = page.getByRole("complementary", { name: /EODI-2025-00243/ });
+  const ficha = page.getByRole("complementary", { name: new RegExp(id) });
   await expect(ficha).toBeVisible();
   await page.waitForTimeout(MS_DE_VUELO);
   // El mapa ha volado al incidente: queda en el centro del hueco libre.

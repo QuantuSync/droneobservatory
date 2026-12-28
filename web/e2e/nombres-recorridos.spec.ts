@@ -12,72 +12,87 @@ import { join } from "node:path";
 import { expect, test } from "./base.ts";
 import type { BrowserContext, CDPSession, Page } from "@playwright/test";
 
-import { destino, publicados } from "./publicados.ts";
+import { paisGeografico } from "../src/datos/nombres.ts";
+import { elegir, publicados } from "./publicados.ts";
+import type { Ficha } from "./publicados.ts";
 
 const MAPA = "[data-mapa-listo=true]";
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "docs", "capturas", "nombres");
 const OTRO_ALFABETO = /[Ͱ-ϿЀ-ӿ]/;
 
 interface Caso {
-  id: string;
+  /** La ficha que se prefiere; si ya no está o ha cambiado de sitio, otra que cumpla lo mismo. */
+  preferida: string;
   que: string;
-  titulo?: { es: string; en: string };
-  lugar?: { es: string; en: string };
-  /** Si la fila «Frontera o interior» tiene que salir. */
+  /** El país o el territorio donde está el lugar (nombres.ts, paisGeografico). */
+  territorio: string;
+  /** Lo demás que tiene que cumplir. */
+  cumple?: (f: Ficha) => boolean;
+  /** Cómo acaba la fila «Lugar» en cada idioma: es la regla de la web, no un dato de la ficha. */
+  acaba: { es: string; en: string };
+  /** Si la fila «Frontera o interior» sale en ese territorio (el flanco este). */
   zona: boolean;
 }
 
+const CHIPRE = { es: ", Chipre", en: ", Cyprus" };
+/** El título y el lugar de cada ficha se leen de los datos publicados (e2e/publicados.ts). */
 const CASOS: Caso[] = [
+  { preferida: "EODI-2026-00002", que: "Pafos", territorio: "CY", cumple: conInstalacion, acaba: CHIPRE, zona: false },
+  { preferida: "EODI-2025-00057", que: "Lárnaca", territorio: "CY", cumple: conInstalacion, acaba: CHIPRE, zona: false },
   {
-    id: "EODI-2026-00002",
-    que: "Pafos",
-    titulo: { es: "Aeropuerto de Pafos", en: "Paphos International Airport" },
-    lugar: { es: "Pafos, Chipre", en: "Paphos, Cyprus" },
-    zona: false,
-  },
-  {
-    id: "EODI-2025-00057",
-    que: "Lárnaca",
-    titulo: { es: "Aeropuerto de Lárnaca", en: "Larnaca International Airport" },
-    lugar: { es: "Lárnaca, Chipre", en: "Larnaca, Cyprus" },
-    zona: false,
-  },
-  {
-    id: "EODI-2026-00268",
+    preferida: "EODI-2026-00268",
     que: "Akrotiri",
-    titulo: { es: "RAF Akrotiri", en: "RAF Akrotiri" },
-    lugar: { es: "Akrotiri (base británica), Chipre", en: "Akrotiri (British base), Cyprus" },
+    territorio: "CY",
+    cumple: (f) => f.nombres?.lugar.es.includes("(base británica)") === true,
+    acaba: { es: "(base británica), Chipre", en: "(British base), Cyprus" },
     zona: false,
   },
   {
-    id: "EODI-2025-00088",
+    preferida: "EODI-2025-00088",
     que: "Gibraltar",
-    titulo: { es: "RAF Gibraltar", en: "RAF Gibraltar" },
-    lugar: { es: "Gibraltar (Reino Unido)", en: "Gibraltar (United Kingdom)" },
+    territorio: "GI",
+    acaba: { es: "Gibraltar (Reino Unido)", en: "Gibraltar (United Kingdom)" },
     zona: false,
   },
-  // El control de las fichas afina el lugar con lo que dice la fuente («Evros» o «río Maritsa», el
-  // mismo río): basta el país en su idioma.
-  { id: "EODI-2026-00050", que: "Grecia", lugar: { es: ", Grecia", en: ", Greece" }, zona: false },
+  { preferida: "EODI-2026-00050", que: "Grecia", territorio: "GR", acaba: { es: ", Grecia", en: ", Greece" }, zona: false },
   {
-    id: "EODI-2025-00124",
+    preferida: "EODI-2025-00124",
     que: "Bulgaria",
-    titulo: { es: "Aeropuerto de Sofía", en: "Sofia Airport" },
-    lugar: { es: "Sofía, Bulgaria", en: "Sofia, Bulgaria" },
+    territorio: "BG",
+    cumple: conInstalacion,
+    acaba: { es: ", Bulgaria", en: ", Bulgaria" },
     zona: true,
   },
   {
-    id: "EODI-2025-00399",
+    preferida: "EODI-2025-00399",
     que: "Canarias (ultramar)",
-    titulo: { es: "Aeropuerto de Lanzarote", en: "Lanzarote Airport" },
-    lugar: { es: "Lanzarote, España", en: "Lanzarote, Spain" },
+    territorio: "ES",
+    cumple: (f) => conInstalacion(f) && f.nombres?.region?.es === "Canarias",
+    acaba: { es: ", España", en: ", Spain" },
     zona: false,
   },
-  { id: "EODI-2025-00295", que: "Polonia", lugar: { es: "Cześniki, Polonia", en: "Cześniki, Poland" }, zona: true },
+  {
+    preferida: "EODI-2025-00295",
+    que: "Polonia",
+    territorio: "PL",
+    cumple: (f) => f.nombres?.localidad !== undefined,
+    acaba: { es: ", Polonia", en: ", Poland" },
+    zona: true,
+  },
 ];
+
+/** Una ficha con el nombre de su instalación en los dos idiomas: es su cabecera. */
+function conInstalacion(f: Ficha): boolean {
+  return f.objetivo !== undefined && f.objetivo.categoria !== "otra" && f.nombres?.objetivo !== undefined;
+}
 
 /** Un impacto de la capa de guerra en Ucrania (comunidad de Khotin, Sumy). */
 const UCRANIA = { id: "EODI-IG-2024-00001" };
+
+/** Un texto como expresión regular, letra por letra. */
+function literal(texto: string): string {
+  return texto.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 
 function ruta(id: string, idioma: "es" | "en"): string {
   return idioma === "en" ? `/en/${id}` : `/${id}`;
@@ -225,23 +240,32 @@ test.describe("nombres de lugar y fichas, como una persona", () => {
       const t = idioma === "es"
         ? { lugar: "Lugar", zona: "Frontera o interior" }
         : { lugar: "Place", zona: "Border or interior" };
-      // La ficha que queda si el repaso unió alguna a otra (e2e/publicados.ts).
       const datos = await publicados(pagina.request);
       for (const caso of CASOS) {
-        await pagina.goto(ruta(destino(datos, caso.id) ?? caso.id, idioma), { waitUntil: "domcontentloaded" });
+        const id = elegir(
+          datos,
+          caso.preferida,
+          (f) => f.nombres !== undefined && f.zona !== undefined && paisGeografico(f) === caso.territorio && caso.cumple?.(f) !== false,
+        );
+        const publicada = datos.fichas.get(id ?? "");
+        // Los datos ya no tienen ese caso.
+        if (id === null || publicada === undefined) continue;
+        await pagina.goto(ruta(id, idioma), { waitUntil: "domcontentloaded" });
         await expect(pagina.locator(MAPA)).toBeAttached({ timeout: 60_000 });
         await leerComoPersona(pagina, contexto, browserName === "chromium", tactil);
         const titulo = (await pagina.locator("[data-ficha] article h2").first().textContent())?.trim() ?? "";
-        if (caso.titulo !== undefined) expect(titulo, `${caso.id} título`).toBe(caso.titulo[idioma]);
-        expect(OTRO_ALFABETO.test(titulo), `${caso.id} título sin otro alfabeto`).toBe(false);
+        const cabecera = conInstalacion(publicada) ? publicada.nombres?.objetivo : publicada.titulo;
+        expect(titulo, `${id} título`).toBe(cabecera?.[idioma]);
+        expect(OTRO_ALFABETO.test(titulo), `${id} título sin otro alfabeto`).toBe(false);
         const deFilas = await filas(pagina);
-        if (caso.lugar !== undefined) expect(deFilas[t.lugar] ?? "", `${caso.id} lugar`).toContain(caso.lugar[idioma]);
-        expect(t.zona in deFilas, `${caso.id} ${t.zona}`).toBe(caso.zona);
+        expect(publicada.nombres?.lugar[idioma] ?? "", `${id} (${caso.que})`).toMatch(new RegExp(`${literal(caso.acaba[idioma])}$`));
+        expect(deFilas[t.lugar] ?? "", `${id} lugar`).toContain(publicada.nombres?.lugar[idioma] ?? "");
+        expect(t.zona in deFilas, `${id} ${t.zona}`).toBe(caso.zona);
         for (const [nombre, texto] of Object.entries(deFilas)) {
-          expect(OTRO_ALFABETO.test(texto), `${caso.id} «${nombre}»: ${texto}`).toBe(false);
+          expect(OTRO_ALFABETO.test(texto), `${id} «${nombre}»: ${texto}`).toBe(false);
         }
-        expect(await enlacesInternos(pagina), `${caso.id} enlaces internos`).toEqual([]);
-        await capturar(pagina, errores, join(CAPTURAS, `${caso.id}-${idioma}-${info.project.name}.png`));
+        expect(await enlacesInternos(pagina), `${id} enlaces internos`).toEqual([]);
+        await capturar(pagina, errores, join(CAPTURAS, `${id}-${idioma}-${info.project.name}.png`));
       }
       // Un impacto de la capa de guerra en Ucrania: se abre tocando su punto en el mapa.
       await pagina.goto(idioma === "en" ? "/en" : "/", { waitUntil: "domcontentloaded" });

@@ -5,12 +5,19 @@
 // 2. la capa de Ucrania tiene impactos en Odesa y sus fichas se abren con su fuente;
 // 3. Polonia (EODI-2025-00295): punto en el mapa, marcador de atribuido y ficha con el lugar
 //    según la fiscalía y los demás lugares.
+// Las fichas son las preferidas: si una ya no está o ha cambiado, se prueba con otra que cumpla lo
+// mismo, y lo que se espera de cada una se lee de los datos publicados (e2e/publicados.ts).
 // Deja las capturas en una carpeta de capturas (CAPTURAS para otra carpeta). Va contra producción por
 // defecto; con BASE=http://localhost:4173, contra el servidor local.
 import { join } from "node:path";
 
 import { expect, test } from "./base.ts";
 import type { BrowserContext, Page } from "@playwright/test";
+
+import { varianteDe } from "../src/banderas.ts";
+import { atribucionResumida } from "../src/datos/derivar.ts";
+import { localidadEscrita, otroLugarEscrito } from "../src/datos/nombres.ts";
+import { elegir, publicados } from "./publicados.ts";
 
 // Sin el service worker de la app (public/sw.js): esta prueba no prueba la app e intercepta peticiones
 // con page.route, que no ve las que responde el service worker (límite de Playwright). La app se
@@ -43,17 +50,6 @@ const ESTADOS: Record<string, string> = {
   desmentido: "Desmentido",
 };
 
-interface Publicado {
-  id: string;
-  titulo: { es: string; en: string };
-  estado: { actual: string };
-  fuentes: { frase_origen: string; enlace: string }[];
-  lugar: {
-    localidad?: string;
-    fuente_punto?: string;
-    otros_lugares?: { nombre: string }[];
-  };
-}
 interface Impacto {
   id: string;
   region: string;
@@ -87,24 +83,6 @@ async function capturar(pagina: Page, nombre: string) {
   await pagina.screenshot({ path: join(CAPTURAS, `revision-${nombre}.png`) });
 }
 
-async function publicados(pagina: Page): Promise<Map<string, Publicado>> {
-  const mapa = (await (
-    await pagina.request.get("/datos/incidentes.geojson")
-  ).json()) as {
-    features: { id: string; properties: Publicado }[];
-  };
-  const sin = (await (
-    await pagina.request.get("/datos/incidentes_sin_ubicacion.json")
-  ).json()) as {
-    incidentes: Publicado[];
-  };
-  const todos = [
-    ...mapa.features.map((f) => ({ ...f.properties, id: f.id })),
-    ...sin.incidentes,
-  ];
-  return new Map(todos.map((i) => [i.id, i]));
-}
-
 for (const tamano of [...TELEFONOS, ESCRITORIO]) {
   const telefono = tamano !== ESCRITORIO;
   const nombre = tamano.nombre;
@@ -129,17 +107,16 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
       baseURL,
     }) => {
       await preparar(context, baseURL);
-      const datos = await publicados(page);
-      for (const { id, nombra } of CAMBIADOS) {
-        const incidente = datos.get(id);
-        expect(incidente, `${id} publicado`).toBeDefined();
-        if (incidente === undefined) continue;
-        expect(
-          incidente.fuentes.some((f) =>
+      const datos = await publicados(page.request);
+      for (const { id: preferida, nombra } of CAMBIADOS) {
+        // La ficha con una cita que nombra el sitio; sin ninguna, los datos ya no tienen ese caso.
+        const id = elegir(datos, preferida, (i) =>
+          i.fuentes.some((f) =>
             f.frase_origen.toLowerCase().includes(nombra.toLowerCase()),
           ),
-          id,
-        ).toBe(true);
+        );
+        const incidente = datos.fichas.get(id ?? "");
+        if (id === null || incidente === undefined) continue;
         await page.goto(`/${id}`);
         await page.waitForSelector(MAPA_LISTO);
         const ficha = page.getByRole("complementary", { name: new RegExp(id) });
@@ -151,6 +128,10 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
         const cita = incidente.fuentes.find((f) =>
           f.frase_origen.toLowerCase().includes(nombra.toLowerCase()),
         );
+        const mas = ficha
+          .locator("button[aria-expanded=false]")
+          .filter({ hasText: /Ver \d+ más/ });
+        if ((await mas.count()) > 0) await mas.first().click();
         if (cita !== undefined) {
           await expect(ficha).toContainText(cita.frase_origen.slice(0, 40));
           await ficha
@@ -237,21 +218,44 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
       baseURL,
     }) => {
       await preparar(context, baseURL);
-      const datos = await publicados(page);
-      const polonia = datos.get(POLONIA);
-      expect(polonia?.lugar.fuente_punto).toBeTruthy();
-      expect((polonia?.lugar.otros_lugares ?? []).length).toBeGreaterThan(5);
-      await page.goto(`/${POLONIA}`);
+      const datos = await publicados(page.request);
+      const id = elegir(
+        datos,
+        POLONIA,
+        (f) =>
+          f.estado.actual === "atribuido" &&
+          f.lugar.fuente_punto !== undefined &&
+          (f.lugar.otros_lugares ?? []).length > 0 &&
+          datos.puntos.has(f.id),
+      );
+      const polonia = datos.fichas.get(id ?? "");
+      test.skip(
+        polonia === undefined,
+        "ninguna atribuida con el lugar según una fuente y otros lugares",
+      );
+      if (id === null || polonia === undefined) return;
+      await page.goto(`/${id}`);
       await page.waitForSelector(MAPA_LISTO);
       const ficha = page.getByRole("complementary", {
-        name: new RegExp(POLONIA),
+        name: new RegExp(id),
       });
       await expect(ficha).toBeVisible();
       await expect(
         ficha.locator("[data-estado-atribuido] svg[data-atribuido]"),
-      ).toHaveAttribute("data-atribuido", "RU");
-      await expect(ficha).toContainText("Wyryki");
-      await expect(ficha).toContainText("Cześniki");
+      ).toHaveAttribute(
+        "data-atribuido",
+        varianteDe(atribucionResumida(polonia)).bandera ?? "liso",
+      );
+      // El lugar según la fuente del punto y los demás lugares, los de los datos.
+      await expect(ficha.locator("[data-lugar-segun]")).toBeAttached();
+      await expect(ficha.locator("[data-lugar]")).toContainText(
+        localidadEscrita(polonia, "es") ?? "",
+      );
+      for (const i of (polonia.lugar.otros_lugares ?? []).keys()) {
+        await expect(ficha).toContainText(
+          otroLugarEscrito(polonia, i, "es") ?? "",
+        );
+      }
       await capturar(page, `polonia-ficha-${nombre}`);
       if (telefono) {
         await page

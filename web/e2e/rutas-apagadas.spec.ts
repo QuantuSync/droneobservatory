@@ -6,12 +6,20 @@
 import { join } from "node:path";
 
 import { expect, test } from "./base.ts";
-import type { Page } from "@playwright/test";
+import type { APIRequestContext, Page } from "@playwright/test";
 
 import ajuste from "../../configuracion/rutas_en_la_web.json" with { type: "json" };
+import { elegir, publicados } from "./publicados.ts";
 
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "..", "eodi-ra-cap");
 const MAPA = "[data-mapa-listo=true]";
+
+/** Una incursión con el recorrido que dio la autoridad, de los datos publicados. */
+async function conRecorrido(peticiones: APIRequestContext): Promise<string | null> {
+  const datos = await publicados(peticiones);
+  return elegir(datos, "EODI-2026-00193", (f) => f.recorrido !== undefined && datos.puntos.has(f.id));
+}
+
 const TAMANOS = [
   { nombre: "390x844", width: 390, height: 844, movil: true },
   { nombre: "escritorio", width: 1440, height: 900, movil: false },
@@ -55,7 +63,9 @@ for (const tamano of TAMANOS) {
 
     test("el recorrido oficial de una incursión se sigue dibujando", async ({ page }) => {
       const pedidas = vigilarRutas(page);
-      await page.goto("/EODI-2026-00193");
+      const id = await conRecorrido(page.request);
+      test.skip(id === null, "ninguna ficha publicada con el recorrido de la autoridad");
+      await page.goto(`/${id}`);
       await page.locator(MAPA).waitFor();
       await expect(page.locator("[data-recorrido]").first()).toBeVisible({ timeout: 20000 });
       const dibujado = await page.evaluate(async () => {

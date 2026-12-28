@@ -4,8 +4,8 @@
 //
 // - Las dos fichas de Vilna (el cierre del 13 de septiembre de 2026 y el derribo de la noche del 14
 //   al 15) se enlazan entre sí con «Suceso relacionado»; se sigue el enlace con el dedo o el ratón y
-//   se vuelve por el de la otra. El enlace antiguo de EODI-2026-00072 lleva a la ficha del cierre
-//   (adónde lleva cada identificador se lee de los datos publicados: e2e/publicados.ts).
+//   se vuelve por el de la otra. El enlace antiguo de EODI-2026-00072 lleva a la que queda (qué
+//   fichas se enlazan y adónde lleva cada identificador, de los datos publicados: e2e/publicados.ts).
 // - El mapa en Chipre, Moldavia, Georgia, Crimea y el Donbás, a varios zooms: ningún rótulo de las
 //   entidades que la Unión Europea no reconoce.
 // - Sin errores de consola y con los enlaces internos de las fichas respondiendo.
@@ -17,7 +17,7 @@ import { join } from "node:path";
 import { expect, test } from "./base.ts";
 import type { BrowserContext, CDPSession, Page } from "@playwright/test";
 
-import { destino, publicados } from "./publicados.ts";
+import { destino, elegir, publicados } from "./publicados.ts";
 
 const MAPA = "[data-mapa-listo=true]";
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "docs", "capturas", "vilna");
@@ -174,18 +174,28 @@ test.describe("Vilna en dos fichas y mapa con la posición de la UE, como una pe
       const errores = vigilar(pagina);
       const tactil = info.project.use.hasTouch === true;
       const fila = idioma === "es" ? "Suceso relacionado" : "Related incident";
-      // Las fichas que quedan, de los datos publicados (e2e/publicados.ts): el repaso puede unirlas.
+      // Las dos fichas, de los datos publicados (e2e/publicados.ts): si el repaso une o retira las de
+      // Vilna, otras dos que se enlacen entre sí.
       const datos = await publicados(pagina.request);
-      const cierre = destino(datos, CIERRE) ?? CIERRE;
-      const derribo = destino(datos, DERRIBO) ?? DERRIBO;
+      const enlazadas = (id: string) =>
+        (datos.fichas.get(id)?.relacionados ?? [])
+          .map((r) => r.id)
+          .filter((otra) => datos.fichas.get(otra)?.relacionados?.some((r) => r.id === id) === true);
+      const cierre = elegir(datos, CIERRE, (f) => enlazadas(f.id).length > 0);
+      test.skip(cierre === null, "ninguna pareja de fichas enlazadas en los datos publicados");
+      if (cierre === null) return;
+      const derribo = enlazadas(cierre).find((id) => id === DERRIBO) ?? enlazadas(cierre)[0] ?? DERRIBO;
       for (const [desde, hacia] of [[cierre, derribo], [derribo, cierre]] as const) {
         await pagina.goto(ruta(desde, idioma), { waitUntil: "domcontentloaded" });
         await expect(pagina.locator(MAPA)).toBeAttached({ timeout: 60_000 });
         await leerComoPersona(pagina, contexto, browserName === "chromium", tactil);
         const articulo = pagina.locator("[data-ficha] article").first();
-        await expect(articulo.locator("dt", { hasText: fila })).toBeVisible();
+        await expect(articulo.locator("dt", { hasText: fila }).first()).toBeVisible();
         const relacionado = articulo.locator(`[data-suceso-relacionado="${hacia}"]`);
-        await expect(relacionado).toContainText(idioma === "es" ? "Vilna" : "Vilnius");
+        // Con la nota de los datos, que dice por qué son dos sucesos.
+        const nota = datos.fichas.get(desde)?.relacionados?.find((r) => r.id === hacia)?.nota[idioma] ?? "";
+        expect(nota.trim()).not.toBe("");
+        await expect(relacionado).toContainText(nota);
         expect(await enlacesInternos(pagina), `${desde} enlaces internos`).toEqual([]);
         await capturar(pagina, errores, join(CAPTURAS, `${desde}-${idioma}-${info.project.name}.png`));
         // Se sigue el enlace a la otra ficha.
@@ -193,9 +203,10 @@ test.describe("Vilna en dos fichas y mapa con la posición de la UE, como una pe
         await expect(pagina).toHaveURL(new RegExp(`${hacia}$`), { timeout: 20_000 });
         await expect(pagina.locator("[data-ficha] article").first().locator(`[data-suceso-relacionado="${desde}"]`)).toBeAttached({ timeout: 30_000 });
       }
-      // El enlace antiguo lleva a la ficha del cierre.
-      await pagina.goto(ruta(ANTIGUO, idioma), { waitUntil: "domcontentloaded" });
-      await expect(pagina).toHaveURL(new RegExp(`${destino(datos, ANTIGUO) ?? cierre}$`), { timeout: 30_000 });
+      // El enlace antiguo (o el de otra ficha unida, si ese se retiró) lleva a la que queda.
+      const antiguo = [ANTIGUO, ...Object.keys(datos.unidos).sort()].find((id) => destino(datos, id) !== null) ?? cierre;
+      await pagina.goto(ruta(antiguo, idioma), { waitUntil: "domcontentloaded" });
+      await expect(pagina).toHaveURL(new RegExp(`${destino(datos, antiguo) ?? cierre}$`), { timeout: 30_000 });
       await expect(pagina.locator("[data-ficha] article").first()).toBeVisible({ timeout: 60_000 });
       await capturar(pagina, errores, join(CAPTURAS, `${ANTIGUO}-${idioma}-${info.project.name}.png`));
       expect(errores).toEqual([]);

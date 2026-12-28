@@ -13,7 +13,8 @@
 //
 // Los datos publicados no traen aún el valor nuevo: la prueba lo pone en Copenhague al vuelo, en
 // /datos/resumen.json y en su ficha (/datos/incidentes/EODI-2025-00154.json), con el historial
-// del contrato de datos; si un día Copenhague no está o le falta algo, lo completa. Proyectos
+// del contrato de datos; si le falta algo, lo completa, y si un día Copenhague no está o se une a
+// otra, lo pone en otra ficha confirmada con cierre (e2e/publicados.ts). Proyectos
 // android, iphone, tableta, escritorio-chromium y escritorio-webkit (playwright.config.ts). Va
 // contra producción por defecto; con BASE, contra otra dirección. Capturas en CAPTURAS.
 import { join } from "node:path";
@@ -24,6 +25,7 @@ import type { BrowserContext, Locator, Page } from "@playwright/test";
 import { cifras } from "../src/datos/derivar.ts";
 import type { Fuente, IncidenteDetalle, IncidenteResumen, PasoPresencia, Resumen } from "../src/datos/tipos.ts";
 import { textos } from "../src/i18n/index.ts";
+import { elegir, publicados } from "./publicados.ts";
 
 const MAPA = "[data-mapa-listo=true]";
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "docs", "capturas", "no-acreditado");
@@ -129,21 +131,30 @@ function ruta(idioma: "es" | "en", id = ""): string {
   return idioma === "en" ? `/en/${id}` : `/${id}`;
 }
 
-/** Copenhague con la presencia no acreditada y su historial, en el resumen y en su ficha. */
-async function conNoAcreditado(contexto: BrowserContext): Promise<{ resumen: () => Resumen | null; ficha: () => IncidenteDetalle | null }> {
+/** Copenhague (o la que haga su papel) con la presencia no acreditada y su historial, en el resumen y en su ficha. */
+async function conNoAcreditado(
+  contexto: BrowserContext,
+): Promise<{ id: string; resumen: () => Resumen | null; ficha: () => IncidenteDetalle | null }> {
+  const datos = await publicados(contexto.request);
+  const id =
+    elegir(
+      datos,
+      COPENHAGUE,
+      (f) => f.estado.actual === "confirmado" && f.consecuencias?.cierre?.valor === "si" && datos.puntos.has(f.id),
+    ) ?? COPENHAGUE;
   let resumen: Resumen | null = null;
   let ficha: IncidenteDetalle | null = null;
   await contexto.route(/\/datos\/resumen\.json(\?.*)?$/, async (pedido) => {
     const respuesta = await pedido.fetch();
     const datos = (await respuesta.json()) as Resumen;
-    const incidentes = datos.incidentes.some((i) => i.id === COPENHAGUE) ? datos.incidentes : [...datos.incidentes, RESUMEN_DE_RESERVA];
+    const incidentes = datos.incidentes.some((i) => i.id === id) ? datos.incidentes : [...datos.incidentes, RESUMEN_DE_RESERVA];
     resumen = {
       ...datos,
-      incidentes: incidentes.map((i): IncidenteResumen => (i.id === COPENHAGUE ? { ...i, estado: "confirmado", presencia: "no_acreditada" } : i)),
+      incidentes: incidentes.map((i): IncidenteResumen => (i.id === id ? { ...i, estado: "confirmado", presencia: "no_acreditada" } : i)),
     };
     await pedido.fulfill({ status: 200, contentType: "application/json", json: resumen });
   });
-  await contexto.route(new RegExp(`/datos/incidentes/${COPENHAGUE}\\.json(\\?.*)?$`), async (pedido) => {
+  await contexto.route(new RegExp(`/datos/incidentes/${id}\\.json(\\?.*)?$`), async (pedido) => {
     const respuesta = await pedido.fetch();
     const publicada = respuesta.ok() ? ((await respuesta.json()) as IncidenteDetalle) : FICHA_DE_RESERVA;
     const fuentes = [...publicada.fuentes, ...FUENTES.filter((f) => !publicada.fuentes.some((p) => p.id === f.id))];
@@ -157,7 +168,7 @@ async function conNoAcreditado(contexto: BrowserContext): Promise<{ resumen: () 
     } as IncidenteDetalle;
     await pedido.fulfill({ status: 200, contentType: "application/json", json: ficha });
   });
-  return { resumen: () => resumen, ficha: () => ficha };
+  return { id, resumen: () => resumen, ficha: () => ficha };
 }
 
 function vigilar(pagina: Page): string[] {
@@ -218,7 +229,7 @@ test.describe("Presencia de dron no acreditada, como una persona", () => {
       const errores = vigilar(pagina);
       const tactil = info.project.use.hasTouch === true;
       const datos = await conNoAcreditado(contexto);
-      await pagina.goto(ruta(idioma, COPENHAGUE), { waitUntil: "domcontentloaded" });
+      await pagina.goto(ruta(idioma, datos.id), { waitUntil: "domcontentloaded" });
       await expect(pagina.locator(MAPA)).toBeAttached({ timeout: 60_000 });
       const ficha = pagina.locator("[data-ficha] article").first();
       await expect(ficha).toBeVisible({ timeout: 30_000 });

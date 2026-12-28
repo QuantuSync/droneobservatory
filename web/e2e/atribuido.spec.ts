@@ -10,8 +10,10 @@ import { expect, test } from "./base.ts";
 import type { BrowserContext, Page } from "@playwright/test";
 
 import { varianteDe } from "../src/banderas.ts";
+import { conMayuscula, marcaDe } from "../src/datos/presencia.ts";
 import type { IncidenteResumen, Resumen } from "../src/datos/tipos.ts";
 import { textoAtribuido, textos } from "../src/i18n/index.ts";
+import { elegir, publicados } from "./publicados.ts";
 
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "docs", "capturas");
 const MAPA_LISTO = "[data-mapa-listo=true]";
@@ -22,14 +24,10 @@ const TELEFONOS = [
   { nombre: "412x915", width: 412, height: 915 },
 ];
 const ESCRITORIO = { nombre: "escritorio", width: 1440, height: 900 };
+/** La ficha de Chisináu que se prefiere; si ya no está, otra de Moldavia (e2e/publicados.ts). */
 const CHISINAU = "EODI-2026-00074";
-/**
- * Los atribuidos revisados con la regla estricta el 4 de octubre de 2026 que siguen publicados.
- * Eran cuatro: EODI-2026-00283 se retiró ese mismo día, porque sus noticias eran del dron de
- * Wunstorf y la ficha tomaba la fecha y el lugar de Leipzig (interno: informe_errores_datos), y
- * ya no está en los datos publicados, así que no se busca.
- */
-const REVISADOS = ["EODI-2025-00243", "EODI-2026-00015", "EODI-2026-00074"];
+/** Lo que puede tardar abrir y mirar una ficha en un ejecutor lento. */
+const MS_POR_FICHA = 20_000;
 /** Una visita anterior lejana: todo lo publicado después cuenta como novedad y late. */
 const VISITA_ANTIGUA = "2026-09-01T00:00:00.000Z";
 const ES = textos("es");
@@ -100,6 +98,7 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
     test(`${nombre}: cada atribuido con su marcador en el mapa y en la ficha`, async ({ page, context, baseURL }) => {
       await preparar(context, baseURL);
       const lista = await atribuidos(page);
+      test.setTimeout(90_000 + lista.length * MS_POR_FICHA);
       await entrar(page, "/");
       await expect(page.locator(MAPA_LISTO)).toHaveAttribute("data-iconos", /atribuido--1/);
       await sinMastil(page);
@@ -121,45 +120,46 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
       }
     });
 
-    test(`${nombre}: los revisados que siguen publicados, con su estado, su historial y sin el nombre del prefecto`, async ({
+    test(`${nombre}: las atribuciones retiradas, con su estado, su motivo y sin autor, y la cifra de las que quedan`, async ({
       page,
       context,
       baseURL,
     }) => {
       await preparar(context, baseURL);
       const datos = (await (await page.request.get("/datos/resumen.json")).json()) as Resumen;
-      const atribuidosAhora = datos.incidentes.filter((i) => i.estado === "atribuido").length;
-      for (const id of REVISADOS) {
-        const resumen = datos.incidentes.find((i) => i.id === id);
-        if (resumen === undefined) throw new Error(`${id} no está publicado`);
+      const atribuidosAhora = datos.incidentes.filter((i) => marcaDe(i) === "atribuido").length;
+      // Las que estuvieron atribuidas y ya no lo están, de los datos publicados.
+      const retiradas = [...(await publicados(page.request)).fichas.values()].filter(
+        (f) => f.estado.actual !== "atribuido" && f.estado.historial.some((p) => p.estado === "atribuido"),
+      );
+      test.setTimeout(90_000 + retiradas.length * MS_POR_FICHA);
+      for (const { id, estado } of retiradas) {
         await entrar(page, `/${id}`);
         const ficha = page.getByRole("complementary", { name: new RegExp(id) });
         await expect(ficha).toBeVisible();
-        if (resumen.estado === "atribuido") {
-          await expect(ficha.locator("[data-estado-atribuido]")).toBeVisible();
-        } else {
-          // Ya no atribuido: su estado nuevo y, en el historial, el motivo de la retirada.
-          await expect(ficha.locator("[data-estado-atribuido]")).toHaveCount(0);
-          await expect(ficha.locator("[data-motivo-historial]").last()).toContainText("Se retira la atribución");
-        }
+        // Ya no atribuido: su estado nuevo y, en el historial, el motivo de la retirada.
+        await expect(ficha.locator("[data-estado-atribuido]")).toHaveCount(0);
+        const retirada = estado.historial.slice(estado.historial.findLastIndex((p) => p.estado === "atribuido") + 1);
+        const motivo = retirada.find((p) => p.motivo !== undefined)?.motivo?.es;
+        expect(motivo, `${id}: sin el motivo de la retirada`).toBeDefined();
+        await expect(
+          ficha.locator("[data-motivo-historial]").filter({ hasText: conMayuscula(motivo ?? "") }).first(),
+        ).toBeAttached();
         // Ninguna persona queda como autor en la ficha de un incidente retirado.
-        if (resumen.estado !== "atribuido") {
-          const detalle = (await (await page.request.get(`/datos/incidentes/${id}.json`)).json()) as Record<string, unknown>;
-          expect(detalle["atribucion"]).toBeUndefined();
-        }
+        const detalle = (await (await page.request.get(`/datos/incidentes/${id}.json`)).json()) as Record<string, unknown>;
+        expect(detalle["atribucion"]).toBeUndefined();
         await capturar(page, `revisado-${id}-${nombre}`);
       }
       // La cifra de atribuidos coincide con los que quedan.
       await page.goto("/");
       await page.waitForSelector(MAPA_LISTO);
       if (telefono) await page.getByRole("banner").getByRole("button", { name: "Menú" }).click();
-      const cifra = page.locator("[data-marca-cifra]").filter({ visible: true }).first().locator("xpath=..");
-      await expect(cifra).toHaveText(new RegExp(`^${atribuidosAhora}`));
+      const cifra = page.locator("[data-contador=atribuidos]").filter({ visible: true });
+      if (atribuidosAhora === 0) await expect(cifra).toHaveCount(0);
+      else await expect(cifra).toHaveAttribute("data-valor", String(atribuidosAhora));
     });
 
     test(`${nombre}: ampliada de cada atribuido, junto a los círculos`, async ({ browser, baseURL }) => {
-      // Una ficha por atribuido: con los siete del 21 de octubre de 2026 no cabe en 90 s.
-      test.slow();
       const contexto = await browser.newContext({
         viewport: { width: tamano.width, height: tamano.height },
         isMobile: telefono,
@@ -169,7 +169,10 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
       });
       await preparar(contexto, baseURL);
       const pagina = await contexto.newPage();
-      for (const incidente of await atribuidos(pagina)) {
+      const lista = await atribuidos(pagina);
+      // Una ficha por atribuido: el tiempo crece con los que haya publicados.
+      test.setTimeout(90_000 + lista.length * MS_POR_FICHA);
+      for (const incidente of lista) {
         await entrar(pagina, `/${incidente.id}`);
         const ficha = pagina.getByRole("complementary", { name: new RegExp(incidente.id) });
         await expect(ficha).toBeVisible();
@@ -192,8 +195,11 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
 
     test(`${nombre}: Chisináu alejado, un solo marcador con su número`, async ({ page, context, baseURL }) => {
       await preparar(context, baseURL);
-      await entrar(page, `/${CHISINAU}`, true);
-      const ficha = page.getByRole("complementary", { name: new RegExp(CHISINAU) });
+      const datos = await publicados(page.request);
+      const id = elegir(datos, CHISINAU, (f) => f.lugar.pais === "MD" && datos.puntos.has(f.id));
+      test.skip(id === null, "ninguna ficha de Moldavia con punto en el mapa");
+      await entrar(page, `/${id}`, true);
+      const ficha = page.getByRole("complementary", { name: new RegExp(id ?? "") });
       await expect(ficha).toBeVisible();
       await capturar(page, `chisinau-cerca-${nombre}`);
       await ficha.getByRole("button", { name: "Cerrar la ficha" }).click();
@@ -210,6 +216,7 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
     test(`${nombre}: leyenda, filtros, lista y cifras con el marcador nuevo`, async ({ page, context, baseURL }) => {
       await preparar(context, baseURL);
       const lista = await atribuidos(page);
+      test.setTimeout(90_000 + lista.length * MS_POR_FICHA);
       await entrar(page, "/");
       // Cifras: un círculo pequeño con aro y relleno rojos, sin bandera, junto al número.
       if (telefono) await page.getByRole("banner").getByRole("button", { name: "Menú" }).click();

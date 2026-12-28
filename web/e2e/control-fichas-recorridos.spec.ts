@@ -13,7 +13,8 @@
 //   enlaces de 00247, 00328 y 00046 llevan a ella.
 // - Fichas corregidas por el repaso (CORREGIDAS) se abren y responden.
 // - Adónde lleva cada identificador (su ficha, la que queda si se unió o 404 si se retiró) se lee de
-//   los datos publicados (e2e/publicados.ts): un repaso posterior puede volver a unir fichas.
+//   los datos publicados (e2e/publicados.ts): un repaso posterior puede volver a unir fichas. También
+//   lo que dice cada ficha (lugar, presencia, drones); si la de un caso ya no está, se prueba con otra.
 // - Sin errores de consola y con los enlaces internos de las fichas respondiendo.
 //
 // Proyectos android, iphone, tableta, escritorio-chromium y escritorio-webkit (playwright.config.ts).
@@ -23,7 +24,9 @@ import { join } from "node:path";
 import { expect, test } from "./base.ts";
 import type { BrowserContext, CDPSession, Locator, Page } from "@playwright/test";
 
-import { destino, publicados } from "./publicados.ts";
+import { lugarEscrito } from "../src/datos/nombres.ts";
+import { textos } from "../src/i18n/index.ts";
+import { destino, elegir, publicados } from "./publicados.ts";
 
 const MAPA = "[data-mapa-listo=true]";
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "docs", "capturas", "control-fichas");
@@ -128,6 +131,16 @@ async function queda(pagina: Page, id: string): Promise<string> {
   return destino(await publicados(pagina.request), id) ?? id;
 }
 
+/** Un enlace antiguo lleva a la ficha que queda o, si se retiró, lo dice (410; 404 si nunca salió). */
+async function comprobarEnlace(pagina: Page, id: string, idioma: "es" | "en") {
+  if (destino(await publicados(pagina.request), id) === null) {
+    expect([404, 410], `${id} retirada`).toContain((await pagina.request.get(ruta(id, idioma))).status());
+    return;
+  }
+  await pagina.goto(ruta(id, idioma), { waitUntil: "domcontentloaded" });
+  await expect(pagina).toHaveURL(new RegExp(`${await queda(pagina, id)}$`), { timeout: 30_000 });
+}
+
 async function enlacesInternos(pagina: Page): Promise<string[]> {
   const hrefs = await pagina.locator("[data-ficha] article a[href]").evaluateAll((enlaces) =>
     enlaces.map((a) => (a as HTMLAnchorElement).href).filter((h) => h.startsWith(location.origin)),
@@ -161,13 +174,26 @@ test.describe("Control de calidad de las fichas, como una persona", () => {
       const errores = vigilar(pagina);
       const tactil = info.project.use.hasTouch === true;
       const chromium = browserName === "chromium";
-      // Núremberg: en el aeropuerto, sin dron confirmado ni 2-10 drones.
-      const nuremberg = await abrir(pagina, contexto, NUREMBERG, idioma, chromium, tactil);
-      await expect(nuremberg).toContainText(idioma === "es" ? "Núremberg" : "Nuremberg");
-      await expect(nuremberg).toContainText(idioma === "es" ? "Aeropuerto de Núremberg" : "Nuremberg Airport");
+      // Núremberg: en su aeropuerto, con la presencia de dron de los datos y ningún número de drones
+      // que no esté en ellos (la ficha llegó a decir «Dron confirmado» y «2–10»).
+      const datos = await publicados(pagina.request);
+      const idNuremberg = elegir(
+        datos,
+        NUREMBERG,
+        (f) =>
+          f.nombres?.objetivo !== undefined &&
+          f.presencia_dron !== undefined &&
+          f.fuentes.some((x) => x.traduccion !== undefined && x.idioma !== "es" && x.idioma !== "en"),
+      );
+      const datosNuremberg = datos.fichas.get(idNuremberg ?? "");
+      if (idNuremberg === null || datosNuremberg === undefined) throw new Error("ninguna ficha con instalación y citas traducidas");
+      const nuremberg = await abrir(pagina, contexto, idNuremberg, idioma, chromium, tactil);
+      await expect(nuremberg.locator("[data-lugar]")).toHaveText(lugarEscrito(datosNuremberg, idioma, false));
+      await expect(nuremberg).toContainText(datosNuremberg.nombres?.objetivo?.[idioma] ?? "");
       // La presencia en vigor (el historial de estados cuenta también las de antes).
-      await expect(nuremberg.locator("[data-presencia]")).not.toContainText(idioma === "es" ? "Dron confirmado" : "Drone confirmed");
-      await expect(nuremberg).not.toContainText("2–10");
+      await expect(nuremberg.locator("[data-presencia]")).toHaveText(textos(idioma).presencia[datosNuremberg.presencia_dron ?? "no_confirmada"]);
+      const drones = datosNuremberg.drones?.numero;
+      if (drones === undefined || drones === "desconocido") await expect(nuremberg).not.toContainText("2–10");
       expect(await enlacesInternos(pagina), "enlaces internos de Núremberg").toEqual([]);
       await capturar(pagina, errores, join(CAPTURAS, `${NUREMBERG}-${idioma}-${info.project.name}.png`));
       // Una cita traducida: el original se despliega con el dedo o el ratón.
@@ -179,20 +205,16 @@ test.describe("Control de calidad de las fichas, como una persona", () => {
       await expect(desplegable.locator("[data-cita-original]")).toBeVisible();
       await capturar(pagina, errores, join(CAPTURAS, `${NUREMBERG}-original-${idioma}-${info.project.name}.png`));
       // El enlace antiguo lleva a la ficha que queda.
-      await pagina.goto(ruta(NUREMBERG_ANTIGUO, idioma), { waitUntil: "domcontentloaded" });
-      await expect(pagina).toHaveURL(new RegExp(`${await queda(pagina, NUREMBERG_ANTIGUO)}$`), { timeout: 30_000 });
+      await comprobarEnlace(pagina, NUREMBERG_ANTIGUO, idioma);
       // Bulgaria: una ficha, y los enlaces antiguos llevan a ella.
-      const bulgaria = await abrir(pagina, contexto, BULGARIA, idioma, chromium, tactil);
+      const idBulgaria = elegir(datos, BULGARIA, (f) => f.lugar.pais === "BG") ?? idNuremberg;
+      const bulgaria = await abrir(pagina, contexto, idBulgaria, idioma, chromium, tactil);
       await expect(bulgaria).toBeVisible();
       expect(await enlacesInternos(pagina), "enlaces internos de Bulgaria").toEqual([]);
       await capturar(pagina, errores, join(CAPTURAS, `${BULGARIA}-${idioma}-${info.project.name}.png`));
-      for (const antiguo of BULGARIA_ANTIGUOS) {
-        await pagina.goto(ruta(antiguo, idioma), { waitUntil: "domcontentloaded" });
-        await expect(pagina).toHaveURL(new RegExp(`${await queda(pagina, antiguo)}$`), { timeout: 30_000 });
-      }
-      // El ataque del 6 de octubre sigue siendo otra ficha.
-      await pagina.goto(ruta(BULGARIA_6_OCTUBRE, idioma), { waitUntil: "domcontentloaded" });
-      await expect(pagina).toHaveURL(new RegExp(`${await queda(pagina, BULGARIA_6_OCTUBRE)}$`), { timeout: 30_000 });
+      for (const antiguo of BULGARIA_ANTIGUOS) await comprobarEnlace(pagina, antiguo, idioma);
+      // El ataque del 6 de octubre abre la suya.
+      await comprobarEnlace(pagina, BULGARIA_6_OCTUBRE, idioma);
       expect(errores).toEqual([]);
     });
 
@@ -201,15 +223,14 @@ test.describe("Control de calidad de las fichas, como una persona", () => {
       test.setTimeout(300_000);
       const errores = vigilar(pagina);
       const tactil = info.project.use.hasTouch === true;
-      const moldavia = await abrir(pagina, contexto, MOLDAVIA, idioma, browserName === "chromium", tactil);
+      const id = elegir(await publicados(pagina.request), MOLDAVIA, (f) => f.lugar.pais === "MD");
+      if (id === null) throw new Error("ninguna ficha de Moldavia publicada");
+      const moldavia = await abrir(pagina, contexto, id, idioma, browserName === "chromium", tactil);
       await expect(moldavia).toContainText(idioma === "es" ? "Moldavia" : "Moldova");
       expect(await enlacesInternos(pagina), "enlaces internos de Moldavia").toEqual([]);
       await capturar(pagina, errores, join(CAPTURAS, `${MOLDAVIA}-${idioma}-${info.project.name}.png`));
       // Los enlaces de las fichas unidas llevan a la más antigua.
-      for (const antiguo of MOLDAVIA_UNIDAS) {
-        await pagina.goto(ruta(antiguo, idioma), { waitUntil: "domcontentloaded" });
-        await expect(pagina).toHaveURL(new RegExp(`${await queda(pagina, antiguo)}$`), { timeout: 30_000 });
-      }
+      for (const antiguo of MOLDAVIA_UNIDAS) await comprobarEnlace(pagina, antiguo, idioma);
       expect(errores).toEqual([]);
     });
 

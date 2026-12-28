@@ -10,6 +10,8 @@ import { join } from "node:path";
 import { expect, test } from "./base.ts";
 import type { CDPSession, Locator, Page } from "@playwright/test";
 
+import { elegir, publicados } from "./publicados.ts";
+
 // Sin el service worker de la app (public/sw.js): esta prueba no prueba la app e intercepta peticiones
 // con page.route, que no ve las que responde el service worker (límite de Playwright). La app se
 // prueba en e2e/app-recorridos.spec.ts.
@@ -17,8 +19,9 @@ test.use({ serviceWorkers: "block" });
 
 const CAPTURAS = join(import.meta.dirname, "..", "..", "data", "capturas", "hoja");
 const MAPA_LISTO = "[data-mapa-listo=true]";
-/** El incidente del aviso: en un móvil real dejaba la etiqueta fija encima del mapa. */
-const INCIDENTE = "EODI-2025-00243";
+/** El incidente del aviso: en un móvil real dejaba la etiqueta fija encima del mapa. Si ya no está,
+ * otro con punto en el mapa (e2e/publicados.ts). */
+const PREFERIDO = "EODI-2025-00243";
 const MS_DE_VUELO = 2000;
 const MS_DE_ASENTAMIENTO = 800;
 /** Un gesto lento (para seguir al dedo) y uno rápido (para la velocidad). */
@@ -89,9 +92,12 @@ for (const viewport of TAMANOS) {
       const letrero = page.locator("[data-letrero]");
 
       // Tocar el símbolo abre la ficha y no deja ninguna etiqueta encima.
-      await page.goto(`/${INCIDENTE}`);
+      const datos = await publicados(page.request);
+      const incidente = elegir(datos, PREFERIDO, (f) => datos.puntos.has(f.id));
+      if (incidente === null) throw new Error("ninguna ficha publicada con punto en el mapa");
+      await page.goto(`/${incidente}`);
       await page.waitForSelector(MAPA_LISTO);
-      let ficha = page.getByRole("complementary", { name: new RegExp(INCIDENTE) });
+      let ficha = page.getByRole("complementary", { name: new RegExp(incidente) });
       await expect(ficha).toBeVisible();
       await page.waitForTimeout(MS_DE_VUELO);
       const barra = await caja(page.locator("#root header"));
@@ -106,9 +112,9 @@ for (const viewport of TAMANOS) {
 
       // Al abrir el incidente, la hoja va a media altura con el título y la descripción
       // enteros a la vista.
-      await page.goto(`/${INCIDENTE}`);
+      await page.goto(`/${incidente}`);
       await page.waitForSelector(MAPA_LISTO);
-      ficha = page.getByRole("complementary", { name: new RegExp(INCIDENTE) });
+      ficha = page.getByRole("complementary", { name: new RegExp(incidente) });
       await expect(ficha).toHaveAttribute("data-altura", "media");
       await page.waitForTimeout(MS_DE_VUELO);
       hoja = await caja(ficha);
@@ -119,13 +125,13 @@ for (const viewport of TAMANOS) {
         expect(parte.y + parte.height).toBeLessThanOrEqual(hoja.y + hoja.height);
       }
       await expect(letrero).toBeHidden();
-      await capturar(page, `${nombre}-${INCIDENTE}-media`);
+      await capturar(page, `${nombre}-${incidente}-media`);
 
       // Un toque en el asa nunca cierra: media → completa → media.
       const asa = ficha.getByRole("button", { name: /^Hoja / });
       await asa.tap();
       await expect(ficha).toHaveAttribute("data-altura", "completa");
-      await capturar(page, `${nombre}-${INCIDENTE}-completa`);
+      await capturar(page, `${nombre}-${incidente}-completa`);
       await ficha.getByRole("button", { name: /^Hoja / }).tap();
       await expect(ficha).toHaveAttribute("data-altura", "media");
       await expect(ficha).toBeVisible();
@@ -141,7 +147,7 @@ for (const viewport of TAMANOS) {
       expect(Math.abs(durante.height - (hoja.height - bajada))).toBeLessThanOrEqual(TOLERANCIA_PX);
       await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
       await expect(ficha).toHaveAttribute("data-altura", "asomada");
-      await capturar(page, `${nombre}-${INCIDENTE}-asomada`);
+      await capturar(page, `${nombre}-${incidente}-asomada`);
 
       // Desde la cabecera, un gesto corto pero rápido hacia arriba sube una altura entera.
       const cabecera = await caja(ficha.locator("[data-arrastre]").nth(1));

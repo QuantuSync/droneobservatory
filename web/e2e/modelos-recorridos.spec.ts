@@ -14,16 +14,16 @@
 import { join } from "node:path";
 
 import { expect, test } from "./base.ts";
-import type { BrowserContext, CDPSession, Locator, Page } from "@playwright/test";
+import type { APIRequestContext, BrowserContext, CDPSession, Locator, Page } from "@playwright/test";
+
+import type { Ataque } from "../src/datos/tipos.ts";
+import { zonaLanzamientoEscrita } from "../src/datos/zonasLanzamiento.ts";
 
 const MAPA = "[data-mapa-listo=true]";
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "docs", "capturas", "modelos");
-/** Un ataque con zonas de lanzamiento que el parte escribe en ucraniano (14 de octubre de 2026). */
+/** Un ataque con zonas de lanzamiento que el parte escribe en ucraniano (14 de octubre de 2026). Si
+ * ya no está publicado así, el último que lo esté; qué zonas son se lee de sus datos. */
 const ATAQUE = process.env.ATAQUE ?? "EODI-UA-2026-1051";
-const ZONAS = {
-  es: ["Millerovo", "Oriol", "Donetsk (ocupada)", "Hvardiiske (Crimea ocupada)", "mar de Azov"],
-  en: ["Millerovo", "Oryol", "Donetsk (occupied)", "Hvardiiske (occupied Crimea)", "Sea of Azov"],
-};
 const NUEVAS = (process.env.NUEVAS ?? "").split(",").filter(Boolean);
 const PROYECTOS = ["android", "iphone", "tableta", "escritorio-chromium", "escritorio-webkit"];
 const CIRILICO = /[Ѐ-ӿ]/u;
@@ -106,6 +106,21 @@ async function tocar(pagina: Page, elemento: Locator, tactil: boolean) {
   else await pagina.mouse.click(caja.x + caja.width / 2, caja.y + caja.height / 2);
 }
 
+/** El ataque que se mira: con zonas de lanzamiento en ucraniano y una cita traducida. */
+async function ataquePublicado(peticiones: APIRequestContext): Promise<Ataque> {
+  const cumple = (a: Ataque) =>
+    (a.zonas_lanzamiento ?? []).some((z) => CIRILICO.test(z)) && a.fuentes.some((f) => f.traduccion !== undefined && f.idioma === "uk");
+  const suyo = await peticiones.get(`/datos/ataques/${ATAQUE}.json`);
+  if (suyo.ok()) {
+    const ataque = (await suyo.json()) as Ataque;
+    if (cumple(ataque)) return ataque;
+  }
+  const { ataques } = (await (await peticiones.get("/datos/ucrania.json")).json()) as { ataques: Ataque[] };
+  const otro = ataques.findLast(cumple);
+  if (otro === undefined) throw new Error("ningún ataque publicado con zonas de lanzamiento en ucraniano");
+  return otro;
+}
+
 async function enlacesInternos(pagina: Page): Promise<string[]> {
   const hrefs = await pagina.locator("[data-ficha] article a[href]").evaluateAll((enlaces) =>
     enlaces.map((a) => (a as HTMLAnchorElement).href).filter((h) => h.startsWith(location.origin)),
@@ -146,16 +161,17 @@ test.describe("Dos modelos y arreglos del 14 de octubre, como una persona", () =
       test.setTimeout(300_000);
       const errores = vigilar(pagina);
       const tactil = info.project.use.hasTouch === true;
-      const ficha = await abrir(pagina, contexto, ATAQUE, idioma, browserName === "chromium", tactil);
+      const ataque = await ataquePublicado(pagina.request);
+      const ficha = await abrir(pagina, contexto, ataque.id, idioma, browserName === "chromium", tactil);
       const fila = ficha.locator("dt", { hasText: idioma === "es" ? "Zonas de lanzamiento" : "Launch areas" }).locator("xpath=following-sibling::dd[1]");
       await expect(fila).toBeVisible();
-      for (const zona of ZONAS[idioma]) await expect(fila).toContainText(zona);
+      for (const zona of ataque.zonas_lanzamiento ?? []) await expect(fila).toContainText(zonaLanzamientoEscrita(zona, idioma));
       expect(await fila.textContent()).not.toMatch(CIRILICO);
       const historial = ficha.locator("section ol").last();
       expect(await historial.textContent()).not.toMatch(CIRILICO);
       await desplegarOriginal(pagina, ficha, idioma, tactil);
       expect(await enlacesInternos(pagina), "enlaces internos del ataque").toEqual([]);
-      await capturar(pagina, errores, join(CAPTURAS, `${ATAQUE}-${idioma}-${info.project.name}.png`));
+      await capturar(pagina, errores, join(CAPTURAS, `${ataque.id}-${idioma}-${info.project.name}.png`));
       expect(errores).toEqual([]);
     });
 

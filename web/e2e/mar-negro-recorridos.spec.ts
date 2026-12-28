@@ -17,7 +17,7 @@ import { expect, test } from "./base.ts";
 import type { BrowserContext, Page } from "@playwright/test";
 
 import { textos } from "../src/i18n/index.ts";
-import { destino, publicados } from "./publicados.ts";
+import { destino, elegir, publicados } from "./publicados.ts";
 
 const MAPA = "[data-mapa-listo=true]";
 const CAPTURAS = process.env.CAPTURAS ?? join(import.meta.dirname, "..", "..", "docs", "capturas", "mar-negro");
@@ -137,11 +137,14 @@ test.describe("Fichas del mar Negro y la 00248, como una persona", () => {
       test.skip(!PROYECTOS.includes(info.project.name), "en los dispositivos de los recorridos");
       test.setTimeout(300_000);
       const errores = vigilar(pagina);
-      const ficha = await abrir(pagina, contexto, MALINAS, idioma, browserName === "chromium", info.project.use.hasTouch === true);
+      // Si la 00248 ya no está, otra con la presencia de dron en sus datos (e2e/publicados.ts).
+      const datos = await publicados(pagina.request);
+      const id = elegir(datos, MALINAS, (f) => f.presencia_dron !== undefined);
+      if (id === null) throw new Error("ninguna ficha publicada con presencia de dron");
+      const ficha = await abrir(pagina, contexto, id, idioma, browserName === "chromium", info.project.use.hasTouch === true);
       // Lo que dicen los datos publicados (el 15 de octubre de 2026, «no confirmado»): si una
       // autoridad lo cambia, la ficha tiene que decir lo nuevo, no lo de entonces.
-      const datos = await publicados(pagina.request);
-      const presencia = datos.fichas.get(destino(datos, MALINAS) ?? MALINAS)?.presencia_dron ?? "no_confirmada";
+      const presencia = datos.fichas.get(id)?.presencia_dron ?? "no_confirmada";
       const etiquetas = textos(idioma).presencia;
       await expect(ficha).toContainText(etiquetas[presencia]);
       // La presencia en vigor (el historial de estados cuenta también las de antes).

@@ -273,16 +273,21 @@ for (const tamano of [...TELEFONOS, ESCRITORIO]) {
       await entrar(page, "/", false);
       const noches = nochesDeGuerra(await ucraniaPublicada(page));
       const ultima = ultimaNocheConCifra(await ucraniaPublicada(page));
-      const primeroDeOctubre = noches.find(
-        (n) => n.jornada.tipo === "noche" && n.jornada.desde === Math.floor(Date.parse("2026-10-01T00:00Z") / MS_POR_DIA),
+      // Una noche cuyo día tiene además su parte de día (la del 1 al 2 de octubre de 2026 era una): el
+      // panel da los drones de la noche, sin sumarle los del día. La suma se comprueba con cifras
+      // fijas en tests/noches.test.tsx; aquí, con lo que haya publicado.
+      const conParteDeDia = noches.findLast(
+        (n) =>
+          n.jornada.tipo === "noche" &&
+          n.lanzados !== null &&
+          noches.some((d) => d.jornada.tipo === "dia" && d.jornada.desde === n.jornada.desde && (d.lanzados ?? 0) > 0),
       );
-      if (ultima === null || primeroDeOctubre === undefined) throw new Error("faltan noches");
-      // La noche del 1 al 2 de octubre: 108 drones, no los 205 de sumarle el parte de día.
-      expect(primeroDeOctubre.lanzados).toBe(108);
+      if (ultima === null) throw new Error("sin noche con cifra");
       for (const [nombreNoche, noche] of [
-        ["1-oct", primeroDeOctubre],
+        ["con-parte-de-dia", conParteDeDia],
         ["ultima", ultima],
       ] as const) {
+        if (noche === undefined) continue;
         const diaTexto = new Date(noche.jornada.desde * MS_POR_DIA).toISOString().slice(0, 10);
         await page.goto(`/?desde=${diaTexto}&hasta=${diaTexto}`);
         await page.waitForSelector(MAPA_LISTO);
